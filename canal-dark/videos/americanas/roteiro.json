@@ -6,131 +6,260 @@
       "titulo": "R$ 20 bilhões",
       "apoio": "que ninguém tinha visto",
       "narracao": "Onze de janeiro de dois mil e vinte e três. Uma das maiores varejistas do Brasil solta um comunicado curto ao mercado. Nele, uma frase muda tudo: foram encontradas inconsistências contábeis de cerca de vinte bilhões de reais.",
-      "busca": [
-        "shopping mall crowd",
-        "stack of documents"
-      ]
+      "cena": {
+        "tipo": "documento",
+        "cabecalho": "COMUNICADO AO MERCADO",
+        "grifo": "inconsistências contábeis",
+        "quando": [
+          "foram encontradas"
+        ]
+      }
     },
     {
       "chapeu": "O novo presidente",
       "titulo": "9 dias no cargo",
       "apoio": "e uma renúncia",
       "narracao": "Quem assina o aviso é o novo presidente da empresa. Ele tinha assumido o cargo nove dias antes. No mesmo comunicado, ele renuncia.",
-      "busca": [
-        "businessman office",
-        "businessman putting on jacket"
-      ]
+      "cena": {
+        "tipo": "dias",
+        "total": 9,
+        "inicio": "assume o cargo",
+        "fim": "renuncia",
+        "quando": [
+          "Ele tinha assumido",
+          "ele renuncia"
+        ]
+      }
     },
     {
       "chapeu": "12 de janeiro",
       "titulo": "−77%",
       "apoio": "em um único pregão",
       "narracao": "No dia seguinte, a bolsa responde. As ações da Americanas fecham em queda de setenta e sete por cento. Em um único dia, quase todo o valor da empresa desaparece.",
-      "busca": [
-        "stock market chart",
-        "trader worried screen"
-      ]
+      "cena": {
+        "tipo": "queda",
+        "de": 12,
+        "para": 2.72,
+        "textoDe": "R$ 12,00",
+        "textoPara": "R$ 2,72",
+        "rotuloDe": "fechamento em 11 de janeiro",
+        "rotuloPara": "fechamento em 12 de janeiro",
+        "quando": [
+          "fecham em queda"
+        ]
+      }
     },
     {
       "chapeu": "A pergunta",
       "titulo": "Como se esconde um rombo desse tamanho?",
       "apoio": "",
       "narracao": "Mas como é que uma empresa gigante, auditada e listada em bolsa, esconde um buraco desse tamanho? A resposta está em duas palavras que quase ninguém conhecia: risco sacado.",
-      "busca": [
-        "magnifying glass documents",
-        "accountant paperwork"
-      ]
+      "cena": {
+        "tipo": "lupa",
+        "revela": "risco sacado",
+        "quando": [
+          "risco sacado"
+        ]
+      }
     },
     {
       "chapeu": "Risco sacado",
       "titulo": "Loja → Banco → Fornecedor",
       "apoio": "o banco paga na hora, a loja paga depois",
       "narracao": "Funciona assim. A loja compra mercadoria de um fornecedor e combina de pagar em alguns meses. O fornecedor não quer esperar. Então um banco entra no meio: paga o fornecedor na hora e depois cobra da loja, com juros.",
-      "busca": [
-        "truck warehouse loading",
-        "paying cash",
-        "handshake business"
-      ]
+      "cena": {
+        "tipo": "fluxo",
+        "nos": [
+          "Fornecedor",
+          "Banco",
+          "Loja"
+        ],
+        "passos": [
+          {
+            "de": 0,
+            "para": 2,
+            "texto": "entrega a mercadoria",
+            "tx": 960,
+            "ty": 530
+          },
+          {
+            "de": 1,
+            "para": 0,
+            "texto": "paga na hora",
+            "tx": 480,
+            "ty": 290
+          },
+          {
+            "de": 2,
+            "para": 1,
+            "texto": "paga depois, com juros",
+            "tx": 1520,
+            "ty": 290,
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "A loja compra",
+          "paga o fornecedor",
+          "depois cobra"
+        ]
+      }
     },
     {
       "chapeu": "O detalhe",
       "titulo": "Isso é dívida com banco",
       "apoio": "e tem juros",
       "narracao": "Até aqui, nada de errado. É uma operação comum no varejo. O problema é como ela aparece no balanço. Na prática, a loja passou a dever para um banco, e dívida com banco tem juros.",
-      "busca": [
-        "atm bank",
-        "money counting machine"
-      ]
+      "cena": {
+        "tipo": "troca",
+        "rotulo": "o que a loja deve, na prática",
+        "de": "Conta com o fornecedor",
+        "para": "Dívida com o banco",
+        "extra": "+ juros",
+        "quando": [
+          "a loja passou a dever",
+          "tem juros"
+        ]
+      }
     },
     {
       "chapeu": "O que o balanço mostrava",
       "titulo": "Dívida menor. Lucro maior.",
       "apoio": "",
       "narracao": "Segundo a própria Americanas, essas operações foram registradas de forma errada, como se fossem apenas contas a pagar a fornecedores. Com isso, a dívida financeira parecia menor, e o lucro parecia maior do que realmente era.",
-      "busca": [
-        "calculator accounting",
-        "calculator financial documents"
-      ]
+      "cena": {
+        "tipo": "barras",
+        "grupos": [
+          {
+            "nome": "Dívida",
+            "real": 1,
+            "mostrado": 0.45
+          },
+          {
+            "nome": "Lucro",
+            "real": 0.35,
+            "mostrado": 0.85
+          }
+        ],
+        "quando": [
+          "a dívida financeira",
+          "o lucro parecia"
+        ]
+      }
     },
     {
       "chapeu": "Por quanto tempo",
       "titulo": "7 a 9 anos",
       "apoio": "segundo o então presidente",
       "narracao": "E isso não aconteceu em um trimestre. Segundo o presidente que revelou o problema, a prática vinha de sete a nove anos.",
-      "busca": [
-        "archive files paper",
-        "tired man office night"
-      ]
+      "cena": {
+        "tipo": "anos",
+        "de": 2013,
+        "ate": 2023,
+        "curto": 2016,
+        "longo": 2014,
+        "rotulo": "janeiro de 2023",
+        "quando": [
+          "a prática vinha"
+        ]
+      }
     },
     {
       "chapeu": "18 de janeiro",
       "titulo": "R$ 800 milhões em caixa",
       "apoio": "uma fração do que o mercado imaginava",
       "narracao": "A partir daí, tudo acontece rápido. Os credores começam a exigir o pagamento antecipado das dívidas. No dia dezoito, a empresa informa que tem apenas oitocentos milhões de reais em caixa.",
-      "busca": [
-        "coins falling",
-        "counting coins"
-      ]
+      "cena": {
+        "tipo": "proporcao",
+        "total": 25,
+        "colunas": 5,
+        "acesos": 1,
+        "legendaTotal": "R$ 20 bilhões de rombo",
+        "legendaAceso": "R$ 800 milhões em caixa",
+        "nota": "cada quadrado vale R$ 800 milhões",
+        "quando": [
+          "oitocentos milhões"
+        ]
+      }
     },
     {
       "chapeu": "19 de janeiro",
       "titulo": "Recuperação judicial",
       "apoio": "8 dias depois do comunicado",
       "narracao": "No dia dezenove, oito dias depois do primeiro comunicado, a Americanas pede recuperação judicial. O pedido é aceito no mesmo dia.",
-      "busca": [
-        "judge gavel",
-        "signing contract"
-      ]
+      "cena": {
+        "tipo": "marcos",
+        "pontos": [
+          {
+            "dia": 11,
+            "data": "11 jan",
+            "texto": "o comunicado"
+          },
+          {
+            "dia": 12,
+            "data": "12 jan",
+            "texto": "ação cai 77%"
+          },
+          {
+            "dia": 18,
+            "data": "18 jan",
+            "texto": "R$ 800 mi em caixa"
+          },
+          {
+            "dia": 19,
+            "data": "19 jan",
+            "texto": "recuperação judicial"
+          }
+        ],
+        "quando": [
+          "pede recuperação"
+        ]
+      }
     },
     {
       "chapeu": "A conta final",
       "titulo": "R$ 25 bilhões",
       "apoio": "e a palavra passou a ser fraude",
       "narracao": "Meses depois, a empresa refaz as contas. O número sobe para cerca de vinte e cinco bilhões de reais, e a palavra muda. Deixa de ser inconsistência. A companhia passa a falar em fraude, e atribui a responsabilidade à antiga diretoria.",
-      "busca": [
-        "investigation documents desk",
-        "lawyer calculator documents"
-      ]
+      "cena": {
+        "tipo": "risca",
+        "de": "inconsistência",
+        "para": "fraude",
+        "quando": [
+          "Deixa de ser",
+          "fraude"
+        ]
+      }
     },
     {
       "chapeu": "O balanço de 2021, refeito",
-      "titulo": "De lucro recorde a prejuízo de R$ 6,2 bilhões",
+      "titulo": "De lucro de R$ 544 milhões a prejuízo de R$ 6,2 bilhões",
       "apoio": "",
       "narracao": "O balanço de dois mil e vinte e um, que tinha sido apresentado com lucro, foi republicado. O resultado verdadeiro era um prejuízo de mais de seis bilhões de reais.",
-      "busca": [
-        "financial loss chart",
-        "falling bar graph"
-      ]
+      "cena": {
+        "tipo": "saldo",
+        "antes": 0.544,
+        "depois": -6.237,
+        "textoAntes": "+ R$ 544 milhões",
+        "rotuloAntes": "divulgado antes",
+        "textoDepois": "− R$ 6,2 bilhões",
+        "rotuloDepois": "balanço refeito",
+        "quando": [
+          "tinha sido apresentado",
+          "O resultado verdadeiro"
+        ]
+      }
     },
     {
       "chapeu": "A lição",
       "titulo": "Lucro é opinião. Caixa é fato.",
       "apoio": "",
       "narracao": "O caso deixa uma lição simples para quem investe ou tem um negócio. Lucro no papel pode ser ajustado. Dinheiro em caixa, não. Quando os dois contam histórias diferentes, acredite no caixa.",
-      "busca": [
-        "counting banknotes",
-        "cash money"
-      ]
+      "cena": {
+        "tipo": "divergencia",
+        "a": "Lucro no papel",
+        "b": "Dinheiro em caixa"
+      }
     }
   ]
 }
