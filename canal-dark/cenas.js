@@ -105,7 +105,7 @@ const TIPOS = {
       texto(p.texto, p.tx, p.ty, { tam: 38, al: 'center', cor, a: on });
     });
     c.nos.forEach((n, i) => {
-      const [px, py] = pos[i], a = vai(t, i === 1 ? m[1] - 0.6 : 0.15 + i * 0.15, 0.5);
+      const [px, py] = pos[i], a = vai(t, i === 1 && !c.juntos ? m[1] - 0.6 : 0.15 + i * 0.15, 0.5);
       caixa(px - w / 2, py - h / 2, w, h, { borda: i === 1 ? VERM : CREME, a }); texto(n, px, py + 18, { tam: 52, al: 'center', a });
     });
   },
@@ -189,6 +189,50 @@ const TIPOS = {
     const A = linha((u) => 370 - 230 * u * u - 14 * Math.sin(u * 14), VERDE), B = linha((u) => 370 + 210 * u * u + 8 * Math.sin(u * 11), VERM);
     texto(c.a, A[0] + 40, A[1] + 16, { tam: 48, cor: VERDE }); texto(c.b, B[0] + 40, B[1] + 16, { tam: 48, cor: VERM });
     texto('ilustração', 1750, 684, { tam: 28, peso: 500, cor: APAG, al: 'right' });
+  },
+  // Plataforma no mar: a broca desce ate a rocha. Com "oleo", ele sobe pelo poco.
+  poco(c, t, m) {
+    const mar = 270, fundo = 450, px = 620, d = vai(t, 0.5, 2.6), o = c.oleo ? vai(t, m[0], 1.6) : 0;
+    x.fillStyle = '#16283c'; x.fillRect(110, mar, 1700, fundo - mar); x.fillStyle = '#2b2622'; x.fillRect(110, fundo, 1700, 200);
+    x.fillStyle = '#201c19'; x.beginPath(); x.ellipse(px, 590, 330, 40, 0, 0, 7); x.fill();
+    if (c.oleo) { x.fillStyle = '#e0a030'; x.globalAlpha = o; x.beginPath(); x.ellipse(px, 590, 330 * o, 40 * o, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+    x.strokeStyle = '#4b7ba6'; x.lineWidth = 5; x.beginPath(); for (let i = 110; i <= 1810; i += 10) { const y = mar + 6 * Math.sin(i / 45 + t * 2); i > 110 ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke();
+    risco(px, 200, px, 585, APAG, 16, d); risco(px, 585, px, 200, '#e0a030', 8, o);
+    [-120, 120].forEach((q) => risco(px + q, 210, px + q, 330, CREME, 14)); caixa(px - 180, 185, 360, 34, { cor: CREME, r: 4 });
+    risco(px - 55, 185, px, 95, CREME, 9); risco(px + 55, 185, px, 95, CREME, 9); risco(px - 30, 145, px + 30, 145, CREME, 7); caixa(px + 85, 135, 80, 50, { cor: VERM, r: 4 });
+    const a = vai(t, m[0], 0.6); texto(c.valor, 1090, 390, { tam: 96, a, cor: c.oleo ? '#e0a030' : BRANCO }); texto(c.rotulo, 1090, 510, { tam: 42, peso: 500, cor: CREME, a });
+  },
+  // Muitos avisos se acumulando, um quadro por anuncio.
+  anuncios(c, t, m, dur) {
+    const cols = 11, w = 142, h = 96, n = c.total * lim((t - m[0]) / (dur * 0.45));
+    for (let i = 0; i < c.total; i++) {
+      const on = lim(n - i), px = 110 + (i % cols) * 156, py = 100 + Math.floor(i / cols) * 110;
+      caixa(px, py, w, h, { borda: LINHA, r: 6, lw: 2, a: 0.6 }); if (!on) continue;
+      caixa(px, py, w, h, { cor: '#e6e2d8', r: 6, a: on }); risco(px + 18, py + 28, px + 90, py + 28, VERM, 10, on); risco(px + 18, py + 52, px + 122, py + 52, '#b9b2a3', 7, on); risco(px + 18, py + 72, px + 104, py + 72, '#b9b2a3', 7, on);
+    }
+  },
+  // Cotacao: pontos reais ligados por retas, na escala real.
+  linha(c, t, m) {
+    const x0 = 250, x1 = 1680, base = 600, topo = 150, a0 = c.pontos[0].ano, a1 = c.ate, mx = 24;
+    const P = c.pontos.map((q) => [mix(x0, x1, (q.ano - a0) / (a1 - a0)), base - (base - topo) * q.v / mx]);
+    [0, 10, 20].forEach((v) => { const y = base - (base - topo) * v / mx; risco(x0, y, x1 + 60, y, LINHA, 3); texto('R$ ' + v, x0 - 30, y + 12, { tam: 32, peso: 500, cor: APAG, al: 'right' }); });
+    for (let a = Math.ceil(a0); a <= a1; a++) texto(String(a), mix(x0, x1, (a - a0) / (a1 - a0)), base + 50, { tam: 32, peso: 500, cor: APAG, al: 'center' });
+    P.forEach((q, i) => {
+      const on = vai(t, m[i], 0.6), cor = i && c.pontos[i].v < c.pontos[i - 1].v ? VERM : BRANCO;
+      if (i) risco(P[i - 1][0], P[i - 1][1], q[0], q[1], cor, 10, vai(t, m[i] - 0.7, 0.8));
+      if (on) { x.fillStyle = cor; x.beginPath(); x.arc(q[0], q[1], 16 * on, 0, 7); x.fill(); }
+      texto(c.pontos[i].texto, q[0] + (c.pontos[i].dx || 0), q[1] + (c.pontos[i].dy || -36), { tam: 44, al: c.pontos[i].al || 'center', cor, a: on });
+    });
+    texto('valores nas datas marcadas; as retas só ligam os pontos', 1740, 100, { tam: 28, peso: 500, cor: APAG, al: 'right' });
+  },
+  // Barras deitadas na mesma escala, com valor e rotulo.
+  comparar(c, t, m) {
+    const mx = Math.max(...c.itens.map((i) => i.v)), h = 120, passo = 260;
+    c.itens.forEach((q, i) => {
+      const y = 175 + i * passo, on = vai(t, m[i], 1.1), cor = q.alerta ? VERM : CREME, l = Math.max(6, 1240 * q.v / mx);
+      texto(q.rotulo, 110, y - 24, { tam: 42, peso: 500, cor: CREME, a: vai(t, m[i], 0.5) });
+      if (on) caixa(110, y, l * on, h, { cor, r: 4 }); texto(q.texto, 110 + l * on + 36, y + 80, { tam: 60, cor, a: on });
+    });
   },
 };
 

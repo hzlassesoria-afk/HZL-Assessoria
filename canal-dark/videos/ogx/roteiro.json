@@ -1,0 +1,321 @@
+{
+  "titulo": "OGX: a empresa de R$ 35 bilhões que nunca tinha produzido um barril",
+  "cenas": [
+    {
+      "chapeu": "Junho de 2008",
+      "titulo": "R$ 35 bilhões",
+      "apoio": "sem ter produzido um único barril",
+      "narracao": "Junho de dois mil e oito. Uma petroleira brasileira chega à bolsa valendo trinta e cinco bilhões de reais. Só tem um detalhe: ela nunca produziu um único barril de petróleo. Cinco anos depois, cada ação valeria dezessete centavos.",
+      "cena": {
+        "tipo": "poco",
+        "valor": "0 barris",
+        "rotulo": "produzidos até ali",
+        "quando": [
+          "ela nunca produziu"
+        ]
+      }
+    },
+    {
+      "chapeu": "A empresa",
+      "titulo": "OGX, de Eike Batista",
+      "apoio": "a maior abertura de capital do Brasil até então",
+      "narracao": "A empresa é a ó gê xis, do empresário Eike Batista. Na estreia, ela levanta seis bilhões e setecentos milhões de reais. Era a maior abertura de capital da história do Brasil até aquele momento.",
+      "cena": {
+        "tipo": "documento",
+        "cabecalho": "OFERTA DE AÇÕES",
+        "grifo": "R$ 6,7 bilhões",
+        "quando": [
+          "seis bilhões"
+        ]
+      }
+    },
+    {
+      "chapeu": "O negócio",
+      "titulo": "Dinheiro hoje, petróleo depois",
+      "apoio": "",
+      "narracao": "O negócio era uma aposta. O investidor coloca o dinheiro hoje. A empresa usa esse dinheiro para perfurar o fundo do mar. E o retorno só vem se o petróleo aparecer, na quantidade certa e a um custo que valha a pena.",
+      "cena": {
+        "tipo": "fluxo",
+        "juntos": true,
+        "nos": [
+          "Investidor",
+          "Empresa",
+          "Fundo do mar"
+        ],
+        "passos": [
+          {
+            "de": 0,
+            "para": 1,
+            "texto": "coloca dinheiro",
+            "tx": 440,
+            "ty": 290
+          },
+          {
+            "de": 1,
+            "para": 2,
+            "texto": "perfura",
+            "tx": 1450,
+            "ty": 290
+          },
+          {
+            "de": 2,
+            "para": 0,
+            "texto": "retorno, se houver petróleo",
+            "tx": 960,
+            "ty": 530,
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "O investidor coloca",
+          "A empresa usa",
+          "o retorno só vem"
+        ]
+      }
+    },
+    {
+      "chapeu": "As notícias",
+      "titulo": "55 anúncios",
+      "apoio": "de descobertas, segundo levantamento da imprensa",
+      "narracao": "E as notícias eram ótimas. Um levantamento da imprensa contou cinquenta e cinco anúncios de descobertas feitos pela empresa. A cada comunicado, a sensação era a mesma: o petróleo estava lá, era só questão de tempo.",
+      "cena": {
+        "tipo": "anuncios",
+        "total": 55,
+        "quando": [
+          "Um levantamento"
+        ]
+      }
+    },
+    {
+      "chapeu": "15 de outubro de 2010",
+      "titulo": "R$ 23,27",
+      "apoio": "o maior fechamento da ação",
+      "narracao": "A bolsa comprou a ideia. Em outubro de dois mil e dez, a ação fecha a vinte e três reais e vinte e sete centavos. Mais que o dobro do preço de estreia. E a produção continuava em zero.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "preço na estreia, já ajustado pelo desdobramento",
+            "v": 11.31,
+            "texto": "R$ 11,31"
+          },
+          {
+            "rotulo": "maior fechamento, em outubro de 2010",
+            "v": 23.27,
+            "texto": "R$ 23,27",
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "A bolsa comprou",
+          "a ação fecha"
+        ]
+      }
+    },
+    {
+      "chapeu": "O plano de 2011",
+      "titulo": "1,4 milhão de barris por dia",
+      "apoio": "a meta para 2019",
+      "narracao": "Em dois mil e onze vem o plano. A meta é produzir setecentos e trinta mil barris por dia em dois mil e quinze, e um milhão e quatrocentos mil em dois mil e dezenove.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "meta para 2015, em barris por dia",
+            "v": 730,
+            "texto": "730 mil"
+          },
+          {
+            "rotulo": "meta para 2019, em barris por dia",
+            "v": 1400,
+            "texto": "1,4 milhão"
+          }
+        ],
+        "quando": [
+          "setecentos e trinta",
+          "um milhão"
+        ]
+      }
+    },
+    {
+      "chapeu": "A letra miúda",
+      "titulo": "Potencial não é reserva",
+      "apoio": "",
+      "narracao": "Mas a conta tinha uma palavra importante: potencial. O plano se apoiava em mais de quatro bilhões de barris em recursos potenciais. O primeiro campo a produzir tinha uma estimativa de cento e dez milhões. É um quadradinho desse total.",
+      "cena": {
+        "tipo": "proporcao",
+        "total": 38,
+        "colunas": 8,
+        "acesos": 1,
+        "legendaTotal": "4,2 bilhões, em potencial",
+        "legendaAceso": "110 milhões, no 1º campo",
+        "nota": "cada quadrado vale 110 milhões de barris",
+        "quando": [
+          "cento e dez milhões"
+        ]
+      }
+    },
+    {
+      "chapeu": "31 de janeiro de 2012",
+      "titulo": "O primeiro óleo",
+      "apoio": "quase quatro anos depois da estreia na bolsa",
+      "narracao": "Em janeiro de dois mil e doze, o grande dia finalmente chega. O óleo sobe do primeiro poço, na Bacia de Campos. Agora não era mais promessa. Agora dava para medir.",
+      "cena": {
+        "tipo": "poco",
+        "oleo": true,
+        "valor": "1º óleo",
+        "rotulo": "Bacia de Campos",
+        "quando": [
+          "O óleo sobe"
+        ]
+      }
+    },
+    {
+      "chapeu": "26 de junho de 2012",
+      "titulo": "5 mil barris por dia",
+      "apoio": "por poço, e não 15 a 20 mil",
+      "narracao": "E a medida não era boa. A projeção inicial falava em quinze a vinte mil barris por dia em cada poço. Depois de meses de teste, a empresa informa o número real: cinco mil.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "projeção inicial por poço, no topo da faixa",
+            "v": 20,
+            "texto": "20 mil"
+          },
+          {
+            "rotulo": "vazão informada depois dos testes",
+            "v": 5,
+            "texto": "5 mil",
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "A projeção inicial",
+          "cinco mil"
+        ]
+      }
+    },
+    {
+      "chapeu": "27 de junho de 2012",
+      "titulo": "−25%",
+      "apoio": "em um único pregão",
+      "narracao": "No dia seguinte, a ação cai vinte e cinco por cento. De oito reais e trinta e sete para seis e vinte e cinco. Um dia depois, a empresa troca de presidente.",
+      "cena": {
+        "tipo": "queda",
+        "de": 8.37,
+        "para": 6.25,
+        "textoDe": "R$ 8,37",
+        "textoPara": "R$ 6,25",
+        "rotuloDe": "fechamento em 26 de junho",
+        "rotuloPara": "fechamento em 27 de junho",
+        "quando": [
+          "a ação cai"
+        ]
+      }
+    },
+    {
+      "chapeu": "1º de julho de 2013",
+      "titulo": "De comercial a inviável",
+      "apoio": "em pouco mais de um ano",
+      "narracao": "O campo tinha sido declarado comercial em maio de dois mil e doze. Em julho do ano seguinte, a empresa diz que não existe tecnologia capaz de tornar viável investir mais ali. Os poços podem parar em dois mil e catorze. E outros três campos são suspensos.",
+      "cena": {
+        "tipo": "troca",
+        "rotulo": "campo de Tubarão Azul, segundo a própria OGX",
+        "de": "Comercial",
+        "para": "Inviável",
+        "extra": "+ 3 campos suspensos",
+        "quando": [
+          "não existe tecnologia",
+          "outros três campos"
+        ]
+      }
+    },
+    {
+      "chapeu": "30 de outubro de 2013",
+      "titulo": "Recuperação judicial",
+      "apoio": "dívida declarada de R$ 11,2 bilhões",
+      "narracao": "Em trinta de outubro de dois mil e treze, a ó gê xis pede recuperação judicial. Ela tinha levantado seis bilhões e setecentos milhões na estreia. Agora declara uma dívida de onze bilhões e duzentos milhões.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "levantado na estreia, em 2008",
+            "v": 6.7,
+            "texto": "R$ 6,7 bi"
+          },
+          {
+            "rotulo": "dívida declarada, em 2013",
+            "v": 11.2,
+            "texto": "R$ 11,2 bi",
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "Ela tinha levantado",
+          "uma dívida"
+        ]
+      }
+    },
+    {
+      "chapeu": "A história em uma linha",
+      "titulo": "R$ 0,17",
+      "apoio": "o fechamento no dia do pedido",
+      "narracao": "Olha a história inteira em uma linha. Estreia a onze reais e trinta e um, em valor ajustado. Pico de vinte e três e vinte e sete. Seis e vinte e cinco depois do teste. E dezessete centavos no dia do pedido.",
+      "cena": {
+        "tipo": "linha",
+        "ate": 2014,
+        "pontos": [
+          {
+            "ano": 2008.45,
+            "v": 11.31,
+            "texto": "R$ 11,31",
+            "al": "left",
+            "dx": -10,
+            "dy": 66
+          },
+          {
+            "ano": 2010.79,
+            "v": 23.27,
+            "texto": "R$ 23,27",
+            "al": "right",
+            "dx": -34,
+            "dy": 14
+          },
+          {
+            "ano": 2012.49,
+            "v": 6.25,
+            "texto": "R$ 6,25",
+            "al": "left",
+            "dx": 30,
+            "dy": -14
+          },
+          {
+            "ano": 2013.83,
+            "v": 0.17,
+            "texto": "R$ 0,17",
+            "al": "center",
+            "dy": -40
+          }
+        ],
+        "quando": [
+          "Estreia a onze",
+          "Pico de",
+          "Seis e vinte",
+          "dezessete centavos"
+        ]
+      }
+    },
+    {
+      "chapeu": "A lição",
+      "titulo": "Promessa não é produção.",
+      "apoio": "",
+      "narracao": "A lição serve para qualquer investimento. Uma boa história pode levantar o preço por anos. Mas em algum momento alguém vai medir o poço. Antes de colocar seu dinheiro, pergunte: o que aqui já foi medido, e o que ainda é promessa?",
+      "cena": {
+        "tipo": "divergencia",
+        "a": "Promessa",
+        "b": "Produção"
+      }
+    }
+  ]
+}
