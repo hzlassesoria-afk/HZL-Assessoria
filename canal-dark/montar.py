@@ -4,7 +4,8 @@
   python3 montar.py americanas                  # B-roll do Pexels (licenca comercial)
   python3 montar.py americanas --clipes PASTA   # so para teste: usa os .mp4 da pasta
 
-Saida em saida/<nome>/: video.mp4, folha.jpg (um quadro por cena) e creditos.json.
+Saida em saida/<nome>/: video.mp4, folha.jpg (um quadro por cena), creditos.json
+e creditos.txt (linha para colar na descricao do YouTube).
 """
 import argparse, json, os, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -47,7 +48,7 @@ def buscar_pexels(consulta):
     chave = os.environ.get("PEXELS_API_KEY")
     if chave:
         cmd += ["-H", f"Authorization: {chave}"]
-    return json.loads(rodar(cmd + [f"https://api.pexels.com/videos/search?{q}"]))["videos"]
+    return json.loads(rodar(cmd + [f"https://api.pexels.com/v1/videos/search?{q}"]))["videos"]
 
 
 def escolher_clipes(cenas):
@@ -145,6 +146,9 @@ def main():
     rodar(["ffmpeg", "-y", "-v", "error", "-i", tmp / "folha-%03d.jpg", "-frames:v", "1",
            "-vf", f"tile=4x{-(-len(cenas) // 4)}", saida / "folha.jpg"])
     (saida / "creditos.json").write_text(json.dumps(creditos, ensure_ascii=False, indent=2))
+    if not a.clipes:
+        autores = ", ".join(sorted({c["autor"] for c in creditos}))
+        (saida / "creditos.txt").write_text(f"Vídeos de apoio: Pexels (https://www.pexels.com) - {autores}\n")
 
     real = duracao(video)
     if abs(real - esperado) > 2:
