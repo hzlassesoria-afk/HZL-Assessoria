@@ -2,6 +2,7 @@
 """Monta um video do canal a partir de videos/<nome>/roteiro.json, sem gastar creditos.
 
   python3 montar.py americanas
+  python3 montar.py americanas 3 7   (refaz so as cenas 3 e 7, contando do zero; a narracao nova so vale nelas)
 
 Voz: Piper (local). Imagem: animacoes proprias (cenas.js). Nada de terceiros.
 Saida em saida/<nome>/: video.mp4 e folha.jpg (dois quadros por cena, para revisar).
@@ -57,26 +58,32 @@ def conferir(cenas):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
     nome = sys.argv[1]
     cenas = json.loads((AQUI / "videos" / nome / "roteiro.json").read_text())["cenas"]
     conferir(cenas)
+    so = {int(a) for a in sys.argv[2:]}
     saida, tmp = AQUI / "saida" / nome, CACHE / "trabalho" / nome
     saida.mkdir(parents=True, exist_ok=True)
     tmp.mkdir(parents=True, exist_ok=True)
-    for velho in tmp.iterdir():
-        velho.unlink()
+    antes = json.loads((tmp / "plano.json").read_text()) if so else []
+    if so and [c["narracao"] for i, c in enumerate(cenas) if i not in so] != [c["narracao"] for i, c in enumerate(antes) if i not in so]:
+        sys.exit("outras cenas mudaram: rode sem indicar cenas")
+    if not so:
+        for velho in tmp.iterdir():
+            velho.unlink()
     voz = baixar(URL_VOZ + VOZ, CACHE / "voz" / VOZ)
     baixar(URL_VOZ + VOZ + ".json", CACHE / "voz" / (VOZ + ".json"))
 
     def narrar(i):
         wav, fala = tmp / f"{i:03}.wav", cenas[i]["narracao"]
-        rodar([sys.executable, "-m", "piper", "-m", voz, "-f", wav], input=fala, text=True)
+        if not (so and antes[i]["narracao"] == fala):
+            rodar([sys.executable, "-m", "piper", "-m", voz, "-f", wav], input=fala, text=True)
         d = duracao(wav)
         # o desenho reage quando a voz chega ao trecho em "quando" (posicao no texto ~ tempo)
         marcos = [round(d * fala.index(g) / len(fala), 2) for g in cenas[i]["cena"].get("quando", [])]
-        return {**cenas[i], "dur": round((d + PAUSA) * FPS) / FPS, "marcos": marcos}
+        return {**cenas[i], "dur": round((d + PAUSA) * FPS) / FPS, "marcos": marcos, "fazer": not so or i in so}
 
     with ThreadPoolExecutor(PARALELO) as ex:
         plano = list(ex.map(narrar, range(len(cenas))))

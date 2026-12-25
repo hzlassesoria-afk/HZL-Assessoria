@@ -112,7 +112,7 @@
     },
     {
       "chapeu": "O administrador",
-      "titulo": "Eggon",
+      "titulo": "Eggon João da Silva",
       "apoio": "começou a trabalhar aos 13 anos",
       "narracao": "Égon começou aos treze anos, em um cartório. Depois, foram catorze anos em um banco. Em seguida, virou sócio de uma fábrica de escapamentos. Quando entrou, segundo a sua biografia, eram oito empregados. Quando saiu, cento e cinquenta.",
       "cena": {
@@ -470,7 +470,7 @@
           "Florestal"
         ],
         "quando": [
-          "Compare",
+          "Um estudo",
           "Camarão"
         ]
       }
@@ -518,7 +518,7 @@
         "acesos": 1,
         "legendaTotal": "anos sem prejuízo",
         "legendaAceso": "1991: prejuízo",
-        "nota": "cada quadrado é um ano, de 1961 a 1991",
+        "nota": "cada quadrado é um ano",
         "quando": [
           "A empresa fecha"
         ],
@@ -809,7 +809,7 @@
           "outro mundo"
         ],
         "quando": [
-          "A novidade atende",
+          "Imagine o que",
           "Se não"
         ]
       }

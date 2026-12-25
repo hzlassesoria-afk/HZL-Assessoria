@@ -10,7 +10,7 @@ const html = `<style>${[500, 800].map((p) => `@font-face{font-family:Archivo;fon
   const cenas = JSON.parse(fs.readFileSync(plano, 'utf8'));
   const total = cenas.reduce((s, c) => s + c.dur, 0);
   let ini = 0; for (const c of cenas) { c.ini = ini; ini += c.dur; }
-  const fila = cenas.map((c, i) => [c, i]);
+  const fila = cenas.map((c, i) => [c, i]).filter(([c]) => c.fazer !== false);
   const b = await chromium.launch();
   const trabalhar = async () => {
     const p = await b.newPage(); await p.setContent(html);
