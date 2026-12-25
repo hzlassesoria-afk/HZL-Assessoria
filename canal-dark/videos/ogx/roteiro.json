@@ -279,7 +279,7 @@
           }
         ],
         "quando": [
-          "seis bilhões",
+          "O potencial estimado",
           "dez bilhões"
         ]
       }
@@ -374,8 +374,8 @@
         "tipo": "fluxo",
         "juntos": true,
         "nos": [
-          "Teste do poço",
-          "Preço da ação",
+          "Teste",
+          "Ação",
           "Fortuna"
         ],
         "passos": [
@@ -512,7 +512,7 @@
           }
         ],
         "quando": [
-          "comprando ações",
+          "Eike se compromete",
           "elas valiam"
         ]
       }
@@ -538,8 +538,8 @@
           }
         ],
         "quando": [
-          "Lembra dos",
-          "Agora ela valia"
+          "A calmaria",
+          "a empresa inteira vale"
         ]
       }
     },
