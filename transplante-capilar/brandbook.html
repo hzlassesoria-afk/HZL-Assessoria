@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brandbook da vertical capilar</title>
-<meta name="claude:search" content="Brandbook de uma assessoria de marketing para falar com médicos de transplante capilar e tricologia. Traz público, promessa, inimigo, atributos, símbolo, voz, pilares de conteúdo, dois formatos para testar no Instagram, roteiro pronto e indicadores. Documento de leitura em tons de creme e marrom, com cada item marcado como dado ou hipótese.">
+<meta name="claude:search" content="Brandbook de uma assessoria de marketing para falar com médicos de transplante capilar e tricologia. Traz público, promessa, inimigo, atributos, símbolo, voz, pilares de conteúdo, dois formatos para testar no Instagram, quatro roteiros de vídeo prontos e indicadores. Documento de leitura em tons de creme e marrom, com cada item marcado como dado ou hipótese.">
 <style>
   /* Layout: documento de leitura em coluna única (1080px), cartões em grade, tabelas com rolagem própria. Tokens do guia de marca do repositório. */
   :root {
@@ -131,6 +131,16 @@
   ol.roteiro { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
   ol.roteiro li { display: grid; grid-template-columns: minmax(96px, 130px) 1fr; gap: 12px; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
   ol.roteiro b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding-top: 3px; }
+  .subh { margin-top: 30px; }
+  .grid.rots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .rot dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 8px 0 12px; }
+  .rot dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; padding-top: 2px; white-space: nowrap; }
+  .rot dd { margin: 0; }
+  .fala { background: var(--bg); border-radius: 12px; padding: 13px 15px; }
+  .fala p { margin: 0 0 9px; }
+  .fala p:last-child { margin: 0; }
+  .fala .moral { font-weight: 700; }
+  .convite { font-size: 14.5px; margin: 10px 0 0; }
   ol.telas { margin: 12px 0 0; padding-left: 22px; }
   ol.telas li { margin: 5px 0; }
   @media (max-width: 520px) { ol.roteiro li { grid-template-columns: 1fr; gap: 2px; } }
@@ -340,7 +350,7 @@
     <table>
       <thead><tr><th>Pilar</th><th>O que diz</th><th>Gancho de exemplo</th><th>Serve a</th></tr></thead>
       <tbody>
-        <tr><th>Nome antes de folículo</th><td>Desmonta a lógica de um anúncio de rede e mostra a resposta autoral.</td><td class="q">"Esse anúncio promete recorde de folículos. Você perde se responder com número."</td><td>Inimigo</td></tr>
+        <tr><th>Nome antes de folículo</th><td>Analisa um anúncio real do mercado, mostra por que funciona e tira a lição para o médico autoral.</td><td class="q">"Dos 23 anúncios de transplante mais vistos do Brasil, 9 são da mesma clínica."</td><td>Inimigo</td></tr>
         <tr><th>Lead não é cirurgia</th><td>Onde a cirurgia se perde entre o anúncio e a sala.</td><td class="q">"Seu anúncio manda o paciente para o perfil. É aí que a cirurgia some."</td><td>Atributo 1</td></tr>
         <tr><th>O que você pode anunciar</th><td>RQE, antes e depois, o que o conselho veda.</td><td class="q">"Sem RQE você pode operar transplante. Anunciar, não."</td><td>Filtro de cliente</td></tr>
         <tr><th>O pior cenário</th><td>A conta aberta dos primeiros 90 dias, inclusive quando dá errado.</td><td class="q">"Vou te mostrar o mês em que o marketing não se paga."</td><td>Atributo 2</td></tr>
@@ -350,20 +360,82 @@
   </div>
   <p class="note">Proporção sugerida, adaptada da que está no seu Notion: 60% mercado capilar (três primeiros pilares), 25% bastidor de operação (dois últimos), 15% narrativa pessoal. Os dois primeiros ganchos se apoiam em padrões lidos nos anúncios; o terceiro, no Parecer CFM 3/2023.</p>
 
+  <h3 class="subh">Formato A · Anúncio desmontado</h3>
+  <p class="lead">Reel de 50 a 60 segundos, em formato de análise de caso. Você abre um anúncio real do mercado, mostra por que ele funciona e tira a lição para o médico. Os quatro roteiros repetem a mesma ordem (o achado, o que parece, a virada, a lição, a moral), porque é o formato que está em teste.</p>
+  <div class="grid rots">
+    <article class="card plain rot">
+      <div class="eyebrow">Vídeo 1</div>
+      <h3>A clínica dona de 9 dos 23 anúncios</h3>
+      <dl><dt>Tela</dt><dd>Você rolando a Biblioteca de Anúncios e contando com o dedo, marca coberta.</dd><dt>Texto na tela</dt><dd>"9 de 23 são da mesma clínica"</dd></dl>
+      <div class="fala">
+        <p>Abri a Biblioteca de Anúncios e ordenei transplante capilar por quem mais aparece no Brasil. Dos 23 primeiros, 9 eram da mesma clínica.</p>
+        <p>A explicação fácil é verba. Tem mais coisa aí.</p>
+        <p>Olha o que ela anuncia. A palavra principal é um sistema com nome próprio e marca registrada. O próprio texto admite que é um aperfeiçoamento da FUE. A técnica é a que você faz. O nome é só dela.</p>
+        <p>E acontece uma coisa curiosa: já tem médico usando essa mesma expressão no anúncio dele. Está pagando para divulgar a palavra do concorrente.</p>
+        <p>Quem dá nome vira a régua. Todo mundo depois é comparado com ela.</p>
+        <p>Você não precisa de quinze salas cirúrgicas para isso. Precisa dar nome ao que só você faz: o jeito de desenhar a linha, o caso que você recusa operar.</p>
+        <p class="moral">Técnica todo mundo tem. Nome, só um.</p>
+      </div>
+      <p class="convite"><b>Convite:</b> "Comenta NOME que eu olho o seu anúncio com esse mesmo olho."</p>
+    </article>
+    <article class="card plain rot">
+      <div class="eyebrow">Vídeo 2</div>
+      <h3>O anúncio que vende sem falar de cabelo</h3>
+      <dl><dt>Tela</dt><dd>O anúncio aberto; você circula "mês a mês".</dd><dt>Texto na tela</dt><dd>"Esse anúncio não vende transplante"</dd></dl>
+      <div class="fala">
+        <p>Esse é um dos anúncios de transplante capilar mais vistos do Brasil. E ele quase não fala de cabelo.</p>
+        <p>Lê comigo: você paga mês a mês, garante a data na entrada e o preço fica travado até o fim.</p>
+        <p>O produto aqui é o caminho até a cirurgia.</p>
+        <p>Pensa no paciente que quer operar e não tem o valor hoje. Com o médico autoral, a conversa termina em "vou pensar". Com a rede, ele sai com uma data e uma parcela. E quem começou a pagar parou de comparar.</p>
+        <p>O médico acha que perdeu esse paciente no preço. Perdeu antes, quando não ofereceu um próximo passo.</p>
+        <p>Não é para copiar o plano. É para o "vou pensar" ter um destino: um tratamento que começa agora, uma reavaliação marcada.</p>
+        <p class="moral">Ninguém escolhe o melhor cirurgião. Escolhe o melhor cirurgião que deu um caminho.</p>
+      </div>
+      <p class="convite"><b>Convite:</b> "Comenta CAMINHO que eu te mostro onde o seu paciente some."</p>
+    </article>
+    <article class="card plain rot">
+      <div class="eyebrow">Vídeo 3</div>
+      <h3>Cinco anúncios, a mesma frase</h3>
+      <dl><dt>Tela</dt><dd>Cinco anúncios lado a lado, marcas cobertas, a mesma frase grifada.</dd><dt>Texto na tela</dt><dd>"5 anúncios. A mesma frase."</dd></dl>
+      <div class="fala">
+        <p>Cinco anúncios de transplante capilar, de cinco anunciantes diferentes, entre os mais vistos do país. Acha a frase que se repete.</p>
+        <p>Sem raspar.</p>
+        <p>Faz sentido. É um medo real do paciente, e quem falou primeiro saiu na frente.</p>
+        <p>O problema é o quinto anúncio. É de uma rede grande. Ela também já diz "sem raspar".</p>
+        <p>Técnica como diferencial tem prazo de validade: dura até o concorrente gravar o mesmo vídeo.</p>
+        <p>Agora olha um que eu não vi ninguém copiar. Um médico que anuncia que a avaliação dele pode terminar em "você não tem indicação".</p>
+        <p>Quem vive de volume não consegue dizer isso. Custa caro demais.</p>
+        <p>O que ninguém copia é o que você se recusa a fazer.</p>
+        <p class="moral">Anuncie o seu critério. A técnica o paciente descobre na consulta.</p>
+      </div>
+      <p class="convite"><b>Convite:</b> "Comenta ESCOLHA que eu te mando os cinco anúncios."</p>
+    </article>
+    <article class="card plain rot">
+      <div class="eyebrow">Vídeo 4</div>
+      <h3>O melhor argumento e o pior botão</h3>
+      <dl><dt>Tela</dt><dd>O anúncio no celular; seu dedo desce até o botão.</dd><dt>Texto na tela</dt><dd>"O melhor argumento. O pior botão."</dd></dl>
+      <div class="fala">
+        <p>O melhor anúncio de transplante capilar que eu li este mês não mostra antes e depois.</p>
+        <p>Mostra o processo. A avaliação, que pode concluir que não há indicação. A linha frontal desenhada e aprovada pelo paciente no espelho, antes de qualquer corte. O centro cirúrgico. A equipe própria.</p>
+        <p>Em quatro frases o paciente entende quem decide, como decide e quem opera. Nenhuma parcela compra isso.</p>
+        <p>Aí eu fui ver o botão. "Acessar o perfil do Instagram."</p>
+        <p>O paciente convencido cai num perfil, procura o link, abre, escolhe uma opção e escreve a primeira mensagem sozinho. A cada toque, alguém desiste.</p>
+        <p>E não é só ele. Na maioria dos anúncios de médico que eu abri, o botão era esse. Os das redes levam direto para a conversa.</p>
+        <p>O médico autoral já tem o melhor argumento do mercado. Está perdendo no último toque.</p>
+        <p class="moral">Antes de mexer no vídeo, olha para onde o seu botão leva.</p>
+      </div>
+      <p class="convite"><b>Convite:</b> "Comenta DESTINO que eu te digo para onde o seu anúncio leva."</p>
+    </article>
+  </div>
   <div class="grid">
-    <div class="card">
-      <h3>Formato A · Anúncio desmontado</h3>
-      <p class="sub">Reel de 45 a 60 segundos. Serve à descoberta. Rascunho para teste.</p>
-      <ol class="roteiro">
-        <li><b>Gancho</b><span>Na tela, um anúncio de rede com a marca coberta e o número de folículos em destaque. Texto: "Você perde se responder com número". Fala: "Esse anúncio promete recorde de folículos. Se você responder com número, já perdeu."</span></li>
-        <li><b>Conflito</b><span>"O paciente vê isso antes de te conhecer. E passa a comparar todo médico por duas coisas: quantos folículos e quanto custa a parcela."</span></li>
-        <li><b>Jeito errado</b><span>"A maioria responde no mesmo jogo: mais folículos, avaliação gratuita, parcela menor. Só que rede tem escala. Você não."</span></li>
-        <li><b>Virada</b><span>"Os médicos que saem dessa disputa anunciam outra coisa: quem opera, como desenham a linha, quando dizem que não há indicação."</span></li>
-        <li><b>Jeito certo</b><span>"É outro critério de escolha. O paciente deixa de perguntar quantos fios e passa a perguntar quem vai operar."</span></li>
-        <li><b>Moral</b><span>"Nome antes de folículo."</span></li>
-        <li><b>Convite</b><span>"Comenta NOME que eu te mando a conta de quanto isso vale na sua agenda."</span></li>
-      </ol>
-      <p class="note">A fala do "jeito certo" é a tese, não um resultado medido. Quando houver cliente, troque por algo que você viu acontecer.</p>
+    <div class="card plain">
+      <h3>Antes de gravar o formato A</h3>
+      <ul class="tight">
+        <li><b>Reconte os números no dia.</b> Os dados são da leitura da Biblioteca de Anúncios em 24 e 25 de dezembro de 2026. No vídeo 4, a contagem foi por alto: 13 anúncios de médico levando ao perfil e 3 ao WhatsApp. Diga a data na legenda.</li>
+        <li><b>Cubra as marcas e não cite nomes.</b> A análise é da estratégia, não de quem anuncia.</li>
+        <li><b>Vídeo 2:</b> a regra do CFM sobre financiamento e consórcio de procedimentos não foi conferida. Confirme antes de sugerir qualquer mecanismo de pagamento a um médico.</li>
+        <li><b>O que derruba o formato:</b> se os comentários vierem de gente de marketing, e não de médicos, ele atrai o público errado.</li>
+      </ul>
     </div>
     <div class="card receita">
       <h3>Formato B · A conta aberta</h3>
@@ -399,7 +471,7 @@
       <p><b>A conta da sua agenda.</b> Vinte minutos, a calculadora preenchida com os números do médico, e ele sai com os três cenários.</p>
       <p class="sub">É mais concreta que uma consultoria gratuita e já existe: é a calculadora do estudo.</p>
       <h4>Palavras-chave no comentário</h4>
-      <p><b>NOME</b> para o formato A, <b>CONTA</b> para o formato B, <b>RQE</b> para o pilar de regras.</p>
+      <p>Formato A, uma por vídeo, para saber qual puxou conversa: <b>NOME</b>, <b>CAMINHO</b>, <b>ESCOLHA</b>, <b>DESTINO</b>. Formato B: <b>CONTA</b>. Pilar de regras: <b>RQE</b>.</p>
     </div>
     <div class="card receita">
       <h3>Onde roda <span class="tag neutro">complemento</span></h3>
@@ -454,7 +526,7 @@
     </div>
     <div class="card demanda">
       <h3>Próximo passo</h3>
-      <p>Gravar 4 vezes o formato A e mandar por direct aos 15 médicos da sua lista de referência.</p>
+      <p>Gravar os 4 roteiros do formato A no mesmo cenário e com a mesma abertura visual, e mandar por direct aos 15 médicos da sua lista de referência.</p>
       <p class="sub">As respostas servem de teste de formato e de primeira escuta do público. Anote as palavras exatas que eles usarem.</p>
     </div>
   </div>
