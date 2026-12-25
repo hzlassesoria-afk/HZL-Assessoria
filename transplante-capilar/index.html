@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto cobrar de um médico de transplante capilar?</title>
+<meta name="claude:search" content="Estudo de mercado de transplante capilar e tricologia no Brasil com calculadora de preço para assessoria de marketing e pré-venda. Mostra três cenários (pessimista, médio e otimista) para dois perfis de médico, radar de anúncios, concorrentes, leitura estratégica e regras do CFM. Página em tons de creme e marrom com tabelas e campos editáveis.">
+<style>
+  /* Layout: coluna única de leitura (1080px), cartões em grade, tabelas com rolagem própria. Tokens herdados do guia de marca do repositório. */
+  :root {
+    --bg: #fbf6ea;
+    --surface: #f1e7cf;
+    --surface-2: #e9dcbd;
+    --ink: #3b2414;
+    --ink-soft: #7a6350;
+    --line: #c9b693;
+    --marca: #4a2e1b;
+    --demanda: #c2447a;
+    --receita: #23756e;
+    --on-dark: #fbf6ea;
+    --ok: #2c6e49;
+    --warn: #8f5a0a;
+    --bad: #a8321f;
+    --ok-bg: #d5ead9;
+    --warn-bg: #f6e2b8;
+    --bad-bg: #f5d2c9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+      --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+      --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+    --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+    --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 6px 0 10px; text-wrap: balance; }
+  h2 { font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; text-wrap: balance; }
+  h4 { font-size: 13px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  p { margin: 8px 0; }
+  p.lead { color: var(--ink-soft); max-width: 66ch; margin: 0; }
+  .prose { max-width: 70ch; }
+  a { color: var(--receita); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
+  section { padding: 40px 0 8px; scroll-margin-top: 12px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  nav.toc a { font-size: 14px; text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 999px; padding: 5px 12px; }
+  nav.toc a:hover { background: var(--surface-2); }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 16px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+  .grid.two .wide { grid-column: 1 / -1; }
+  .grid.two .wide ul { columns: 2 300px; column-gap: 28px; }
+  .grid.two .wide li { break-inside: avoid; }
+  .card { background: var(--surface); border-radius: 16px; padding: 18px; border-top: 5px solid var(--marca); min-width: 0; }
+  .card.demanda { border-top-color: var(--demanda); }
+  .card.receita { border-top-color: var(--receita); }
+  .card.plain { border-top: 0; }
+  .card > p:last-child, .card > ul:last-child { margin-bottom: 0; }
+  .sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 10px; }
+  ul.tight { margin: 6px 0; padding-left: 20px; }
+  ul.tight li { margin: 4px 0; }
+
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; vertical-align: 1px; white-space: nowrap; }
+  .tag.dado { background: var(--ok-bg); color: var(--ok); }
+  .tag.hip { background: var(--warn-bg); color: var(--warn); }
+  .tag.alerta { background: var(--bad-bg); color: var(--bad); }
+  .tag.neutro { background: var(--surface-2); color: var(--ink); }
+
+  /* resposta direta */
+  .tarifa { font-size: 15px; margin: 0 0 12px; }
+  .tarifa b { font-size: 20px; }
+  .cen3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cen { background: var(--bg); border-radius: 12px; padding: 10px; min-width: 0; }
+  .cen .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  .cen .big { font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.2; margin: 2px 0; white-space: nowrap; }
+  .cen .small { font-size: 13px; color: var(--ink-soft); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; margin-top: 6px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+  /* tiles de mercado */
+  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 16px; }
+  .tile { background: var(--surface); border-radius: 14px; padding: 14px; min-width: 0; }
+  .tile .v { font-size: 24px; font-weight: 700; line-height: 1.15; }
+  .tile .d { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* barras */
+  .bars { display: grid; gap: 8px; margin-top: 12px; }
+  .bar-row { display: grid; grid-template-columns: minmax(120px, 200px) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+  .bar-track { background: var(--surface-2); border-radius: 999px; height: 12px; overflow: hidden; }
+  .bar-fill { background: var(--marca); height: 100%; border-radius: 999px; }
+
+  /* tabelas */
+  .scroll { overflow-x: auto; margin-top: 14px; border-radius: 14px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); white-space: nowrap; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody th { font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sep th, tr.sep td { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); padding: 6px 12px; }
+  tr.total th, tr.total td { font-weight: 700; }
+  .q { font-style: italic; }
+
+  /* calculadora */
+  .seg { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; gap: 4px; margin-top: 14px; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 15px; border: 0; background: transparent; color: var(--ink); padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--marca); color: var(--on-dark); font-weight: 600; }
+  .btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .btn:hover { background: var(--surface-2); }
+  .calc-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .field { display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .field span { font-size: 13px; color: var(--ink-soft); }
+  .field input { font: inherit; font-variant-numeric: tabular-nums; width: 76px; border: 0; background: transparent; color: var(--ink); text-align: right; padding: 4px 0; }
+  .field input:focus { outline: none; }
+  .field:focus-within { border-color: var(--demanda); box-shadow: 0 0 0 2px var(--demanda); }
+  td.inp { padding: 6px 12px; text-align: right; white-space: nowrap; }
+  .perfil-in { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 14px; }
+  .perfil-in label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+  .split { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--surface-2); min-width: 120px; }
+  .split i { display: block; height: 100%; }
+  .split .s-midia { background: var(--marca); }
+  .split .s-fee { background: var(--demanda); }
+  .split .s-sobra { background: var(--receita); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .note { font-size: 14px; color: var(--ink-soft); margin: 10px 2px 0; max-width: 78ch; }
+
+  /* quadrante */
+  .panel { background: var(--surface); border-radius: 16px; padding: 18px; min-width: 0; }
+  .panel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .q-axis { stroke: var(--ink); stroke-width: 2; }
+  .q-t { fill: var(--ink); font-size: 13px; font-weight: 600; text-anchor: middle; }
+  .q-s { fill: var(--ink-soft); font-size: 12px; text-anchor: middle; }
+  .chip-d { fill: var(--marca); }
+  .chip-t { fill: var(--on-dark); font-size: 12.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .chip-you { fill: var(--demanda); }
+  .chip-soft { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 5; }
+  .chip-soft-t { fill: var(--ink-soft); font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+
+  ol.vinci { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; counter-reset: v; }
+  ol.vinci li { background: var(--surface); border-radius: 14px; padding: 14px 16px 14px 54px; position: relative; }
+  ol.vinci li::before { counter-increment: v; content: counter(v); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--marca); color: var(--on-dark); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  ol.vinci .pq { font-weight: 700; }
+  ol.vinci p { margin: 4px 0 0; }
+
+  blockquote.promessa { margin: 16px 0 0; background: var(--marca); color: var(--on-dark); border-radius: 16px; padding: 20px 22px; font-size: clamp(18px, 2.6vw, 23px); line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  blockquote.promessa small { display: block; font-size: 13px; font-weight: 400; margin-top: 8px; opacity: .85; }
+
+  footer { padding: 36px 0 60px; color: var(--ink-soft); font-size: 14px; }
+  .fontes { columns: 2 320px; column-gap: 28px; padding-left: 18px; font-size: 14px; }
+  .fontes li { break-inside: avoid; margin: 0 0 6px; }
+  @media (max-width: 520px) {
+    .cen3 { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 1fr auto; }
+    .bar-row .bar-track { grid-column: 1 / -1; order: 3; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Estudo de mercado · transplante capilar e tricologia · dezembro de 2026</div>
+  <h1>Quanto cobrar de um médico de transplante capilar?</h1>
+  <p class="lead">Preço para uma assessoria que entrega marca pessoal, anúncios e pré-venda, com o resultado do médico em três cenários. Número de mercado tem fonte. O resto é premissa, e toda premissa pode ser alterada na calculadora.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#resposta">Resposta direta</a>
+    <a href="#mercado">Mercado</a>
+    <a href="#anuncios">Radar de anúncios</a>
+    <a href="#concorrentes">Concorrentes</a>
+    <a href="#estrategia">Leitura estratégica</a>
+    <a href="#perfis">Perfis</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#modelos">Modelos de cobrança</a>
+    <a href="#oferta">Oferta</a>
+    <a href="#riscos">Riscos e fontes</a>
+  </nav>
+</header>
+
+<section id="resposta">
+  <h2>Resposta direta</h2>
+  <p class="lead">O preço é definido antes de saber qual cenário vai acontecer. Por isso a recomendação é uma tarifa de duas partes: um fixo que cobre o custo de servir e uma variável que acompanha o resultado. Os valores abaixo saem da calculadora e mudam junto com ela.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Médico iniciante</h3>
+      <p class="sub">Até 4 cirurgias por mês, pouca marca, verba de anúncio perto de R$ 4 mil.</p>
+      <p class="tarifa">Cobrar <b><span data-b="ini.fixo|brl"></span></b> fixos por mês + <b><span data-b="ini.varp|pct"></span></b> do faturamento atribuído. Setup único de <span data-b="ini.setup|brl"></span>.</p>
+      <div class="cen3" data-cen3="ini"></div>
+    </div>
+    <div class="card receita">
+      <h3>Clínica estabelecida</h3>
+      <p class="sub">De 5 a 15 cirurgias por mês, já anuncia, quer lotar a agenda e subir ticket.</p>
+      <p class="tarifa">Cobrar <b><span data-b="est.fixo|brl"></span></b> fixos por mês + <b><span data-b="est.varp|pct"></span></b> do faturamento atribuído. Setup único de <span data-b="est.setup|brl"></span>.</p>
+      <div class="cen3" data-cen3="est"></div>
+    </div>
+    <div class="card demanda wide">
+      <h3>Três clientes fundadores</h3>
+      <p class="sub">Antes da tabela cheia. A HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
+      <ul class="tight">
+        <li>Fixo no piso: <b><span data-b="ini.piso|brl"></span></b> (iniciante) ou <b><span data-b="est.piso|brl"></span></b> (estabelecida), sem setup.</li>
+        <li>Mesma variável, contrato de 6 meses.</li>
+        <li>Em troca: direito de publicar o case com números e depoimento em vídeo.</li>
+        <li>Com 2 cases publicados, a tabela cheia passa a valer para os próximos.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Leitura rápida, com as premissas originais: no cenário pessimista o médico iniciante não recupera o que gasta e a clínica estabelecida apenas empata. Quem protege a relação nesse caso é o piso, um prazo de rampa de 90 dias combinado em contrato e a medição semanal. No cenário médio, a margem das cirurgias devolve ao médico entre 3 e 5 vezes o que ele gasta com marketing.</p>
+</section>
+
+<section id="mercado">
+  <h2>Mercado</h2>
+  <p class="lead">Um procedimento de ticket alto, vendido cada vez mais por redes com preço de entrada e parcelamento, e por médicos que tentam ser escolhidos pelo nome.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v num">R$ 10 a 40 mil</div><div class="d">Faixa de preço de um transplante no Brasil, segundo guias de preço de 2026.</div></div>
+    <div class="tile"><div class="v num">R$ 15 a 16 mil</div><div class="d">Preço de entrada das redes: Stanley's (R$ 14.999, pacote) e Novofio (a partir de R$ 16 mil).</div></div>
+    <div class="tile"><div class="v num">~15 mil</div><div class="d">Anúncios ativos no Brasil com "transplante capilar" na Biblioteca de Anúncios da Meta.</div></div>
+    <div class="tile"><div class="v num">R$ 70 mi → 120 mi</div><div class="d">Faturamento da Novofio em 2025 e projeção para 2026, com meta de 100 unidades.</div></div>
+  </div>
+  <div class="grid">
+    <div class="card plain">
+      <h3>O que os números dizem</h3>
+      <ul class="tight">
+        <li>As redes puxam o crescimento. A Stanley's declara mais de R$ 200 milhões por ano com mais de 70 clínicas.</li>
+        <li>O censo da ABCRC de 2023 fala em cerca de 6 mil transplantes por ano. O faturamento das redes sugere um mercado bem maior. <span class="tag hip">inferência</span></li>
+        <li>Membros da ISHRS relatam 20% mais pacientes por médico desde 2021.</li>
+        <li>A cirurgia dura de 8 a 10 horas, segundo o CFM. O teto prático é uma por dia por equipe, o que limita o quanto a agenda cresce.</li>
+      </ul>
+    </div>
+    <div class="card plain">
+      <h3>Quem é o médico que compra</h3>
+      <ul class="tight">
+        <li>Muitos operam para terceiros. Um concorrente fala direto com quem "vive de plantão" e "ganha só R$ 1.500 por transplante em outras clínicas".</li>
+        <li>O alvo declarado do maior concorrente é a clínica travada "entre 5 e 8 cirurgias por mês".</li>
+        <li>Pós-graduações anunciam tricologia como "uma das áreas com maior crescimento na Dermatologia": entra médico novo todo ano.</li>
+        <li>Só dermatologista ou cirurgião plástico com RQE pode fazer publicidade de transplante. Isso reduz o universo de clientes que você pode atender com anúncio.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="anuncios">
+  <h2>Radar de anúncios</h2>
+  <p class="lead">Biblioteca de Anúncios da Meta, Brasil, anúncios ativos, lidos em 24 e 25 de dezembro de 2026. Os exemplos vêm da ordenação por impressões que você enviou.</p>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Volume por termo</h3>
+      <div class="bars" aria-label="Anúncios ativos por termo de busca">
+        <div class="bar-row"><span>transplante capilar</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="num">~15.000</span></div>
+        <div class="bar-row"><span>calvície avaliação</span><div class="bar-track"><div class="bar-fill" style="width:38.4%"></div></div><span class="num">~5.800</span></div>
+        <div class="bar-row"><span>tricologia</span><div class="bar-track"><div class="bar-fill" style="width:32.7%"></div></div><span class="num">~4.900</span></div>
+        <div class="bar-row"><span>implante capilar</span><div class="bar-track"><div class="bar-fill" style="width:6.5%"></div></div><span class="num">~1.000</span></div>
+      </div>
+      <p class="note">Contagens estimadas pela própria Meta. Um anunciante costuma ter várias versões do mesmo anúncio.</p>
+    </div>
+    <div class="card plain">
+      <h3>Quatro padrões</h3>
+      <ul class="tight">
+        <li><b>Redes vendem escala e pagamento.</b> Dos 23 anúncios mais veiculados de "transplante capilar", 9 são do Grupo Capilar Brasil.</li>
+        <li><b>Médico autoral responde com naturalidade e autoria.</b> Hairline planejada, sem raspar, "eu mesmo opero".</li>
+        <li><b>Tricologia é porta de entrada.</b> Tratamento clínico primeiro, cirurgia quando há indicação.</li>
+        <li><b>O clique vai para o perfil.</b> A maioria dos médicos impulsiona post e manda para o Instagram, sem caminho até a avaliação. É onde a pré-venda da HZL entra.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Anunciante</th><th>Gancho ou oferta (trecho do anúncio)</th><th>O que vende</th><th>Destino</th></tr></thead>
+      <tbody>
+        <tr class="sep"><th colspan="4">Redes</th></tr>
+        <tr><th>Grupo Capilar Brasil</th><td class="q">"O que as clínicas fazem em dois até mesmo três procedimentos, o Grupo Capilar Brasil faz em apenas um. Não temos limites de folículos."</td><td>Densidade e volume, sistema com nome próprio</td><td><a href="https://www.facebook.com/ads/library/?id=875915101461641">Site</a></td></tr>
+        <tr><th>Grupo Capilar Brasil</th><td class="q">"Transplante Capilar Programado: você paga mês a mês e já garante a sua data."</td><td>Pagamento antes da cirurgia, preço travado</td><td><a href="https://www.facebook.com/ads/library/?id=1608562317482564">Site</a></td></tr>
+        <tr><th>Grupo Capilar Brasil</th><td class="q">"Recorde mundial de extração: 17.022 folículos."</td><td>Recorde como prova</td><td><a href="https://www.facebook.com/ads/library/?id=1704129790638450">Site</a></td></tr>
+        <tr><th>Insparya</th><td class="q">"Mais de 80.000 casos de sucesso [...] marque a sua consulta de avaliação capilar gratuita."</td><td>Escala, prêmios, avaliação gratuita</td><td><a href="https://www.facebook.com/ads/library/?id=2476420432878387">Agendamento</a></td></tr>
+        <tr class="sep"><th colspan="4">Médicos autorais</th></tr>
+        <tr><th>Dr. Marcio Moraes (Fiorio)</th><td class="q">"Transplante não é sobre quantidade de fios. É sobre naturalidade."</td><td>Planejamento e desenho da hairline</td><td><a href="https://www.facebook.com/ads/library/?id=1624193658666231">Perfil do Instagram</a></td></tr>
+        <tr><th>Dr. Maurício Reis</th><td class="q">"Precisa raspar o cabelo inteiro para fazer transplante capilar? Não."</td><td>Sem raspagem, dúvida respondida</td><td><a href="https://www.facebook.com/ads/library/?id=1291367579667012">Perfil do Instagram</a></td></tr>
+        <tr><th>Dra. Loreni Perácio</th><td class="q">"O transplante capilar feminino pela técnica No Shaving representa uma verdadeira evolução."</td><td>Nicho feminino</td><td><a href="https://www.facebook.com/ads/library/?id=28670817182611831">Perfil do Instagram</a></td></tr>
+        <tr><th>Instituto Almeida</th><td class="q">"Cada detalhe da hairline é cuidadosamente planejado para garantir um resultado natural."</td><td>Naturalidade, nome do médico</td><td><a href="https://www.facebook.com/ads/library/?id=1817105852316535">Perfil do Instagram</a></td></tr>
+        <tr class="sep"><th colspan="4">Tricologia</th></tr>
+        <tr><th>Dr. Paulo Lu Tai Zon</th><td class="q">"Nós não somos uma franquia. Temos centro cirúrgico próprio, com todas as cirurgias realizadas por mim."</td><td>Autoria contra as redes</td><td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=BR&amp;media_type=all&amp;q=Tricologia&amp;search_type=keyword_unordered&amp;sort_data[direction]=desc&amp;sort_data[mode]=total_impressions">WhatsApp</a></td></tr>
+        <tr><th>Dra. Carolina Pedrollo</th><td class="q">"Nem toda calvície precisa de transplante. E esse resultado é a prova disso."</td><td>Tratamento clínico (MMP) como entrada</td><td>Perfil do Instagram</td></tr>
+        <tr><th>Dr. Carlos Bedin</th><td class="q">"Avaliação, que define se há indicação e pode concluir que não há."</td><td>Honestidade da indicação, processo à mostra</td><td>Perfil do Instagram</td></tr>
+        <tr><th>Dr. Bruno Saraiva</th><td class="q">"Queda de cabelo na adolescência? É mais comum do que parece!"</td><td>Conteúdo educativo, 3 anúncios no topo</td><td>Perfil e WhatsApp</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">As mídias dos anúncios não foram vistas, só o texto. Os links abrem o anúncio na Biblioteca; anúncios encerrados deixam de aparecer.</p>
+</section>
+
+<section id="concorrentes">
+  <h2>Concorrentes</h2>
+  <p class="lead">Quem já vende marketing para médico de transplante. Promessas e números são os que cada um declara nas próprias páginas e anúncios, sem verificação independente.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Quem</th><th>Formato</th><th>Promessa declarada</th><th>Para quem</th><th>Prova declarada</th><th>Preço</th></tr></thead>
+      <tbody>
+        <tr><th>Aza Marketing<br><span class="sub">anuncia pela página Hiago Lemos</span></th><td>Assessoria que opera</td><td class="q">"A Aza assume tudo: tráfego, criativos e atendimento, até o paciente sentar na sua cadeira."</td><td>Clínica travada "entre 5 e 8 cirurgias por mês" que já trocou de agência</td><td>110 a 126 clínicas, case de "retorno de 59x", vlogs de visita a clínicas</td><td>Não divulga. Entrada por consultoria gratuita de 40 min; contrato de 6 meses; formulário aceita verba a partir de R$ 1 a 2 mil</td></tr>
+        <tr><th>Transplante que Vende<br><span class="sub">Marcelo Branco</span></th><td>Programa de aceleração</td><td class="q">"De 20 a 60 avaliações altamente qualificadas todo mês" e script para fechar de 4 a 15 transplantes</td><td>Médico que já opera, vive de plantão e quer deixar de operar para outras clínicas</td><td>"+30 médicos", "R$ 10 milhões em transplantes vendidos"</td><td>Não divulga</td></tr>
+        <tr><th>Entrantes pequenos<br><span class="sub">Juan Moura, Método Autoridade Sem Câmera, Avance Marketing</span></th><td>Agência ou consultoria</td><td>Autoridade, posicionamento, vídeo com IA "sem parar a rotina para gravar"</td><td>Médicos, dentistas e estética</td><td>Páginas com 5 a 11 seguidores</td><td>Não divulga</td></tr>
+        <tr><th>Agências generalistas<br><span class="sub">com página para o nicho</span></th><td>Agência</td><td>Tráfego e captação para clínicas capilares</td><td>Qualquer clínica</td><td>Genérica</td><td>R$ 3 a 10 mil por mês, citado nas páginas</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h3>Onde cada um está</h3>
+      <svg viewBox="0 0 520 380" role="img" aria-label="Quadrante: no eixo horizontal, vende volume ou constrói o nome do médico; no eixo vertical, ensina ou opera pelo médico. Aza e agências generalistas operam e vendem volume. Transplante que Vende ensina e vende volume. O espaço de operar e construir o nome do médico está vazio e é a hipótese para a HZL.">
+        <line class="q-axis" x1="260" y1="30" x2="260" y2="340"/>
+        <line class="q-axis" x1="30" y1="185" x2="490" y2="185"/>
+        <text class="q-t" x="260" y="20">Opera pelo médico</text>
+        <text class="q-t" x="260" y="362">Ensina o médico a fazer</text>
+        <text class="q-s" x="84" y="178">Vende volume</text>
+        <text class="q-s" x="430" y="178">Constrói o nome</text>
+        <rect class="chip-d" x="62" y="62" width="150" height="30" rx="15"/><text class="chip-t" x="137" y="77">Aza Marketing</text>
+        <rect class="chip-d" x="48" y="116" width="170" height="30" rx="15"/><text class="chip-t" x="133" y="131">Agências generalistas</text>
+        <rect class="chip-d" x="44" y="238" width="178" height="30" rx="15"/><text class="chip-t" x="133" y="253">Transplante que Vende</text>
+        <rect class="chip-you" x="306" y="76" width="150" height="34" rx="17"/><text class="chip-t" x="381" y="93">HZL (hipótese)</text>
+        <rect class="chip-soft" x="300" y="240" width="170" height="30" rx="15"/><text class="chip-soft-t" x="385" y="255">Entrantes, sem prova</text>
+      </svg>
+      <p class="note">Posições atribuídas por mim a partir do que cada um promete.</p>
+    </div>
+    <div class="card plain">
+      <h3>O que isso muda para a HZL</h3>
+      <ul class="tight">
+        <li><b>Pré-venda operada não é mais diferencial.</b> A Aza já entrega "uma pessoa específica para atender e entregar o paciente na sua cadeira".</li>
+        <li><b>O inimigo "agência que promete e some" já tem dono.</b> Os dois concorrentes usam essa fala.</li>
+        <li><b>Ninguém vende o nome do médico.</b> O Transplante que Vende promete o contrário: resultado "sem precisar criar conteúdo".</li>
+        <li><b>A entrada deles é um diagnóstico.</b> Consultoria gratuita de 40 minutos e um raio-x comercial com cliente oculto. Sua porta de entrada precisa ser tão concreta quanto.</li>
+        <li><b>Prova é o que falta.</b> Sem case capilar, a comparação direta com a Aza é perdida. Daí os clientes fundadores.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="estrategia">
+  <h2>Leitura estratégica pelo método Vinci</h2>
+  <p class="lead">As dez perguntas do método, na ordem, aplicadas à HZL nesta vertical. É dedução pelo método a partir do que foi lido, não fala da Tay Dantas. Sem entrevistas com médicos de transplante, tudo sobre o público é hipótese.</p>
+  <ol class="vinci">
+    <li><span class="pq">Quem é o público e o que tem em comum?</span> <span class="tag hip">hipótese</span>
+      <p>O médico que opera bem e quer ser procurado pelo próprio nome, sem virar franquia nem vendedor. Dois momentos: o que ainda opera para terceiros e o que tem clínica e travou em 5 a 8 cirurgias por mês.</p></li>
+    <li><span class="pq">O que dói na prática e na identidade?</span> <span class="tag hip">hipótese</span>
+      <p>Na prática: centro cirúrgico parado, lead que não vira avaliação, agência e secretária se culpando. Na identidade: ser comparado por preço com uma rede quando se vê como cirurgião autoral, e o receio de parecer mercantilista diante dos colegas e do conselho.</p></li>
+    <li><span class="pq">Com quem ele compara?</span> <span class="tag dado">lido</span>
+      <p>Aza, Transplante que Vende, a agência local, a secretária, virar franqueado ou operar para uma rede, e continuar vivendo de indicação.</p></li>
+    <li><span class="pq">Que tensão do mundo abre espaço?</span> <span class="tag dado">lido</span>
+      <p>As redes transformaram o transplante em disputa de folículo, parcela e avaliação gratuita. Os médicos autorais reagem nos próprios anúncios: "não somos uma franquia", "não é sobre quantidade de fios".</p></li>
+    <li><span class="pq">Qual impacto a marca promete?</span> <span class="tag hip">hipótese</span>
+      <p>Ser escolhido pelo nome. A promessa está logo abaixo.</p></li>
+    <li><span class="pq">O que impede o médico de chegar lá?</span> <span class="tag hip">hipótese</span>
+      <p>A comoditização: enquanto o paciente compara número de folículos e valor de parcela, o médico autoral perde para quem tem escala.</p></li>
+    <li><span class="pq">Por que acreditariam na HZL?</span> <span class="tag alerta">gargalo</span>
+      <p>Há histórico com clínicas de estética e um processo de pré-venda rodando. Não há case de transplante. É o ponto mais fraco e o que define o preço de entrada.</p></li>
+    <li><span class="pq">Como reconheceriam a marca sem ler o nome?</span> <span class="tag neutro">em aberto</span>
+      <p>Não definido para esta vertical. O concorrente tem um formato reconhecível: o vlog de visita a clínicas.</p></li>
+    <li><span class="pq">Qual formato repetível leva isso ao público?</span> <span class="tag hip">hipótese</span>
+      <p>Dois para testar de 4 a 6 vezes cada: desmontar um anúncio de rede e mostrar como o médico autoral responderia; e o bastidor de um caso do anúncio até a cirurgia, com números.</p></li>
+    <li><span class="pq">Como a atenção vira receita?</span> <span class="tag dado">modelado</span>
+      <p>Diagnóstico comercial, proposta com a conta desta página, contrato de 6 meses. Um indicador por etapa: diagnósticos marcados, propostas, contratos, cirurgias atribuídas por cliente.</p></li>
+  </ol>
+  <blockquote class="promessa">"Eu construo cirurgiões capilares que o paciente escolhe pelo nome, mesmo com uma rede mais barata na mesma cidade."
+    <small>Promessa a testar. Ela cai se os médicos disserem que a dor é falta de avaliações, e não comparação com rede. Nesse caso a promessa volta para agenda cirúrgica cheia.</small>
+  </blockquote>
+  <div class="grid three">
+    <div class="card plain"><h3>Inimigo</h3><p>A guerra do folículo: ser comparado por preço e quantidade. É algo que o médico autoral já rejeita em público.</p></div>
+    <div class="card plain"><h3>Categoria</h3><p>Assessoria de marca e agenda cirúrgica. Uma evolução da assessoria de marketing, que o médico já conhece, em vez de um nome inventado.</p></div>
+    <div class="card plain"><h3>Próximo passo</h3><p>Entrevistar 5 médicos de transplante. Perguntas: com quem se compara, o que fez trocar de agência, como quer ser visto. Os perfis abaixo são a lista.</p></div>
+  </div>
+</section>
+
+<section id="perfis">
+  <h2>Perfis de referência</h2>
+  <p class="lead">Os 15 perfis de Instagram enviados. O Instagram limitou o acesso automático depois das primeiras leituras: 3 foram lidos e 12 seguem pendentes.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Perfil</th><th class="n">Seguidores</th><th class="n">Posts</th><th>Como se apresenta</th><th>Anuncia?</th><th>Situação</th></tr></thead>
+      <tbody id="perfis-body"></tbody>
+    </table>
+  </div>
+  <p class="note">Leitura pública de 25 de dezembro de 2026. "Anuncia" considera só o que apareceu nas amostras da Biblioteca de Anúncios.</p>
+</section>
+
+<section id="calculadora">
+  <div class="calc-top">
+    <div>
+      <h2>Calculadora</h2>
+      <p class="lead">Altere qualquer campo. Os três cenários, a resposta direta e os modelos de cobrança recalculam na hora.</p>
+    </div>
+    <button class="btn" id="reset" type="button">Voltar às premissas originais</button>
+  </div>
+  <div class="seg" role="group" aria-label="Perfil do médico">
+    <button type="button" id="tab-ini" aria-pressed="true">Médico iniciante</button>
+    <button type="button" id="tab-est" aria-pressed="false">Clínica estabelecida</button>
+  </div>
+  <div class="scroll">
+    <table id="calc">
+      <thead><tr><th>Premissa</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th></tr></thead>
+      <tbody id="calc-in"></tbody>
+      <tbody id="calc-out"></tbody>
+    </table>
+  </div>
+  <div class="legend"><span><i style="background:var(--marca)"></i>Anúncios</span><span><i style="background:var(--demanda)"></i>Fee da HZL</span><span><i style="background:var(--receita)"></i>Sobra para o médico</span></div>
+  <h4>Premissas do perfil</h4>
+  <div class="perfil-in" id="perfil-in"></div>
+  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico 3 vezes o que ele gasta com marketing.</p>
+</section>
+
+<section id="modelos">
+  <h2>Modelos de cobrança</h2>
+  <p class="lead">Três formas de cobrar o mesmo cliente, calculadas com os cenários do perfil selecionado na calculadora.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Modelo</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th><th>Risco para o médico</th></tr></thead>
+      <tbody id="modelos-body"></tbody>
+    </table>
+  </div>
+  <p class="note" id="modelos-nota"></p>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Qual escolher</h3>
+      <ul class="tight">
+        <li><b>Fixo puro</b> é o mais simples e o mais seguro para o médico. Você deixa dinheiro na mesa no cenário otimista e fica caro no pessimista.</li>
+        <li><b>Fixo + escada</b> sobe o fee por faixa de resultado, revista a cada mês. Protege os dois lados e é fácil de explicar.</li>
+        <li><b>Fixo + variável</b> é o que mais acompanha o resultado. É também o que mais se parece com pagamento por paciente.</li>
+      </ul>
+    </div>
+    <div class="card plain">
+      <h3>O ponto ético</h3>
+      <p>O Código de Ética Médica, no art. 59, veda ao médico oferecer ou aceitar remuneração por paciente encaminhado ou recebido. Um contrato que paga a assessoria por cirurgia fechada pode ser lido assim, e quem responde no conselho é o médico.</p>
+      <p>Agências do setor já cobram parte do fee sobre faturamento, então a prática existe. Antes de assinar o primeiro contrato com variável, passe a minuta por um advogado de direito médico. <span class="tag alerta">alerta, não parecer</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <h2>Oferta sugerida</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>O que entra</h3>
+      <ul class="tight">
+        <li>Posicionamento e marca pessoal do médico: promessa, formato de conteúdo e roteiros.</li>
+        <li>Anúncios com destino certo: WhatsApp ou avaliação, não o perfil.</li>
+        <li>Pré-venda: qualificação do lead, agendamento e confirmação da avaliação.</li>
+        <li>Tricologia clínica como produto de entrada quando o médico oferece.</li>
+        <li>Medição até a cirurgia, com relatório semanal por etapa do funil.</li>
+      </ul>
+    </div>
+    <div class="card demanda">
+      <h3>Quem pode ser cliente</h3>
+      <ul class="tight">
+        <li>Dermatologista ou cirurgião plástico com RQE. Sem isso, a publicidade de transplante é infração ética.</li>
+        <li>Centro cirúrgico próprio ou contratado, com equipe.</li>
+        <li>Ticket a partir de R$ 14 mil. Abaixo disso a conta não fecha contra as redes.</li>
+        <li>Verba de anúncio a partir de R$ 4 mil por mês e alguém na clínica para fechar a avaliação.</li>
+      </ul>
+    </div>
+    <div class="card receita">
+      <h3>A conta para mostrar ao médico</h3>
+      <p>Cenário médio do perfil selecionado na calculadora:</p>
+      <ul class="tight">
+        <li>Ele investe <b data-b="cur.med.invest|brl"></b> por mês (anúncios + assessoria).</li>
+        <li>Recebe cerca de <b data-b="cur.med.cir|dec"></b> cirurgias e <b data-b="cur.med.fat|brl"></b> de faturamento.</li>
+        <li>Depois dos custos da cirurgia e do marketing, sobram <b data-b="cur.med.lucro|brl"></b>.</li>
+        <li>Cada real em marketing volta <b data-b="cur.med.retorno|x"></b> em margem.</li>
+      </ul>
+      <p class="sub">Mostre também o pessimista. Promessa de resultado é vedada, e o médico confia mais em quem mostra o pior caso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="riscos">
+  <h2>Riscos, limites e fontes</h2>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Limites deste estudo</h3>
+      <ul class="tight">
+        <li>Não existe benchmark público de custo por lead e fechamento específico de transplante capilar no Brasil. Os cenários são faixas, não previsões.</li>
+        <li>A HZL não tem dados próprios de campanha capilar. O primeiro cliente substitui estas premissas por números reais.</li>
+        <li>Números de concorrentes são alegações deles.</li>
+        <li>Dos anúncios foi lido o texto, não o vídeo nem a imagem.</li>
+        <li>12 dos 15 perfis de Instagram não puderam ser lidos.</li>
+      </ul>
+    </div>
+    <div class="card plain">
+      <h3>Regras do CFM a respeitar</h3>
+      <ul class="tight">
+        <li><b>Parecer 3/2023:</b> qualquer médico com CRM pode operar, mas a divulgação publicitária e a responsabilidade técnica são privativas de dermatologista ou cirurgião plástico com RQE.</li>
+        <li><b>Resolução 2.336/2023:</b> regras da publicidade médica, incluindo o uso de antes e depois com finalidade educativa.</li>
+        <li><b>Código de Ética, art. 59:</b> remuneração por paciente encaminhado é vedada.</li>
+        <li>Nada de resultado garantido nos anúncios nem na proposta ao médico.</li>
+      </ul>
+    </div>
+  </div>
+  <h4>Fontes</h4>
+  <ol class="fontes">
+    <li><a href="https://www.gazetasp.com.br/gazeta-mais/estilo-de-vida/quanto-custa-um-transplante-capilar-no-brasil-veja-a-media-de-preco-atualizada-valores-por-procedimento-e-o-que-influencia-o-custo/">Gazeta SP: preço médio do transplante capilar</a></li>
+    <li><a href="https://plusdin.com.br/quanto-custa-um-transplante-capilar/">Plusdin: preços reais no Brasil</a></li>
+    <li><a href="https://istoedinheiro.com.br/com-parcelamento-de-ate-18-vezes-rede-quer-democratizar-transplante-capilar">IstoÉ Dinheiro: Stanley's, pacote e parcelamento</a></li>
+    <li><a href="https://www.portaltela.com/noticias/economia/2026/04/21/novofio-planeja-dobrar-de-tamanho-ate-2026-por-demanda-de-transplante-capilar/">Portal Tela: Novofio, faturamento e preço inicial</a></li>
+    <li><a href="https://www.metropoles.com/saude/transplante-capilar-5-perguntas">Metrópoles: censo ABCRC 2023</a></li>
+    <li><a href="https://www.prnewswire.com/br/comunicados-para-a-imprensa/nova-pesquisa-descobre-que-adultos-mais-jovens-mais-mulheres-procuram-tratamento-para-queda-de-cabelo-302475127.html">ISHRS: pesquisa com membros</a></li>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=BR&amp;media_type=all&amp;q=transplante%20capilar&amp;search_type=keyword_unordered&amp;sort_data[direction]=desc&amp;sort_data[mode]=total_impressions">Biblioteca de Anúncios: transplante capilar</a></li>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=BR&amp;media_type=all&amp;q=Tricologia&amp;search_type=keyword_unordered&amp;sort_data[direction]=desc&amp;sort_data[mode]=total_impressions">Biblioteca de Anúncios: tricologia</a></li>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=BR&amp;media_type=all&amp;search_type=page&amp;view_all_page_id=243858098802432">Biblioteca de Anúncios: Aza Marketing (página Hiago Lemos)</a></li>
+    <li><a href="https://azamarketing.com.br/implantes/">Aza Marketing: página de transplantes capilares</a></li>
+    <li><a href="https://www.marcelobranco.com.br/">Transplante que Vende: página principal</a></li>
+    <li><a href="https://www.marcelobranco.com.br/transplantequevende-viverdetransplante">Transplante que Vende: programa de aceleração</a></li>
+    <li><a href="https://babitonhela.com/blog/custo-por-lead-brasil-benchmarks/">Babi Tonhela: benchmarks de custo por lead</a></li>
+    <li><a href="https://fourads.com.br/blog/quanto-investir-em-trafego-pago-para-clinica-de-estetica">Four Ads: custo por lead em clínicas de estética</a></li>
+    <li><a href="https://www.mgma.com/articles/why-cost-per-lead-doesnt-tell-you-what-a-new-patient-costs">MGMA: custo por lead e custo por paciente</a></li>
+    <li><a href="https://babitonhela.com/blog/quanto-custa-agencia-marketing-digital/">Babi Tonhela: modelos de cobrança de agência</a></li>
+    <li><a href="https://www.abcdacomunicacao.com.br/na-esteira-da-concorrencia-medica-agencia-especializada-troca-taxa-fixa-por-fatia-no-faturamento-de-clinicas-e-projeta-r-8-milhoes/">ABC da Comunicação: agência com fatia do faturamento</a></li>
+    <li><a href="https://portal.cfm.org.br/noticias/transplante-capilar-e-ato-medico-e-deve-ser-realizado-em-condicoes-adequadas-de-seguranca/">CFM: Parecer 3/2023 sobre transplante capilar</a></li>
+    <li><a href="https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2023/2336_2023.pdf">CFM: Resolução 2.336/2023</a></li>
+    <li><a href="https://portal.cfm.org.br/etica-medica/codigo-2010/codigo-de-etica-medica-res-1931-2009-capitulo-viii-remuneracao-profissional/">CFM: Código de Ética, remuneração profissional</a></li>
+  </ol>
+</section>
+
+<footer>Estudo interno da HZL. Premissas e hipóteses estão marcadas como tal e devem ser trocadas por dados reais assim que houver o primeiro cliente.</footer>
+
+</div>
+
+<script>
+// ---------- Premissas originais ----------
+const DEFAULTS = {
+  ini: { cap: 8, margem: 55, fixo: 4500, varp: 4, custo: 3800, setup: 3000, piso: 3500, fixoPuro: 6000,
+    escada: [[3, 2500], [6, 5500]], clinPct: 0, clinTicket: 3000,
+    cen: {
+      pes: { verba: 4000, cpl: 60, ag: 15, comp: 60, fech: 15, ticket: 14000 },
+      med: { verba: 4000, cpl: 40, ag: 22, comp: 70, fech: 25, ticket: 16000 },
+      oti: { verba: 5000, cpl: 28, ag: 28, comp: 75, fech: 30, ticket: 18000 } } },
+  est: { cap: 20, margem: 60, fixo: 9000, varp: 4, custo: 5500, setup: 6000, piso: 6000, fixoPuro: 14000,
+    escada: [[6, 8000], [13, 18000]], clinPct: 0, clinTicket: 3000,
+    cen: {
+      pes: { verba: 12000, cpl: 70, ag: 15, comp: 60, fech: 15, ticket: 18000 },
+      med: { verba: 14000, cpl: 45, ag: 22, comp: 70, fech: 25, ticket: 22000 },
+      oti: { verba: 16000, cpl: 30, ag: 28, comp: 75, fech: 30, ticket: 26000 } } }
+};
+const CENS = [['pes', 'Pessimista'], ['med', 'Médio'], ['oti', 'Otimista']];
+const ROWS_IN = [
+  ['verba', 'Verba de anúncios por mês', 'R$', 100],
+  ['cpl', 'Custo por lead', 'R$', 1],
+  ['ag', 'Leads que agendam avaliação', '%', 1],
+  ['comp', 'Agendados que comparecem', '%', 1],
+  ['fech', 'Avaliações que fecham cirurgia', '%', 1],
+  ['ticket', 'Ticket da cirurgia', 'R$', 500]
+];
+const PROF_IN = [
+  ['cap', 'Teto de cirurgias por mês (agenda)', '', 1],
+  ['margem', 'Margem por cirurgia antes do marketing', '%', 1],
+  ['fixo', 'Fee fixo mensal da HZL', 'R$', 100],
+  ['varp', 'Variável sobre faturamento atribuído', '%', 0.5],
+  ['custo', 'Custo da HZL para servir o cliente', 'R$', 100],
+  ['clinPct', 'Avaliações que fecham tratamento clínico', '%', 1],
+  ['clinTicket', 'Ticket do tratamento clínico', 'R$', 100]
+];
+const PERFIS = [
+  ['drbrunocabelo', '36 mil', '1.533', '"Referência em Tricologia. Queda de cabelo e calvície têm solução. +1000 casos tratados." Tricologia clínica em Manaus.', 'Sim: 3 anúncios entre os mais veiculados de tricologia', 'lido'],
+  ['medtour_servicosmedicos', '49 mil', '911', 'Empresa com responsável técnico. "Consulta gratuita pelo link", destaques de planejamento e antes e depois.', 'Não apareceu nas amostras', 'lido'],
+  ['georgenhauagge', '194 mil', '3.547', '"Cirurgia Facial e Capilar. Aprenda o que te embeleza e o que evitar. 17 anos, +20 mil pacientes. Palestrante internacional, autor." Marca pessoal grande, educativa.', 'Não apareceu nas amostras', 'lido'],
+  ['drajulianearaujo_', '', '', '', 'Uma página com o mesmo nome tem anúncios ativos; não confirmei que é o mesmo perfil', 'pendente'],
+  ['institutobrunosaraiva', '', '', 'Provável clínica do mesmo médico de drbrunocabelo; não confirmado', '', 'pendente'],
+  ['segredosdomeutransplante', '', '', '', '', 'pendente'],
+  ['ibramec.oficial', '', '', '', '', 'pendente'],
+  ['draisabellagoncalvess', '', '', '', '', 'pendente'],
+  ['drahevelynmendes', '', '', '', '', 'pendente'],
+  ['clinica.hausgarten', '', '', '', '', 'pendente'],
+  ['dr_yaselhernandez', '', '', '', '', 'pendente'],
+  ['dr.carlosbritocaj', '', '', '', '', 'pendente'],
+  ['dr.lucasmvieira', '', '', '', '', 'pendente'],
+  ['draflaviasalema', '', '', '', '', 'pendente'],
+  ['dra.tayanebatistela', '', '', '', '', 'pendente']
+];
+
+// ---------- Estado ----------
+const clone = o => JSON.parse(JSON.stringify(o));
+let S = { tab: 'ini', cfg: clone(DEFAULTS) };
+
+// ---------- Cálculo (função pura) ----------
+function calc(P, c) {
+  const leads = c.cpl > 0 ? c.verba / c.cpl : 0;
+  const agend = leads * c.ag / 100;
+  const real = agend * c.comp / 100;
+  const demanda = real * c.fech / 100;
+  const cir = Math.min(demanda, Math.max(0, P.cap));
+  const fatCir = cir * c.ticket;
+  const fatClin = real * P.clinPct / 100 * P.clinTicket;
+  const fat = fatCir + fatClin;
+  const mb = fat * P.margem / 100;
+  const feeC = P.fixo + fat * P.varp / 100;
+  let degrau = 0;
+  for (const [n, v] of P.escada) if (cir >= n) degrau = v;
+  const feeB = P.fixo + degrau;
+  const feeA = P.fixoPuro;
+  const invest = c.verba + feeC;
+  const lucro = mb - invest;
+  const retorno = invest > 0 ? mb / invest : 0;
+  const teto = Math.max(0, mb / 3 - c.verba);
+  return { leads, agend, real, demanda, cir, capped: demanda > P.cap, fatCir, fatClin, fat, mb, feeA, feeB, feeC,
+    invest, lucro, retorno, teto, cac: cir > 0 ? c.verba / cir : null, hzl: feeC - P.custo,
+    retA: (c.verba + feeA) > 0 ? mb / (c.verba + feeA) : 0, retB: (c.verba + feeB) > 0 ? mb / (c.verba + feeB) : 0 };
+}
+function all() {
+  const out = {};
+  for (const p of ['ini', 'est']) {
+    out[p] = Object.assign({}, S.cfg[p]);
+    for (const [k] of CENS) out[p][k] = calc(S.cfg[p], S.cfg[p].cen[k]);
+  }
+  out.cur = out[S.tab];
+  return out;
+}
+
+// ---------- Formatação ----------
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const F = {
+  brl: v => (v < 0 ? '−R$ ' : 'R$ ') + nf0.format(Math.abs(Math.round(v))),
+  int: v => nf0.format(Math.round(v)),
+  dec: v => nf1.format(v),
+  pct: v => nf1.format(v).replace(',0', '') + '%',
+  x: v => (v < 1 ? nf2.format(v) : nf1.format(v)) + '×'
+};
+function estado(r) {
+  if (r >= 3) return ['ok', 'paga com folga'];
+  if (r >= 1.5) return ['warn', 'apertado'];
+  if (r >= 1) return ['warn', 'empata'];
+  return ['bad', 'não se paga'];
+}
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+// ---------- Montagem dos campos (uma vez por troca de perfil) ----------
+function campo(id, val, unit, step, label) {
+  const pre = unit === 'R$' ? '<span>R$</span>' : '';
+  const pos = unit === '%' ? '<span>%</span>' : '';
+  return `<span class="field">${pre}<input type="number" id="${id}" value="${val}" min="0" step="${step}" inputmode="decimal" aria-label="${esc(label)}">${pos}</span>`;
+}
+function buildInputs() {
+  const p = S.tab, P = S.cfg[p];
+  document.getElementById('calc-in').innerHTML = ROWS_IN.map(([k, lab, unit, step]) =>
+    `<tr><th scope="row">${lab}</th>` + CENS.map(([c, cn]) =>
+      `<td class="inp">${campo(`c-${p}-${c}-${k}`, P.cen[c][k], unit, step, lab + ', cenário ' + cn)}</td>`).join('') + '</tr>').join('');
+  document.getElementById('perfil-in').innerHTML = PROF_IN.map(([k, lab, unit, step]) =>
+    `<label for="p-${p}-${k}">${lab} ${campo(`p-${p}-${k}`, P[k], unit, step, lab)}</label>`).join('');
+  document.getElementById('tab-ini').setAttribute('aria-pressed', String(p === 'ini'));
+  document.getElementById('tab-est').setAttribute('aria-pressed', String(p === 'est'));
+}
+
+// ---------- Saídas ----------
+const OUT = [
+  ['sep', 'Funil'],
+  ['leads', 'Leads', r => F.int(r.leads)],
+  ['agend', 'Avaliações agendadas', r => F.dec(r.agend)],
+  ['real', 'Avaliações realizadas', r => F.dec(r.real)],
+  ['cir', 'Cirurgias no mês', r => F.dec(r.cir) + (r.capped ? ' <span class="tag neutro">teto da agenda</span>' : '')],
+  ['sep', 'Dinheiro do médico'],
+  ['fat', 'Faturamento atribuído', r => F.brl(r.fat)],
+  ['cac', 'Custo de anúncio por cirurgia', r => r.cac === null ? 'sem cirurgia' : F.brl(r.cac)],
+  ['mb', 'Margem das cirurgias', r => F.brl(r.mb)],
+  ['feeC', 'Fee da HZL (fixo + variável)', r => F.brl(r.feeC)],
+  ['invest', 'Marketing total (anúncios + fee)', r => F.brl(r.invest)],
+  ['lucro', 'Sobra para o médico', r => F.brl(r.lucro), 'total'],
+  ['retorno', 'Retorno sobre o marketing', r => { const [c, t] = estado(r.retorno); return F.x(r.retorno) + ` <span class="pill ${c}">${t}</span>`; }],
+  ['split', 'Para onde vai a margem', r => splitBar(r)],
+  ['sep', 'Lado da HZL'],
+  ['teto', 'Teto de fee que o resultado sustenta', r => r.teto > 0 ? F.brl(r.teto) : 'nenhum'],
+  ['hzl', 'Margem da HZL neste cliente', r => F.brl(r.hzl)]
+];
+function splitBar(r) {
+  const verba = r.invest - r.feeC;
+  const total = Math.max(r.mb, r.invest, 1);
+  const w = v => (Math.max(0, v) / total * 100).toFixed(1);
+  const sobra = Math.max(0, r.lucro);
+  const txt = r.lucro < 0 ? `Faltam ${F.brl(-r.lucro)} para a margem cobrir o marketing.` : `Anúncios ${F.brl(verba)}, fee ${F.brl(r.feeC)}, sobra ${F.brl(sobra)}.`;
+  return `<div class="split" role="img" aria-label="${txt}"><i class="s-midia" style="width:${w(verba)}%"></i><i class="s-fee" style="width:${w(r.feeC)}%"></i><i class="s-sobra" style="width:${w(sobra)}%"></i></div>`;
+}
+function render() {
+  const A = all(), cur = A.cur;
+  // tabela de saídas
+  document.getElementById('calc-out').innerHTML = OUT.map(row => {
+    if (row[0] === 'sep') return `<tr class="sep"><th colspan="4">${row[1]}</th></tr>`;
+    const cls = row[3] ? ` class="${row[3]}"` : '';
+    return `<tr${cls}><th scope="row">${row[1]}</th>` + CENS.map(([c]) => `<td class="n">${row[2](cur[c])}</td>`).join('') + '</tr>';
+  }).join('');
+  // resposta direta
+  document.querySelectorAll('[data-cen3]').forEach(el => {
+    const p = el.dataset.cen3;
+    el.innerHTML = CENS.map(([c, cn]) => {
+      const r = A[p][c]; const [cls, t] = estado(r.retorno);
+      return `<div class="cen"><div class="lab">${cn}</div><div class="big num">${F.brl(r.feeC)}</div>` +
+        `<div class="small">fee no mês · ${F.dec(r.cir)} cirurgias · médico fatura ${F.brl(r.fat)}</div><span class="pill ${cls}">retorno ${F.x(r.retorno)} · ${t}</span></div>`;
+    }).join('');
+  });
+  // valores soltos no texto
+  document.querySelectorAll('[data-b]').forEach(el => {
+    const [path, fmt] = el.dataset.b.split('|');
+    const v = path.split('.').reduce((o, k) => o == null ? o : o[k], A);
+    el.textContent = v == null ? '' : F[fmt](v);
+  });
+  // modelos de cobrança
+  const P = S.cfg[S.tab];
+  const linha = (nome, desc, fee, ret, risco) => `<tr><th scope="row">${nome}<br><span class="sub">${desc}</span></th>` +
+    CENS.map(([c]) => { const r = cur[c]; const [cls, t] = estado(ret(r)); return `<td class="n">${F.brl(fee(r))}<br><span class="pill ${cls}">${F.x(ret(r))} · ${t}</span></td>`; }).join('') + `<td>${risco}</td></tr>`;
+  const esc1 = P.escada[0], esc2 = P.escada[1];
+  document.getElementById('modelos-body').innerHTML =
+    linha('Fixo puro', `${F.brl(P.fixoPuro)} por mês`, r => r.feeA, r => r.retA, '<span class="tag dado">baixo</span> Fee não depende de paciente.') +
+    linha('Fixo + escada', `${F.brl(P.fixo)} e sobe a partir de ${esc1[0]} e de ${esc2[0]} cirurgias`, r => r.feeB, r => r.retB, '<span class="tag hip">médio</span> Faixas de resultado, revistas todo mês.') +
+    linha('Fixo + variável', `${F.brl(P.fixo)} + ${F.pct(P.varp)} do faturamento atribuído`, r => r.feeC, r => r.retorno, '<span class="tag alerta">alto</span> Parecido com pagamento por paciente.');
+  document.getElementById('modelos-nota').textContent =
+    `Perfil selecionado: ${S.tab === 'ini' ? 'médico iniciante' : 'clínica estabelecida'}. Escada: +${F.brl(esc1[1])} a partir de ${esc1[0]} cirurgias no mês, +${F.brl(esc2[1])} a partir de ${esc2[0]}. Cada célula mostra o fee do mês e quanto a margem do médico devolve sobre o marketing total.`;
+}
+function renderPerfis() {
+  document.getElementById('perfis-body').innerHTML = PERFIS.map(([u, seg, posts, bio, ads, sit]) =>
+    `<tr><th scope="row"><a href="https://www.instagram.com/${encodeURIComponent(u)}/">@${esc(u)}</a></th><td class="n">${seg || '·'}</td><td class="n">${posts || '·'}</td>` +
+    `<td>${bio ? esc(bio) : '<span class="sub">não lido</span>'}</td><td>${ads ? esc(ads) : '<span class="sub">não verificado</span>'}</td>` +
+    `<td><span class="tag ${sit === 'lido' ? 'dado' : 'neutro'}">${sit}</span></td></tr>`).join('');
+}
+
+// ---------- Eventos e persistência ----------
+function onInput(e) {
+  const m = /^(c|p)-(ini|est)-(?:(pes|med|oti)-)?([a-zA-Z]+)$/.exec(e.target.id || '');
+  if (!m) return;
+  const v = parseFloat(String(e.target.value).replace(',', '.'));
+  const val = Number.isFinite(v) && v >= 0 ? v : 0;
+  if (m[1] === 'c') S.cfg[m[2]].cen[m[3]][m[4]] = val; else S.cfg[m[2]][m[4]] = val;
+  render();
+}
+function setTab(t) { S.tab = t; buildInputs(); render(); }
+function start(saved) {
+  if (saved && saved.cfg) {
+    for (const p of ['ini', 'est']) {
+      const src = saved.cfg[p] || {};
+      for (const [k] of PROF_IN) if (Number.isFinite(src[k])) S.cfg[p][k] = src[k];
+      for (const [c] of CENS) for (const [k] of ROWS_IN) if (src.cen && src.cen[c] && Number.isFinite(src.cen[c][k])) S.cfg[p].cen[c][k] = src.cen[c][k];
+    }
+    if (saved.tab === 'est') S.tab = 'est';
+  }
+  document.getElementById('calc-in').addEventListener('input', onInput);
+  document.getElementById('perfil-in').addEventListener('input', onInput);
+  document.getElementById('tab-ini').addEventListener('click', () => setTab('ini'));
+  document.getElementById('tab-est').addEventListener('click', () => setTab('est'));
+  document.getElementById('reset').addEventListener('click', () => { S.cfg = clone(DEFAULTS); buildInputs(); render(); });
+  renderPerfis(); buildInputs(); render();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ tab: S.tab, cfg: S.cfg }));
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>
