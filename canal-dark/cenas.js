@@ -234,6 +234,57 @@ const TIPOS = {
       if (on) caixa(110, y, l * on, h, { cor, r: 4 }); texto(q.texto, 110 + l * on + 36, y + 80, { tam: 60, cor, a: on });
     });
   },
+  // Um boneco para cada grupo de pessoas; "quando" muda a cor deles.
+  pessoas(c, t, m) {
+    const cols = 10;
+    for (let i = 0; i < c.total; i++) {
+      const px = 205 + (i % cols) * 168, py = 120 + Math.floor(i / cols) * 108, a = vai(t, 0.2 + i * 0.025, 0.4), on = vai(t, m[0] + (i % 17) * 0.06, 0.5);
+      x.save(); x.globalAlpha *= a; x.fillStyle = on > 0.5 ? VERM : CREME; x.beginPath(); x.arc(px, py, 19, 0, 7); x.fill(); x.beginPath(); x.roundRect(px - 31, py + 25, 62, 48, [28, 28, 6, 6]); x.fill(); x.restore();
+    }
+    texto(c.nota, 1810, 668, { tam: 30, peso: 500, cor: APAG, al: 'right', a: vai(t, 1, 0.5) });
+  },
+  // Empresa no centro e as irmas em volta; com segundo "quando", a crise se espalha.
+  rede(c, t, m) {
+    const cx = 960, cy = 365, pos = [[400, 190], [1520, 190], [400, 540], [1520, 540]];
+    c.irmas.forEach((n, i) => {
+      const a = vai(t, m[0] + i * 0.45, 0.5), ruim = c.alerta ? vai(t, m[1] + i * 0.35, 0.7) : 0, [px, py] = pos[i];
+      risco(cx, cy, px, py, LINHA, 6, a); risco(cx, cy, px, py, VERM, 8, ruim);
+      caixa(px - 270, py - 75, 540, 150, { borda: ruim > 0.8 ? VERM : CREME, a }); texto(n[0], px, py - 4, { tam: 50, al: 'center', a }); texto(n[1], px, py + 44, { tam: 34, peso: 500, cor: CREME, al: 'center', a });
+    });
+    const a = vai(t, 0.1, 0.5), v = c.alerta ? vai(t, m[1] - 0.4, 0.5) : 0;
+    caixa(cx - 210, cy - 90, 420, 180, { cor: v > 0.5 ? VERM : '#e6e2d8', a }); texto(c.centro, cx, cy + 28, { tam: 84, al: 'center', cor: v > 0.5 ? '#fff' : '#1b1f29', a });
+  },
+  // Lista de posicoes, uma em destaque.
+  ranking(c, t, m) {
+    for (let i = 0; i < c.total; i++) {
+      const y = 100 + i * 78, alvo = i + 1 === c.posicao, on = alvo ? vai(t, m[0], 0.6) : 0, a = vai(t, 0.1 + i * 0.1, 0.4);
+      caixa(110, y, 1700, 64, { r: 4, a }); if (on) caixa(110, y, 1700 * on, 64, { cor: VERM, r: 4 });
+      texto(i + 1 + 'º', 150, y + 47, { tam: 42, a, cor: on > 0.5 ? '#fff' : APAG });
+      if (alvo) { texto(c.nome, 290, y + 47, { tam: 44, a: on }); texto(c.valor, 1770, y + 47, { tam: 44, al: 'right', a: on }); } else risco(290, y + 32, 560 + ((i * 97) % 260), y + 32, LINHA, 14, 1, a);
+    }
+  },
+  // Do possivel ao comprovado: cada degrau e mais estreito.
+  funil(c, t, m) {
+    c.niveis.forEach((n, i) => {
+      const a = vai(t, m[i], 0.6), l = 1500 - i * 360, y = 100 + i * 185, ult = i === c.niveis.length - 1;
+      caixa(960 - (l / 2) * a, y, l * a, 160, { cor: ult ? '#5fc79a' : i ? '#3a4152' : '#232836', r: 6, a });
+      texto(n[0], 960, y + 74, { tam: 56, al: 'center', a, cor: ult ? '#0d1017' : BRANCO }); texto(n[1], 960, y + 124, { tam: 34, peso: 500, al: 'center', a, cor: ult ? '#0d1017' : CREME });
+    });
+  },
+  // Pecas que caem uma sobre a outra; em cada "quando", mais uma cai.
+  domino(c, t, m) {
+    const base = 560, n = c.pecas.length, passo = 1500 / n;
+    risco(110, base, 1810, base, LINHA, 5);
+    c.pecas.forEach((q, i) => {
+      const px = 230 + i * passo, b = lim((t - m[i]) / 0.7), ang = b * b * 1.05, a = vai(t, 0.1 + i * 0.12, 0.4);
+      x.save(); x.globalAlpha *= a; x.translate(px + 70, base); x.rotate(ang); x.fillStyle = b > 0.1 ? VERM : CREME; x.beginPath(); x.roundRect(-70, -330, 70, 330, 8); x.fill(); x.restore();
+      texto(q[0], px, base + 58, { tam: 40, a: vai(t, m[i], 0.5) }); texto(q[1], px, base + 100, { tam: 32, peso: 500, cor: CREME, a: vai(t, m[i], 0.5) });
+    });
+  },
+  // Perguntas que entram uma a uma.
+  perguntas(c, t, m) {
+    c.itens.forEach((q, i) => { const a = vai(t, m[i], 0.6), y = 180 + i * 185; caixa(110, y - 82, 1700, 150, { a, r: 6 }); caixa(110, y - 82, 14, 150 * a, { cor: VERM, r: 0 }); texto(q, 180, y + 14, { tam: 58, a }); });
+  },
 };
 
 window.TIPOS = Object.keys(TIPOS);

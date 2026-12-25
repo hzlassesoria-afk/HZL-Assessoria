@@ -14,7 +14,7 @@ O resultado vai para `saida/<nome>/`: `video.mp4` e `folha.jpg` (dois quadros po
 Cada cena tem `chapeu`, `titulo`, `apoio` (opcional), `narracao` e `cena`.
 
 - `narracao`: números sempre por extenso.
-- `cena.tipo`: um dos desenhos de `cenas.js`: documento, dias, queda, lupa, fluxo, troca, barras, anos, proporcao, marcos, risca, saldo, divergencia, poco, anuncios, linha, comparar. Os quatro últimos estão no exemplo da OGX; os demais, no da Americanas.
+- `cena.tipo`: um dos desenhos de `cenas.js`: documento, dias, queda, lupa, fluxo, troca, barras, anos, proporcao, marcos, risca, saldo, divergencia, poco, anuncios, linha, comparar. Também: pessoas, rede, ranking, funil, domino, perguntas. Exemplos nos roteiros da Americanas e da OGX.
 - `cena.quando`: trechos exatos da narração. O desenho reage quando a voz chega neles.
 
 ## Regras

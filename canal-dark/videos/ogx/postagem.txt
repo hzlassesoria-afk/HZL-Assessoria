@@ -2,21 +2,48 @@ TÍTULO
 OGX: a empresa de R$ 35 bilhões que nunca tinha produzido um barril
 
 DESCRIÇÃO
-Em 2008, a petroleira de Eike Batista chegou à bolsa valendo R$ 35 bilhões, sem ter produzido um único barril. Cinco anos depois, pediu recuperação judicial e a ação fechou a R$ 0,17. Neste vídeo, a história em números e a lição para quem investe.
+Em 2008, a petroleira de Eike Batista chegou à bolsa valendo R$ 35 bilhões, sem ter produzido um único barril. Cinco anos depois, pediu recuperação judicial e a ação fechou a R$ 0,17. A história completa, em números, e três perguntas que servem para qualquer negócio.
 
-Conteúdo educativo. Não é recomendação de investimento. Narração feita com voz sintética.
+CAPÍTULOS
+0:00 R$ 35 bilhões sem um barril
+0:37 Como nasceu a OGX
+1:37 Potencial não é reserva
+2:09 As 55 notícias
+2:38 O auge
+3:50 O primeiro óleo e a Forbes
+4:44 O teste que mudou tudo
+5:21 A promessa de US$ 1 bilhão
+5:50 O colapso
+7:18 Quem perdeu e o que sobrou
+8:15 A lição
+
+Conteúdo educativo, sem recomendação de investimento. Narração feita com voz sintética.
 
 FONTES
-Estreia na bolsa e valor de R$ 35 bilhões: IstoÉ Dinheiro, jun/2008 | istoedinheiro.com.br/para-onde-vai-o-dinheiro-do-petroleo
-Maior fechamento da ação e desdobramento: material da USP | edisciplinas.usp.br/mod/resource/view.php?id=121114
-55 anúncios de descobertas: Jornal de Brasília | jornaldebrasilia.com.br/noticias/economia/bolha-da-ogx-foi-inflada-por-55-anuncios-de-descobertas/
-Metas de produção e recursos potenciais: Oil & Gas Journal, 2011 | ogj.com/home/article/17265668/ogx-expects-to-reach-14-million-boed-in-brazil-by-2019
-Estimativa de Tubarão Azul: Offshore Magazine, 2012 | offshore-mag.com/field-development/article/16786316/ogx-declares-tubarao-azul-field-offshore-brazil-to-be-commercial
+Estreia, valor de R$ 35 bilhões e comparação com a Eletrobras: IstoÉ Dinheiro | istoedinheiro.com.br/para-onde-vai-o-dinheiro-do-petroleo
+Cotações e linha do tempo: material da USP | edisciplinas.usp.br/mod/resource/view.php?id=121114
+Trajetória e equipe: InfoMoney | infomoney.com.br/?p=591596
+Paulo Mendonça: Rigzone | rigzone.com/news/oil_gas/a/75365/Brazilian_OGX_Announces_Changes_to_Executive_Management
+55 anúncios: Diário do Grande ABC | dgabc.com.br/Noticia/466842/bolha-da-ogx-foi-inflada-por-55-anuncios-de-descobertas
+Mesmo poço em estágios diferentes: Jornal de Brasília | jornaldebrasilia.com.br/noticias/economia/bolha-da-ogx-foi-inflada-por-55-anuncios-de-descobertas/
+Relatório de 2011: Exame | exame.com/invest/mercados/acao-da-ogx-despenca-apos-relatorio-de-reservas-da-d-m
+Plano de 2011: Oil & Gas Journal | ogj.com/home/article/17265668/ogx-expects-to-reach-14-million-boed-in-brazil-by-2019
 Primeiro óleo: Exame | exame.com/mundo/ogx-ve-producao-de-40-50-mil-barris-de-oleo-em-2012/
-Vazão e queda de 25%: Exame, jun/2012 | exame.com/invest/mercados/ogx-afunda-na-bolsa-e-queda-no-ano-chega-a-50
-Troca de presidente: Exame, jun/2012 | exame.com/negocios/eike-batista-nomeia-ceo-da-osx-para-presidencia-da-ogx/
-Suspensão dos campos: Jornal de Brasília, jul/2013 | jornaldebrasilia.com.br/noticias/economia/ogx-cancela-investimento-em-3-campos-de-tubarao-azul/
-Recuperação judicial: Exame, out/2013 | exame.com/negocios/ogx-entra-com-pedido-de-recuperacao-judicial-diz-fonte-2
+Forbes 2012: Correio | correio24horas.com.br/mundo/eike-batista-sobe-para-7-posicao-em-lista-de-bilionarios-da-forbes-0312
+Tubarão Azul comercial: Offshore Magazine | offshore-mag.com/field-development/article/16786316/ogx-declares-tubarao-azul-field-offshore-brazil-to-be-commercial
+Vazão e queda de 25%: Exame | exame.com/invest/mercados/ogx-afunda-na-bolsa-e-queda-no-ano-chega-a-50
+Troca de presidente: Exame | exame.com/negocios/eike-batista-nomeia-ceo-da-osx-para-presidencia-da-ogx/
+Promessa de US$ 1 bilhão: InfoMoney | infomoney.com.br/?p=572262
+Liberação da promessa em 2014: Exame | exame.com/negocios/acionistas-liberam-eike-de-injetar-recursos-na-ex-ogx
+Valor em maio de 2013: Exame | exame.com/invest/mercados/valor-de-mercado-da-ogx-cai-62-79-em-2013-3/
+Suspensão dos campos: Jornal de Brasília | jornaldebrasilia.com.br/noticias/economia/ogx-cancela-investimento-em-3-campos-de-tubarao-azul/
+Queda de 29%: InfoMoney | infomoney.com.br/?p=596694
+Juros não pagos: Jornal do Brasil | jb.com.br/economia/noticias/2013/10/01/ogx-de-eike-batista-anuncia-calote-de-parcela-de-juros/
+Recuperação judicial: Exame | exame.com/negocios/ogx-entra-com-pedido-de-recuperacao-judicial-diz-fonte-2
+Maior moratória da América Latina: Exame | exame.com/negocios/ogx-despreza-detentores-de-bonus-em-moratoria-recorde/
+OSX: Migalhas | migalhas.com.br/quentes/190281/veja-a-integra-do-pedido-de-recuperacao-judicial-da-osx
+Pequenos acionistas: InfoMoney | infomoney.com.br/?p=697110
+Fim da recuperação: Forbes | forbes.com.br/negocios/2017/08/ogx-e-ogpar-anunciam-encerramento-de-recuperacao-judicial/
 
 TAGS
-OGX, Eike Batista, bolsa de valores, investimentos, petróleo, recuperação judicial, negócios, história de empresas
+OGX, Eike Batista, história de empresas, negócios, petróleo, recuperação judicial, Tubarão Azul, empresas brasileiras
