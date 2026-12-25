@@ -425,7 +425,7 @@
   <div class="legend"><span><i style="background:var(--marca)"></i>Anúncios</span><span><i style="background:var(--demanda)"></i>Fee da HZL</span><span><i style="background:var(--receita)"></i>Sobra para o médico</span></div>
   <h4>Premissas do perfil</h4>
   <div class="perfil-in" id="perfil-in"></div>
-  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico 3 vezes o que ele gasta com marketing.</p>
+  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada, com o mesmo valor nos três cenários de cada perfil (R$ 16 mil e R$ 22 mil) para que só o funil mude. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico 3 vezes o que ele gasta com marketing.</p>
 </section>
 
 <section id="modelos">
@@ -549,15 +549,15 @@ const DEFAULTS = {
   ini: { cap: 8, margem: 55, fixo: 4500, varp: 4, custo: 3800, setup: 3000, piso: 3500, fixoPuro: 6000,
     escada: [[3, 2500], [6, 5500]], clinPct: 0, clinTicket: 3000,
     cen: {
-      pes: { verba: 4000, cpl: 60, ag: 15, comp: 60, fech: 15, ticket: 14000 },
+      pes: { verba: 4000, cpl: 60, ag: 15, comp: 60, fech: 15, ticket: 16000 },
       med: { verba: 4000, cpl: 40, ag: 22, comp: 70, fech: 25, ticket: 16000 },
-      oti: { verba: 5000, cpl: 28, ag: 28, comp: 75, fech: 30, ticket: 18000 } } },
+      oti: { verba: 5000, cpl: 28, ag: 28, comp: 75, fech: 30, ticket: 16000 } } },
   est: { cap: 20, margem: 60, fixo: 9000, varp: 4, custo: 5500, setup: 6000, piso: 6000, fixoPuro: 14000,
     escada: [[6, 8000], [13, 18000]], clinPct: 0, clinTicket: 3000,
     cen: {
-      pes: { verba: 12000, cpl: 70, ag: 15, comp: 60, fech: 15, ticket: 18000 },
+      pes: { verba: 12000, cpl: 70, ag: 15, comp: 60, fech: 15, ticket: 22000 },
       med: { verba: 14000, cpl: 45, ag: 22, comp: 70, fech: 25, ticket: 22000 },
-      oti: { verba: 16000, cpl: 30, ag: 28, comp: 75, fech: 30, ticket: 26000 } } }
+      oti: { verba: 16000, cpl: 30, ag: 28, comp: 75, fech: 30, ticket: 22000 } } }
 };
 const CENS = [['pes', 'Pessimista'], ['med', 'Médio'], ['oti', 'Otimista']];
 const ROWS_IN = [
