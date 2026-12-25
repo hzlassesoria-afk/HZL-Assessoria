@@ -1,0 +1,837 @@
+{
+  "titulo": "WEG: a gigante dos motores que vendia camarão",
+  "cenas": [
+    {
+      "chapeu": "Santa Catarina, 1984",
+      "titulo": "Uma fábrica de camarão",
+      "apoio": "",
+      "narracao": "Mil novecentos e oitenta e quatro, litoral de Santa Catarina. Uma empresa tem capacidade para processar cem toneladas de camarão e cinquenta toneladas de peixe por mês.",
+      "cena": {
+        "tipo": "peixes",
+        "itens": [
+          [
+            "100 t",
+            "de camarão por mês"
+          ],
+          [
+            "50 t",
+            "de peixe por mês"
+          ]
+        ],
+        "quando": [
+          "cem toneladas",
+          "cinquenta toneladas"
+        ]
+      }
+    },
+    {
+      "chapeu": "O detalhe",
+      "titulo": "Os donos faziam motores",
+      "apoio": "motores elétricos",
+      "narracao": "O curioso é quem estava por trás dela. Um grupo que fabricava motores elétricos. O mesmo grupo que, quarenta anos depois, apareceria no topo do mundo nesse mercado. O nome dele: Végui.",
+      "cena": {
+        "tipo": "motor",
+        "texto": "WEG|motores elétricos",
+        "quando": [
+          "O nome dele"
+        ]
+      }
+    },
+    {
+      "chapeu": "A história de hoje",
+      "titulo": "Do peixe ao topo do mundo",
+      "apoio": "",
+      "narracao": "Esta é a história de uma empresa que começou com o valor de três Fuscas, cresceu, se espalhou por negócios que não eram dela, tomou um susto, e precisou decidir o que queria ser.",
+      "cena": {
+        "tipo": "marcos",
+        "pontos": [
+          {
+            "dia": 1961,
+            "data": "1961",
+            "texto": "três sócios"
+          },
+          {
+            "dia": 1991,
+            "data": "1991",
+            "texto": "o susto"
+          },
+          {
+            "dia": 2024,
+            "data": "2024",
+            "texto": "topo do mundo"
+          }
+        ],
+        "quando": [
+          "precisou decidir"
+        ]
+      }
+    },
+    {
+      "chapeu": "Jaraguá do Sul",
+      "titulo": "Três profissões",
+      "apoio": "",
+      "narracao": "Vamos para Jaraguá do Sul, no norte catarinense. Ali viviam três homens com talentos bem diferentes. Vérner era eletricista. Égon, administrador. E Geraldo, mecânico.",
+      "cena": {
+        "tipo": "engrenagens",
+        "pecas": [
+          [
+            "W",
+            "eletricista",
+            "Werner Voigt"
+          ],
+          [
+            "E",
+            "administrador",
+            "Eggon da Silva"
+          ],
+          [
+            "G",
+            "mecânico",
+            "Geraldo Werninghaus"
+          ]
+        ],
+        "quando": [
+          "Vérner",
+          "Égon",
+          "Geraldo"
+        ]
+      }
+    },
+    {
+      "chapeu": "O eletricista",
+      "titulo": "Werner",
+      "apoio": "oficina própria desde 1953",
+      "narracao": "Vérner gostava de eletricidade desde menino. Em mil novecentos e cinquenta e três, abriu uma pequena oficina no centro da cidade. Foi ele quem criou o protótipo do primeiro motor.",
+      "cena": {
+        "tipo": "motor",
+        "texto": "o protótipo|era dele",
+        "quando": [
+          "Foi ele"
+        ]
+      }
+    },
+    {
+      "chapeu": "O administrador",
+      "titulo": "Eggon",
+      "apoio": "começou a trabalhar aos 13 anos",
+      "narracao": "Égon começou aos treze anos, em um cartório. Depois, foram catorze anos em um banco. Em seguida, virou sócio de uma fábrica de escapamentos. Quando entrou, segundo a sua biografia, eram oito empregados. Quando saiu, cento e cinquenta.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "empregados quando ele entrou, em 1957",
+            "v": 8,
+            "texto": "8"
+          },
+          {
+            "rotulo": "empregados quando ele saiu, em 1961",
+            "v": 150,
+            "texto": "150",
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "Em seguida",
+          "Quando saiu"
+        ]
+      }
+    },
+    {
+      "chapeu": "O mecânico",
+      "titulo": "Geraldo",
+      "apoio": "formado na oficina do pai",
+      "narracao": "E Geraldo cresceu entre máquinas, na oficina do pai, em Joinville. Um sabia projetar. Outro sabia fabricar. E o terceiro sabia administrar e vender. Nenhum deles, sozinho, tinha uma empresa completa.",
+      "cena": {
+        "tipo": "esteira",
+        "etapas": [
+          "projetar",
+          "fabricar",
+          "vender",
+          "empresa"
+        ],
+        "quando": [
+          "Um sabia",
+          "Outro sabia",
+          "E o terceiro",
+          "empresa completa"
+        ]
+      }
+    },
+    {
+      "chapeu": "O dinheiro",
+      "titulo": "Um Fusca de cada um",
+      "apoio": "foi o investimento inicial",
+      "narracao": "O dinheiro também veio em três partes. Segundo a revista Exame, cada sócio colocou o valor de um Fusca. Um Fusca, dois Fuscas, três Fuscas. Esse era o tamanho do começo.",
+      "cena": {
+        "tipo": "carros",
+        "nomes": [
+          "Werner",
+          "Eggon",
+          "Geraldo"
+        ],
+        "quando": [
+          "Um Fusca,",
+          "dois Fuscas",
+          "três Fuscas"
+        ]
+      }
+    },
+    {
+      "chapeu": "16 de setembro de 1961",
+      "titulo": "Nasce a empresa",
+      "apoio": "com outro nome",
+      "narracao": "Em dezesseis de setembro de mil novecentos e sessenta e um, nasce a Eletromotores Jaraguá. O nome que ficou famoso só veio depois. E ele é simples: a primeira letra de cada fundador.",
+      "cena": {
+        "tipo": "troca",
+        "rotulo": "o nome na fachada",
+        "de": "Eletromotores Jaraguá",
+        "para": "W + E + G",
+        "extra": "Werner, Eggon e Geraldo",
+        "quando": [
+          "O nome que ficou",
+          "a primeira letra"
+        ]
+      }
+    },
+    {
+      "chapeu": "O produto",
+      "titulo": "Uma peça que ninguém vê",
+      "apoio": "",
+      "narracao": "Agora, pense no produto. Motor elétrico não aparece em vitrine. Ele fica escondido dentro da bomba de água, do ventilador, do compressor, da esteira da fábrica. Ninguém repara nele. Até o dia em que ele para.",
+      "cena": {
+        "tipo": "rede",
+        "centro": "Motor",
+        "irmas": [
+          [
+            "Bomba",
+            "de água"
+          ],
+          [
+            "Ventilador",
+            "industrial"
+          ],
+          [
+            "Compressor",
+            "de ar"
+          ],
+          [
+            "Esteira",
+            "da fábrica"
+          ]
+        ],
+        "quando": [
+          "da bomba de água"
+        ]
+      }
+    },
+    {
+      "chapeu": "Por que importa",
+      "titulo": "68%",
+      "apoio": "da energia elétrica usada na indústria",
+      "narracao": "E ele está em toda parte. Um material da própria empresa, com dados da Eletrobras, diz que mover motores consome sessenta e oito por cento da energia elétrica usada na indústria brasileira. É um produto invisível, com uma demanda enorme.",
+      "cena": {
+        "tipo": "proporcao",
+        "total": 50,
+        "colunas": 10,
+        "acesos": 34,
+        "legendaTotal": "energia da indústria",
+        "legendaAceso": "68% em motores",
+        "nota": "cada quadrado vale 2%",
+        "quando": [
+          "sessenta e oito"
+        ]
+      }
+    },
+    {
+      "chapeu": "O primeiro obstáculo",
+      "titulo": "Faltava gente",
+      "apoio": "",
+      "narracao": "A empresa foi crescendo, e apareceu um problema. A região não oferecia formação técnica. Faltava quem soubesse operar as máquinas. Muita empresa, nessa hora, reclama da mão de obra e espera.",
+      "cena": {
+        "tipo": "risca",
+        "de": "esperar",
+        "para": "formar",
+        "quando": [
+          "reclama",
+          "espera"
+        ]
+      }
+    },
+    {
+      "chapeu": "1968",
+      "titulo": "A escola dentro da fábrica",
+      "apoio": "",
+      "narracao": "Eles fizeram outra coisa. Em mil novecentos e sessenta e oito, abriram uma escola própria. A primeira turma tinha quinze alunos.",
+      "cena": {
+        "tipo": "pessoas",
+        "total": 15,
+        "nota": "cada figura é um aluno da primeira turma",
+        "quando": [
+          "quinze alunos"
+        ]
+      }
+    },
+    {
+      "chapeu": "A escola, hoje",
+      "titulo": "Mais de 5.300 formados",
+      "apoio": "segundo o portal NSC Total",
+      "narracao": "Só quinze. Mas a escola nunca fechou. Segundo a imprensa catarinense, ela já passou de cinco mil e trezentos formados.",
+      "cena": {
+        "tipo": "contador",
+        "valor": 5300,
+        "rotulo": "alunos formados",
+        "quando": [
+          "ela já passou"
+        ]
+      }
+    },
+    {
+      "chapeu": "A frase do fundador",
+      "titulo": "Máquina se compra",
+      "apoio": "",
+      "narracao": "Égon tinha uma frase sobre isso. Em resumo, ela diz o seguinte: se faltam máquinas, você pode comprar. Se falta dinheiro, você pode pegar emprestado. Mas pessoas motivadas por uma ideia, você não compra, nem pega emprestado. E elas são a base de tudo.",
+      "cena": {
+        "tipo": "perguntas",
+        "itens": [
+          "Máquinas: dá para comprar",
+          "Dinheiro: dá para pegar emprestado",
+          "Pessoas motivadas: não"
+        ],
+        "quando": [
+          "se faltam máquinas",
+          "Se falta dinheiro",
+          "Mas pessoas"
+        ]
+      }
+    },
+    {
+      "chapeu": "1970",
+      "titulo": "O primeiro motor lá fora",
+      "apoio": "nove anos depois da fundação",
+      "narracao": "Em mil novecentos e setenta, com nove anos de vida, a empresa começa a exportar. Primeiro para vizinhos da América Latina, como o Uruguai e o Paraguai. No ano seguinte, abre o capital na bolsa, para financiar a expansão da fábrica.",
+      "cena": {
+        "tipo": "fluxo",
+        "juntos": true,
+        "nos": [
+          "Bolsa",
+          "Fábrica",
+          "Exterior"
+        ],
+        "passos": [
+          {
+            "de": 0,
+            "para": 1,
+            "texto": "dinheiro para crescer",
+            "tx": 430,
+            "ty": 290
+          },
+          {
+            "de": 1,
+            "para": 2,
+            "texto": "motores",
+            "tx": 1450,
+            "ty": 290
+          }
+        ],
+        "quando": [
+          "No ano seguinte",
+          "para financiar"
+        ]
+      }
+    },
+    {
+      "chapeu": "Setembro de 1975",
+      "titulo": "1 milhão",
+      "apoio": "de motores fabricados",
+      "narracao": "E em setembro de mil novecentos e setenta e cinco, sai da linha o motor de número um milhão. Catorze anos depois daqueles três Fuscas.",
+      "cena": {
+        "tipo": "contador",
+        "valor": 1000000,
+        "rotulo": "motores fabricados",
+        "quando": [
+          "o motor de número"
+        ]
+      }
+    },
+    {
+      "chapeu": "Anos 80",
+      "titulo": "O freio",
+      "apoio": "a chamada década perdida",
+      "narracao": "Aí vem a década de oitenta. O Brasil entra em crise. Se as fábricas param de investir, param de comprar motores. E uma empresa que só vende motor sente isso na hora.",
+      "cena": {
+        "tipo": "domino",
+        "pecas": [
+          [
+            "Crise",
+            "no país"
+          ],
+          [
+            "Fábricas",
+            "não investem"
+          ],
+          [
+            "Motores",
+            "não vendem"
+          ]
+        ],
+        "quando": [
+          "O Brasil entra",
+          "Se as fábricas",
+          "E uma empresa"
+        ]
+      }
+    },
+    {
+      "chapeu": "A resposta",
+      "titulo": "Não depender de um produto só",
+      "apoio": "",
+      "narracao": "A resposta parecia óbvia: não depender de um produto só. Em administração, isso tem nome: diversificar. É como não colocar todos os ovos na mesma cesta. Só que existem dois jeitos de fazer isso. E a empresa tentou os dois ao mesmo tempo.",
+      "cena": {
+        "tipo": "divergencia",
+        "a": "Perto do motor",
+        "b": "Longe do motor"
+      }
+    },
+    {
+      "chapeu": "Jeito número um",
+      "titulo": "O vizinho",
+      "apoio": "produtos ligados ao motor",
+      "narracao": "O primeiro jeito foi olhar para o lado. Quem compra motor também precisa de transformador. De peças para ligar e proteger o motor. De tinta industrial. De automação. Entre oitenta e um e oitenta e oito, a empresa entrou em tudo isso.",
+      "cena": {
+        "tipo": "aneis",
+        "centro": "Motor",
+        "dentro": [
+          "Transformador",
+          "Proteção",
+          "Tintas",
+          "Automação"
+        ],
+        "quando": [
+          "Quem compra motor"
+        ]
+      }
+    },
+    {
+      "chapeu": "Por que fazia sentido",
+      "titulo": "O mesmo cliente",
+      "apoio": "",
+      "narracao": "Repare no que esses negócios têm em comum. O cliente é parecido. O vendedor já conhece o caminho. E o que se aprende em um produto ajuda no outro.",
+      "cena": {
+        "tipo": "funil",
+        "niveis": [
+          [
+            "O mesmo cliente",
+            "a indústria"
+          ],
+          [
+            "O mesmo caminho",
+            "de venda"
+          ],
+          [
+            "O mesmo saber",
+            "técnico"
+          ]
+        ],
+        "quando": [
+          "O cliente",
+          "O vendedor",
+          "E o que se aprende"
+        ]
+      }
+    },
+    {
+      "chapeu": "Jeito número dois",
+      "titulo": "O outro mundo",
+      "apoio": "",
+      "narracao": "O segundo jeito foi bem diferente. O grupo comprou uma empresa de pescados no litoral, que virou a Végui Penha. A ideia era usar a estrutura de exportação que já existia para vender camarão e peixe lá fora.",
+      "cena": {
+        "tipo": "peixes",
+        "quando": [
+          "O grupo comprou"
+        ]
+      }
+    },
+    {
+      "chapeu": "Fora do motor",
+      "titulo": "Peixe e floresta",
+      "apoio": "",
+      "narracao": "E não foi só peixe. Um estudo apresentado em um encontro de economistas de Santa Catarina lista também um braço florestal. Compare com o desenho de antes. Transformador e tinta ficam perto do motor. Camarão fica longe.",
+      "cena": {
+        "tipo": "aneis",
+        "centro": "Motor",
+        "dentro": [
+          "Transformador",
+          "Proteção",
+          "Tintas",
+          "Automação"
+        ],
+        "fora": [
+          "Pescados",
+          "Florestal"
+        ],
+        "quando": [
+          "Compare",
+          "Camarão"
+        ]
+      }
+    },
+    {
+      "chapeu": "O que dizem os estudos",
+      "titulo": "Parte começou a dar prejuízo",
+      "apoio": "segundo estudo da Fundação Dom Cabral",
+      "narracao": "No papel, exportar é exportar. Na prática, peixe estraga, depende do mar, da safra, do frio. É outro cliente e outro conhecimento. Um estudo de caso da Fundação Dom Cabral conta que alguns desses investimentos começaram a dar prejuízo.",
+      "cena": {
+        "tipo": "documento",
+        "cabecalho": "ESTUDO DE CASO",
+        "grifo": "começaram a dar prejuízo",
+        "quando": [
+          "começaram a dar"
+        ]
+      }
+    },
+    {
+      "chapeu": "1989",
+      "titulo": "Troca de geração",
+      "apoio": "",
+      "narracao": "No meio disso, muda o comando. Em mil novecentos e oitenta e nove, depois de quase três décadas, Égon passa a presidência para o filho, Décio da Silva. E Décio pega a empresa às vésperas da pior fase.",
+      "cena": {
+        "tipo": "troca",
+        "rotulo": "presidência da empresa",
+        "de": "Eggon, o pai",
+        "para": "Décio, o filho",
+        "extra": "",
+        "quando": [
+          "Égon passa",
+          "E Décio"
+        ]
+      }
+    },
+    {
+      "chapeu": "1991",
+      "titulo": "O primeiro prejuízo",
+      "apoio": "em trinta anos de história",
+      "narracao": "Em mil novecentos e noventa e um, com o país em recessão, acontece o que nunca tinha acontecido. A empresa fecha o ano no vermelho. Segundo a Exame, em reportagem de dois mil e quinze, foi o primeiro prejuízo anual da história. E, até ali, o único.",
+      "cena": {
+        "tipo": "proporcao",
+        "total": 31,
+        "colunas": 10,
+        "acesos": 1,
+        "legendaTotal": "anos sem prejuízo",
+        "legendaAceso": "1991: prejuízo",
+        "nota": "cada quadrado é um ano, de 1961 a 1991",
+        "quando": [
+          "A empresa fecha"
+        ],
+        "aviso": true
+      }
+    },
+    {
+      "chapeu": "1992",
+      "titulo": "Vai vender o peixe?",
+      "apoio": "",
+      "narracao": "No ano seguinte, corre o boato de que o negócio de pescados está à venda. Décio nega com firmeza. Um jornal da época também registra férias coletivas antecipadas, na tentativa de evitar demissões.",
+      "cena": {
+        "tipo": "troca",
+        "rotulo": "sobre a venda dos pescados, em 1992",
+        "de": "Boato: está à venda",
+        "para": "Resposta: não está",
+        "extra": "",
+        "quando": [
+          "Décio nega",
+          "na tentativa"
+        ]
+      }
+    },
+    {
+      "chapeu": "A decisão",
+      "titulo": "O peixe sai de cena",
+      "apoio": "",
+      "narracao": "Mas a história terminou de outro jeito. O negócio de pescados acabou nas mãos de um ex-executivo do próprio grupo. O braço florestal, segundo aquele estudo, durou até mil novecentos e noventa e oito. E o que era vizinho do motor, ficou.",
+      "cena": {
+        "tipo": "aneis",
+        "centro": "Motor",
+        "dentro": [
+          "Transformador",
+          "Proteção",
+          "Tintas",
+          "Automação"
+        ],
+        "fora": [
+          "Pescados",
+          "Florestal"
+        ],
+        "sai": true,
+        "quando": [
+          "Mas a história",
+          "O negócio de pescados",
+          "O braço florestal"
+        ]
+      }
+    },
+    {
+      "chapeu": "O que mudou",
+      "titulo": "Menos assuntos, mais lugares",
+      "apoio": "",
+      "narracao": "E aqui está a virada. A empresa ainda precisava se proteger de uma crise no Brasil. Só que agora a proteção vinha de outro lugar. Em vez de vender coisas diferentes para o mesmo país, ela foi vender o que sabia fazer em países diferentes.",
+      "cena": {
+        "tipo": "risca",
+        "de": "outros negócios",
+        "para": "outros países",
+        "quando": [
+          "Em vez de",
+          "em países diferentes"
+        ]
+      }
+    },
+    {
+      "chapeu": "Setembro de 1991",
+      "titulo": "A porta americana",
+      "apoio": "",
+      "narracao": "Aliás, isso começou no próprio ano do prejuízo. Em setembro de noventa e um, ela abre uma filial nos Estados Unidos. Já vendia para lá desde mil novecentos e setenta e sete. Agora, passava a atender o cliente de perto.",
+      "cena": {
+        "tipo": "marcos",
+        "pontos": [
+          {
+            "dia": 1970,
+            "data": "1970",
+            "texto": "começa a exportar"
+          },
+          {
+            "dia": 1977,
+            "data": "1977",
+            "texto": "vende aos EUA"
+          },
+          {
+            "dia": 1991,
+            "data": "1991",
+            "texto": "filial nos EUA"
+          }
+        ],
+        "quando": [
+          "Agora, passava"
+        ]
+      }
+    },
+    {
+      "chapeu": "1999",
+      "titulo": "79%",
+      "apoio": "do mercado brasileiro de motores",
+      "narracao": "No fim da década, segundo a linha do tempo da empresa, ela tinha setenta e nove por cento do mercado brasileiro de motores elétricos. Isso é ótimo, e também é um limite. Dentro de casa, quase não havia mais para onde crescer.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "WEG no mercado brasileiro de motores",
+            "v": 79,
+            "texto": "79%",
+            "alerta": true
+          },
+          {
+            "rotulo": "todas as outras juntas",
+            "v": 21,
+            "texto": "21%"
+          }
+        ],
+        "quando": [
+          "No fim da",
+          "setenta e nove"
+        ]
+      }
+    },
+    {
+      "chapeu": "A partir de 2000",
+      "titulo": "Fábricas pelo mundo",
+      "apoio": "",
+      "narracao": "Então, a partir dos anos dois mil, vieram as fábricas no exterior. Argentina. México. Portugal. Depois, China e Índia. Não era mais só exportar. Era produzir perto de quem compra.",
+      "cena": {
+        "tipo": "rede",
+        "centro": "WEG",
+        "irmas": [
+          [
+            "Argentina",
+            "e México"
+          ],
+          [
+            "Portugal",
+            "na Europa"
+          ],
+          [
+            "China",
+            "na Ásia"
+          ],
+          [
+            "Índia",
+            "na Ásia"
+          ]
+        ],
+        "quando": [
+          "Argentina"
+        ]
+      }
+    },
+    {
+      "chapeu": "Dentro da fábrica",
+      "titulo": "Ela faz até o fio",
+      "apoio": "",
+      "narracao": "Outra escolha ajudou. A empresa fabrica boa parte do que vai dentro do motor. O metal fundido, o fio, a tinta, o verniz. Isso se chama verticalizar. O próprio presidente já reconheceu que custa caro, e que só compensa quando o volume é grande.",
+      "cena": {
+        "tipo": "esteira",
+        "etapas": [
+          "fundição",
+          "fio",
+          "tinta",
+          "verniz",
+          "motor"
+        ],
+        "quando": [
+          "O metal fundido",
+          "o fio",
+          "a tinta",
+          "o verniz",
+          "Isso se chama"
+        ]
+      }
+    },
+    {
+      "chapeu": "Abril de 2024",
+      "titulo": "US$ 400 milhões",
+      "apoio": "a maior compra da história da empresa",
+      "narracao": "Em abril de dois mil e vinte e quatro, ela conclui a maior compra da sua história. Quatrocentos milhões de dólares pelo negócio de motores industriais de um grupo americano. Vieram dez fábricas, em sete países. Repare no que ela comprou: motores.",
+      "cena": {
+        "tipo": "motor",
+        "texto": "10 fábricas|em 7 países",
+        "nota": "cerca de 2.800 funcionários",
+        "quando": [
+          "Vieram dez"
+        ]
+      }
+    },
+    {
+      "chapeu": "O topo",
+      "titulo": "16% do mundo",
+      "apoio": "em motores de baixa tensão",
+      "narracao": "E veio o resultado. Um levantamento de uma consultoria internacional, citado pela imprensa, colocou a empresa na liderança mundial em motores de baixa tensão. Dezesseis por cento do mercado, contra quinze e meio da segunda colocada.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "WEG",
+            "v": 16,
+            "texto": "16%",
+            "alerta": true
+          },
+          {
+            "rotulo": "ABB, segunda colocada",
+            "v": 15.5,
+            "texto": "15,5%"
+          }
+        ],
+        "quando": [
+          "colocou a empresa",
+          "contra quinze"
+        ]
+      }
+    },
+    {
+      "chapeu": "Terceiro trimestre de 2026",
+      "titulo": "62,5%",
+      "apoio": "da receita veio de fora do Brasil",
+      "narracao": "No terceiro trimestre de dois mil e vinte e seis, sessenta e dois e meio por cento da receita veio de fora do país. Aquela proteção que o camarão não deu, o mundo deu.",
+      "cena": {
+        "tipo": "proporcao",
+        "total": 40,
+        "colunas": 10,
+        "acesos": 25,
+        "legendaTotal": "receita total",
+        "legendaAceso": "62,5% do exterior",
+        "nota": "cada quadrado vale 2,5%",
+        "quando": [
+          "sessenta e dois"
+        ]
+      }
+    },
+    {
+      "chapeu": "2025",
+      "titulo": "R$ 40,8 bilhões",
+      "apoio": "de receita no ano",
+      "narracao": "E o tamanho mudou. Em dois mil e vinte e cinco, a receita passou de quarenta bilhões de reais pela primeira vez, com lucro de seis bilhões e trezentos e oitenta milhões.",
+      "cena": {
+        "tipo": "comparar",
+        "itens": [
+          {
+            "rotulo": "receita em 2025",
+            "v": 40.8,
+            "texto": "R$ 40,8 bi"
+          },
+          {
+            "rotulo": "lucro em 2025",
+            "v": 6.38,
+            "texto": "R$ 6,38 bi",
+            "alerta": true
+          }
+        ],
+        "quando": [
+          "a receita passou",
+          "com lucro"
+        ]
+      }
+    },
+    {
+      "chapeu": "Sem conto de fadas",
+      "titulo": "O freio ainda existe",
+      "apoio": "",
+      "narracao": "Isso não quer dizer que ficou fácil. Nos nove primeiros meses de dois mil e vinte e seis, o lucro caiu dois vírgula dois por cento em relação ao ano anterior. Crescer não elimina o risco. Só muda o tamanho e o endereço dele.",
+      "cena": {
+        "tipo": "documento",
+        "cabecalho": "JANEIRO A SETEMBRO DE 2026",
+        "grifo": "lucro: −2,2%",
+        "quando": [
+          "dois vírgula dois"
+        ]
+      }
+    },
+    {
+      "chapeu": "A ideia que fica",
+      "titulo": "O teste do vizinho",
+      "apoio": "",
+      "narracao": "Então, da próxima vez que surgir uma ideia nova no seu negócio, faça o teste do vizinho. Imagine o que você já faz bem, bem no centro. A novidade atende o mesmo cliente? Usa o que você já sabe? Se sim, é vizinha. Se não, pode até dar certo. Mas é um negócio novo, começando do zero.",
+      "cena": {
+        "tipo": "aneis",
+        "centro": "Você",
+        "dentro": [
+          "mesmo cliente",
+          "mesmo saber",
+          "mesma venda",
+          "mesma equipe"
+        ],
+        "fora": [
+          "outro cliente",
+          "outro mundo"
+        ],
+        "quando": [
+          "A novidade atende",
+          "Se não"
+        ]
+      }
+    },
+    {
+      "chapeu": "De volta ao começo",
+      "titulo": "Três Fuscas e uma escolha",
+      "apoio": "",
+      "narracao": "Três Fuscas colocaram essa empresa de pé. Mas o que levou ela ao topo foi algo mais difícil do que começar. Foi errar o caminho, reconhecer e voltar para o que sabia fazer. E você, já teve um camarão no seu negócio? Conta nos comentários.",
+      "cena": {
+        "tipo": "carros",
+        "nomes": [
+          "Werner",
+          "Eggon",
+          "Geraldo"
+        ],
+        "quando": [
+          "Três Fuscas",
+          "Mas o que",
+          "Foi errar"
+        ]
+      }
+    }
+  ]
+}

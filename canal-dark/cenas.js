@@ -29,6 +29,8 @@ function quebra(s, larg) {
   } return out;
 }
 
+const quebra2 = (s) => s.split('|');
+
 const TIPOS = {
   // Comunicado: o papel sobe, as linhas aparecem e o trecho importante e grifado.
   documento(c, t, m) {
@@ -143,17 +145,17 @@ const TIPOS = {
     for (let a = c.de; a <= c.ate; a++) { const on = vai(t, 0.1 + (a - c.de) * 0.08, 0.4); risco(px(a), y + 84, px(a), y + 104, APAG, 4, 1, on); texto(String(a), px(a), y + 156, { tam: 38, al: 'center', cor: CREME, peso: 500, a: on }); }
     texto(c.rotulo, px(fim), y - 110, { tam: 42, al: 'right', a: vai(t, 0.8, 0.5) });
   },
-  // Proporcao real em quadrados.
+  // Proporcao real em quadrados. Com "aviso", destaca os ultimos em vermelho.
   proporcao(c, t, m) {
-    const s = 96, g = 14, cols = c.colunas, y0 = 105;
+    const s = 96, g = 14, cols = c.colunas, y0 = 105, base = c.aviso ? CREME : VERM, luz = c.aviso ? VERM : VERDE;
     for (let i = 0; i < c.total; i++) {
-      const px = 110 + (i % cols) * (s + g), py = y0 + Math.floor(i / cols) * (s + g), a = vai(t, 0.2 + i * 0.05, 0.4), aceso = i < c.acesos ? vai(t, m[0], 0.6) : 0;
-      caixa(px, py, s, s, { cor: VERM, r: 6, a: a * mix(1, i < c.acesos ? 1 : 0.38, vai(t, m[0], 0.6)) });
-      if (aceso) caixa(px, py, s, s, { cor: VERDE, r: 6, a: aceso });
+      const px = 110 + (i % cols) * (s + g), py = y0 + Math.floor(i / cols) * (s + g), a = vai(t, 0.2 + i * 0.05, 0.4), alvo = c.aviso ? i >= c.total - c.acesos : i < c.acesos, aceso = alvo ? vai(t, m[0], 0.6) : 0;
+      caixa(px, py, s, s, { cor: base, r: 6, a: a * mix(1, alvo || c.aviso ? 1 : 0.38, vai(t, m[0], 0.6)) });
+      if (aceso) caixa(px, py, s, s, { cor: luz, r: 6, a: aceso });
     }
     const lx = 110 + cols * (s + g) + 70;
-    caixa(lx, 200, 52, 52, { cor: VERM, r: 6, a: vai(t, 0.6, 0.5) }); texto(c.legendaTotal, lx + 80, 244, { tam: 48, a: vai(t, 0.6, 0.5) });
-    const b = vai(t, m[0], 0.6); caixa(lx, 330, 52, 52, { cor: VERDE, r: 6, a: b }); texto(c.legendaAceso, lx + 80, 374, { tam: 48, a: b });
+    caixa(lx, 200, 52, 52, { cor: base, r: 6, a: vai(t, 0.6, 0.5) }); texto(c.legendaTotal, lx + 80, 244, { tam: 48, a: vai(t, 0.6, 0.5) });
+    const b = vai(t, m[0], 0.6); caixa(lx, 330, 52, 52, { cor: luz, r: 6, a: b }); texto(c.legendaAceso, lx + 80, 374, { tam: 48, a: b });
     texto(c.nota, lx, 500, { tam: 36, peso: 500, cor: APAG, a: vai(t, 1.2, 0.5) });
   },
   // Marcos no tempo.
@@ -284,6 +286,68 @@ const TIPOS = {
   // Perguntas que entram uma a uma.
   perguntas(c, t, m) {
     c.itens.forEach((q, i) => { const a = vai(t, m[i], 0.6), y = 180 + i * 185; caixa(110, y - 82, 1700, 150, { a, r: 6 }); caixa(110, y - 82, 14, 150 * a, { cor: VERM, r: 0 }); texto(q, 180, y + 14, { tam: 58, a }); });
+  },
+  // Motor em corte: o rotor gira cada vez mais rapido.
+  motor(c, t, m) {
+    const a = vai(t, 0, 0.6), cx = c.texto ? 560 : 960, cy = 370, g = t * t * 0.25 + t * 0.8;
+    x.save(); x.globalAlpha *= a; x.fillStyle = CREME; x.beginPath(); x.arc(cx, cy, 250, 0, 7); x.fill();
+    for (let i = 0; i < 24; i++) { x.save(); x.translate(cx, cy); x.rotate(i * Math.PI / 12); x.fillStyle = CREME; x.fillRect(-13, -276, 26, 40); x.restore(); }
+    x.fillStyle = '#0d1017'; x.beginPath(); x.arc(cx, cy, 208, 0, 7); x.fill();
+    for (let i = 0; i < 12; i++) { x.save(); x.translate(cx, cy); x.rotate(i * Math.PI / 6); x.fillStyle = '#c9803f'; x.beginPath(); x.roundRect(-26, -200, 52, 52, 8); x.fill(); x.restore(); }
+    x.translate(cx, cy); x.rotate(Math.min(g, 400)); x.fillStyle = PAINEL; x.beginPath(); x.arc(0, 0, 134, 0, 7); x.fill(); x.fillStyle = VERM; for (let i = 0; i < 4; i++) { x.rotate(Math.PI / 2); x.beginPath(); x.roundRect(-20, -124, 40, 84, 8); x.fill(); } x.fillStyle = CREME; x.beginPath(); x.arc(0, 0, 34, 0, 7); x.fill(); x.restore();
+    if (c.texto) { const b = vai(t, m[0], 0.6); quebra2(c.texto).forEach((l, i) => texto(l, 960, 350 + i * 84, { tam: 76, a: b })); if (c.nota) texto(c.nota, 960, 540, { tam: 36, peso: 500, cor: CREME, a: b }); }
+  },
+  // Tres engrenagens que se encaixam, uma por "quando".
+  engrenagens(c, t, m) {
+    c.pecas.forEach((q, i) => {
+      const a = vai(t, m[i], 0.7), px = 465 + i * 495, dir = i % 2 ? -1 : 1, junto = t > m[c.pecas.length - 1] ? (t - m[c.pecas.length - 1]) * 0.5 : 0;
+      x.save(); x.globalAlpha *= a; x.translate(px, 320 - 60 * (1 - a)); x.rotate(dir * junto + (i % 2 ? Math.PI / 16 : 0)); x.fillStyle = i === 1 ? VERM : CREME;
+      for (let k = 0; k < 16; k++) { x.rotate(Math.PI / 8); x.beginPath(); x.roundRect(-19, -262, 38, 60, 6); x.fill(); } x.beginPath(); x.arc(0, 0, 216, 0, 7); x.fill(); x.restore();
+      const cor = i === 1 ? '#fff' : '#0d1017'; texto(q[0], px, 350, { tam: 150, al: 'center', cor, a }); texto(q[1], px, 420, { tam: 38, peso: 500, al: 'center', cor, a }); texto(q[2], px, 640, { tam: 40, al: 'center', a });
+    });
+  },
+  // Cardume que atravessa o mar, com numeros reais ao lado.
+  peixes(c, t, m) {
+    caixa(110, 90, 1700, 560, { cor: '#16283c', r: 6 });
+    x.save(); x.beginPath(); x.rect(110, 90, 1700, 560); x.clip();
+    for (let i = 0; i < 15; i++) {
+      const px = 60 + ((i * 397 + t * (70 + (i % 4) * 22)) % 1900), py = 140 + ((i * 173) % 460), e = 0.7 + (i % 3) * 0.3, ab = Math.sin(t * 7 + i) * 8;
+      x.save(); x.translate(px, py); x.scale(e, e); x.globalAlpha *= c.itens ? 0.35 : 0.9; x.fillStyle = i % 4 ? '#8fa6bd' : VERM; x.beginPath(); x.ellipse(0, 0, 48, 21, 0, 0, 7); x.fill(); x.beginPath(); x.moveTo(-38, 0); x.lineTo(-76, -22 + ab); x.lineTo(-76, 22 + ab); x.fill(); x.fillStyle = '#0d1017'; x.beginPath(); x.arc(28, -5, 4, 0, 7); x.fill(); x.restore();
+    }
+    x.restore();
+    (c.itens || []).forEach((q, i) => { const a = vai(t, m[i], 0.6), px = 535 + i * 850; texto(q[0], px, 380, { tam: 150, al: 'center', a }); texto(q[1], px, 450, { tam: 42, peso: 500, al: 'center', cor: CREME, a }); });
+  },
+  // Nucleo no centro; o que e vizinho fica no anel, o que e de outro mundo fica fora e sai de cena.
+  aneis(c, t, m) {
+    const cx = 960, cy = 370; x.save(); x.globalAlpha *= vai(t, 0.1); x.fillStyle = '#ffffff0a'; x.strokeStyle = VERDE; x.lineWidth = 4; x.setLineDash([16, 14]); x.beginPath(); x.ellipse(cx, cy, 580, 275, 0, 0, 7); x.fill(); x.stroke(); x.restore();
+    x.save(); x.globalAlpha *= vai(t, 0.2); x.fillStyle = VERM; x.beginPath(); x.arc(cx, cy, 108, 0, 7); x.fill(); x.restore(); texto(c.centro, cx, cy + 16, { tam: 48, al: 'center', a: vai(t, 0.3) });
+    const v = [[660, 270], [1260, 270], [660, 500], [1260, 500]];
+    c.dentro.forEach((n, i) => { const a = vai(t, m[0] + i * 0.4, 0.5); caixa(v[i][0] - 160, v[i][1] - 42, 320, 84, { borda: VERDE, a }); texto(n, v[i][0], v[i][1] + 13, { tam: 36, al: 'center', a }); });
+    (c.fora || []).forEach((n, i) => { const a = vai(t, m[1] + i * 0.4, 0.5), sai = c.sai ? vai(t, m[2], 1.2) : 0, px = (i ? 1660 : 260) + (i ? 1 : -1) * sai * 90, py = i ? 610 : 130; caixa(px - 150, py - 40, 300, 80, { borda: VERM, a: a * (1 - sai * 0.75) }); texto(n, px, py + 13, { tam: 36, al: 'center', cor: VERM, a: a * (1 - sai * 0.75) }); });
+  },
+  // Contador mecanico que sobe ate um numero real.
+  contador(c, t, m) {
+    const p = suave((t - m[0]) / 2.6), n = Math.round(c.valor * p), s = String(n).padStart(String(c.valor).length, '0').split(''), w = Math.min(190, 1500 / s.length), ini = 960 - (s.length * w) / 2;
+    s.forEach((d, i) => { const px = ini + i * w; caixa(px + 6, 200, w - 12, 260, { cor: '#e6e2d8', r: 10, a: vai(t, i * 0.06, 0.4) }); texto(d, px + w / 2, 395, { tam: 190, al: 'center', cor: '#0d1017', a: vai(t, i * 0.06, 0.4) }); risco(px + 6, 330, px + w - 6, 330, '#0d101733', 3); if (i && (s.length - i) % 3 === 0) texto('.', px, 462, { tam: 90, al: 'center', cor: VERM, a: vai(t, 0.5) }); });
+    texto(c.rotulo, 960, 560, { tam: 52, al: 'center', a: vai(t, m[0], 0.6) });
+  },
+  // Carros em fila: um por "quando".
+  carros(c, t, m) {
+    risco(110, 520, 1810, 520, LINHA, 6);
+    for (let i = 0; i < 3; i++) {
+      const a = vai(t, m[i], 0.9), px = 430 + i * 530 - 420 * (1 - a), gira = a * 12;
+      x.save(); x.globalAlpha *= a; x.translate(px, 455); x.fillStyle = i === 1 ? VERM : CREME; x.beginPath(); x.moveTo(-205, 30); x.quadraticCurveTo(-205, -60, -120, -72); x.quadraticCurveTo(-70, -175, 15, -175); x.quadraticCurveTo(95, -170, 118, -70); x.quadraticCurveTo(205, -55, 205, 30); x.closePath(); x.fill();
+      x.fillStyle = '#0d1017'; x.beginPath(); x.moveTo(-84, -78); x.quadraticCurveTo(-50, -146, 4, -148); x.lineTo(4, -78); x.fill(); x.beginPath(); x.moveTo(20, -78); x.lineTo(20, -148); x.quadraticCurveTo(74, -142, 90, -78); x.fill();
+      for (const r of [-120, 120]) { x.save(); x.translate(r, 28); x.rotate(gira); x.fillStyle = '#0d1017'; x.beginPath(); x.arc(0, 0, 48, 0, 7); x.fill(); x.fillStyle = '#8a90a0'; x.beginPath(); x.arc(0, 0, 26, 0, 7); x.fill(); x.fillStyle = '#0d1017'; x.fillRect(-4, -24, 8, 48); x.restore(); } x.restore();
+      texto(c.nomes[i], px, 610, { tam: 46, al: 'center', a });
+    }
+  },
+  // Esteira: cada etapa entra na linha ate virar o produto.
+  esteira(c, t, m) {
+    const n = c.etapas.length, w = 1700 / n; caixa(110, 430, 1700, 46, { cor: '#343a48', r: 23 });
+    for (let i = 0; i < 24; i++) { const px = 130 + ((i * 71 + t * 60) % 1660); risco(px, 436, px + 18, 470, '#0d1017', 5); }
+    c.etapas.forEach((q, i) => { const a = vai(t, m[i], 0.6), px = 110 + w * (i + 0.5), ult = i === n - 1; caixa(px - w * 0.42, 190 - 50 * (1 - a), w * 0.84, 236, { cor: ult ? VERM : PAINEL, borda: ult ? null : CREME, a, r: 10 }); texto(q, px, 325 - 50 * (1 - a), { tam: 46, al: 'center', a }); });
+    if (c.nota) texto(c.nota, 960, 580, { tam: 40, peso: 500, cor: CREME, al: 'center', a: vai(t, m[n - 1], 0.6) });
   },
 };
 
