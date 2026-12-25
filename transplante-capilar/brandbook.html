@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandbook da vertical capilar</title>
+<meta name="claude:search" content="Brandbook de uma assessoria de marketing para falar com médicos de transplante capilar e tricologia. Traz público, promessa, inimigo, atributos, símbolo, voz, pilares de conteúdo, dois formatos para testar no Instagram, roteiro pronto e indicadores. Documento de leitura em tons de creme e marrom, com cada item marcado como dado ou hipótese.">
+<style>
+  /* Layout: documento de leitura em coluna única (1080px), cartões em grade, tabelas com rolagem própria. Tokens do guia de marca do repositório. */
+  :root {
+    --bg: #fbf6ea;
+    --surface: #f1e7cf;
+    --surface-2: #e9dcbd;
+    --ink: #3b2414;
+    --ink-soft: #7a6350;
+    --line: #c9b693;
+    --marca: #4a2e1b;
+    --demanda: #c2447a;
+    --receita: #23756e;
+    --on-dark: #fbf6ea;
+    --ok: #2c6e49; --warn: #8f5a0a; --bad: #a8321f;
+    --ok-bg: #d5ead9; --warn-bg: #f6e2b8; --bad-bg: #f5d2c9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+      --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+      --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+    --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+    --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 6px 0 10px; text-wrap: balance; }
+  h2 { font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; text-wrap: balance; }
+  h4 { font-size: 13px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  p { margin: 8px 0; }
+  p.lead { color: var(--ink-soft); max-width: 66ch; margin: 0; }
+  a { color: var(--receita); text-underline-offset: 2px; }
+  a:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
+  section { padding: 40px 0 8px; scroll-margin-top: 12px; }
+  .num { font-variant-numeric: tabular-nums; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  nav.toc a { font-size: 14px; text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 999px; padding: 5px 12px; }
+  nav.toc a:hover { background: var(--surface-2); }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 16px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .card { background: var(--surface); border-radius: 16px; padding: 18px; border-top: 5px solid var(--marca); min-width: 0; }
+  .card.demanda { border-top-color: var(--demanda); }
+  .card.receita { border-top-color: var(--receita); }
+  .card.plain { border-top: 0; }
+  .card > p:last-child, .card > ul:last-child, .card > ol:last-child { margin-bottom: 0; }
+  .sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 10px; }
+  ul.tight, ol.tight { margin: 6px 0; padding-left: 20px; }
+  ul.tight li, ol.tight li { margin: 4px 0; }
+  .note { font-size: 14px; color: var(--ink-soft); margin: 10px 2px 0; max-width: 78ch; }
+
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; vertical-align: 1px; white-space: nowrap; }
+  .tag.dado { background: var(--ok-bg); color: var(--ok); }
+  .tag.hip { background: var(--warn-bg); color: var(--warn); }
+  .tag.alerta { background: var(--bad-bg); color: var(--bad); }
+  .tag.neutro { background: var(--surface-2); color: var(--ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); align-items: center; }
+
+  blockquote.fecho { margin: 18px 0 0; background: var(--marca); color: var(--on-dark); border-radius: 16px; padding: 22px 24px; font-size: clamp(18px, 2.6vw, 24px); line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  blockquote.fecho small { display: block; font-size: 13px; font-weight: 400; margin-top: 10px; opacity: .85; }
+  blockquote.promessa { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; border-left: 4px solid var(--demanda); padding-left: 14px; text-wrap: balance; }
+
+  .scroll { overflow-x: auto; margin-top: 14px; border-radius: 14px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); white-space: nowrap; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody th { font-weight: 600; }
+  .q { font-style: italic; }
+
+  .panel { background: var(--surface); border-radius: 16px; padding: 18px; min-width: 0; }
+  .panel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .q-axis { stroke: var(--ink); stroke-width: 2; }
+  .q-t { fill: var(--ink); font-size: 13px; font-weight: 600; text-anchor: middle; }
+  .q-s { fill: var(--ink-soft); font-size: 12px; text-anchor: middle; }
+  .chip-d { fill: var(--marca); }
+  .chip-t { fill: var(--on-dark); font-size: 12.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .chip-you { fill: var(--demanda); }
+  .ag-day { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .ag-on { fill: var(--marca); }
+  .ag-off { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 6; }
+  .ag-l { fill: var(--ink-soft); font-size: 13px; font-weight: 600; text-anchor: middle; }
+  .ag-t { fill: var(--on-dark); font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .ag-e { fill: var(--ink-soft); font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+
+  .atrib { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-top: 16px; counter-reset: a; }
+  .atrib > div { background: var(--surface); border-radius: 16px; padding: 16px; }
+  .atrib > div::before { counter-increment: a; content: "Atributo " counter(a); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--demanda); font-weight: 700; }
+  .atrib h3 { margin-top: 2px; }
+  .atrib p { margin: 4px 0 0; font-size: 15px; }
+  .atrib .prova { color: var(--ink-soft); }
+
+  ol.jornada { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: j; }
+  ol.jornada li { background: var(--surface); border-radius: 14px; padding: 12px 14px; }
+  ol.jornada li::before { counter-increment: j; content: counter(j) ". " attr(data-etapa); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; margin-bottom: 2px; }
+
+  .pares { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 14px; }
+  .par { background: var(--surface); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; }
+  .par .sim::before, .par .nao::before { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; display: block; }
+  .par .sim::before { content: "Diga"; color: var(--ok); }
+  .par .nao::before { content: "Evite"; color: var(--bad); }
+  .par .nao { color: var(--ink-soft); }
+
+  .swatches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 12px; }
+  .sw { border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+  .sw i { display: block; height: 46px; }
+  .sw div { padding: 8px 10px; font-size: 13px; }
+  .sw b { display: block; font-size: 14px; }
+  .sw span { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  ol.roteiro { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  ol.roteiro li { display: grid; grid-template-columns: minmax(96px, 130px) 1fr; gap: 12px; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  ol.roteiro b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding-top: 3px; }
+  ol.telas { margin: 12px 0 0; padding-left: 22px; }
+  ol.telas li { margin: 5px 0; }
+  @media (max-width: 520px) { ol.roteiro li { grid-template-columns: 1fr; gap: 2px; } }
+  footer { padding: 36px 0 60px; color: var(--ink-soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Brandbook · versão 0 · vertical de transplante capilar e tricologia</div>
+  <h1>Como a marca fala com o médico de transplante capilar</h1>
+  <p class="lead">A marca continua a mesma. Nesta vertical mudam duas coisas: o que a promessa entrega e contra o que ela briga. Montado pelas perguntas do método Vinci, na ordem; é dedução pelo método, não fala da Tay Dantas.</p>
+  <div class="legend">
+    <span><span class="tag dado">lido</span> veio de anúncio, site ou norma</span>
+    <span><span class="tag neutro">seu Notion</span> já estava na sua base</span>
+    <span><span class="tag hip">hipótese</span> falta ouvir médico</span>
+    <span><span class="tag neutro">complemento</span> sugestão minha</span>
+  </div>
+  <nav class="toc" aria-label="Seções">
+    <a href="#essencia">Essência</a>
+    <a href="#base">Público e mercado</a>
+    <a href="#estrategia">Estratégia</a>
+    <a href="#identidade">Identidade</a>
+    <a href="#conteudo">Temas e formatos</a>
+    <a href="#anunciar">O que anunciar</a>
+    <a href="#medir">Como medir</a>
+    <a href="#limites">Limites</a>
+  </nav>
+</header>
+
+<section id="essencia">
+  <h2>Essência em uma frase</h2>
+  <blockquote class="fecho">"Eu sou o Operador Essencialista, percebido como quem mede em cirurgia, mostra o pior cenário e opera a pré-venda. Minha promessa é construir cirurgiões capilares que o paciente escolhe pelo nome."
+    <small>Fechamento no molde do método: duas palavras, atributos e promessa. Tudo aqui é versão 0 até passar por entrevistas com médicos.</small>
+  </blockquote>
+</section>
+
+<section id="base">
+  <h2>Público e mercado</h2>
+  <p class="lead">A base do brandbook. Sem entrevistas, o que se diz sobre o público é hipótese.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Quem é <span class="tag hip">hipótese</span></h3>
+      <p>O cirurgião capilar, dermatologista ou cirurgião plástico com RQE, que opera bem e quer ser procurado pelo próprio nome.</p>
+      <ul class="tight">
+        <li><b>Momento 1:</b> ainda opera para clínicas de terceiros e vive de plantão.</li>
+        <li><b>Momento 2:</b> tem clínica e travou entre 5 e 8 cirurgias por mês.</li>
+      </ul>
+      <p class="sub">O que têm em comum não é idade nem renda. É querer autoria.</p>
+    </div>
+    <div class="card demanda">
+      <h3>O que dói</h3>
+      <p><b>Na prática</b> <span class="tag dado">lido</span><br>Sala cirúrgica parada, lead que não vira avaliação, agência e secretária se culpando.</p>
+      <p><b>Na identidade</b> <span class="tag hip">hipótese</span><br>Ser comparado por número de folículos e valor de parcela quando se vê como autor. E o receio de parecer mercantilista diante dos colegas e do conselho.</p>
+    </div>
+    <div class="card receita">
+      <h3>Com quem ele compara <span class="tag dado">lido</span></h3>
+      <ul class="tight">
+        <li>A assessoria especializada que declara mais de 110 clínicas.</li>
+        <li>O programa que promete de 20 a 60 avaliações por mês.</li>
+        <li>A agência local e a secretária.</li>
+        <li>Virar franqueado ou operar para uma rede.</li>
+        <li>Continuar vivendo de indicação.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card plain">
+      <h3>A tensão que abre espaço <span class="tag dado">lido</span></h3>
+      <p><b>Discurso dominante:</b> mais folículos, menos sessões, parcela que cabe, avaliação gratuita. É o que as redes anunciam e o que mais aparece na Biblioteca de Anúncios.</p>
+      <p><b>Discurso marginal:</b> "não somos uma franquia", "não é sobre quantidade de fios, é sobre naturalidade". É como os médicos autorais respondem.</p>
+      <p><b>Espaço livre:</b> quem vende marketing para esses médicos promete volume. Ninguém promete o nome.</p>
+    </div>
+    <div class="panel">
+      <h3>Quadrante</h3>
+      <svg viewBox="0 0 520 330" role="img" aria-label="Quadrante: eixo horizontal de vende volume a constrói o nome; eixo vertical de ensina a opera pelo médico. Os concorrentes ficam do lado do volume. A marca ocupa operar e construir o nome.">
+        <line class="q-axis" x1="260" y1="30" x2="260" y2="292"/>
+        <line class="q-axis" x1="30" y1="161" x2="490" y2="161"/>
+        <text class="q-t" x="260" y="20">Opera pelo médico</text>
+        <text class="q-t" x="260" y="314">Ensina o médico a fazer</text>
+        <text class="q-s" x="84" y="154">Vende volume</text>
+        <text class="q-s" x="430" y="154">Constrói o nome</text>
+        <rect class="chip-d" x="46" y="62" width="176" height="30" rx="15"/><text class="chip-t" x="134" y="77">Assessoria especializada</text>
+        <rect class="chip-d" x="46" y="106" width="176" height="30" rx="15"/><text class="chip-t" x="134" y="121">Agências generalistas</text>
+        <rect class="chip-d" x="46" y="212" width="176" height="30" rx="15"/><text class="chip-t" x="134" y="227">Programa de aceleração</text>
+        <rect class="chip-you" x="306" y="72" width="150" height="34" rx="17"/><text class="chip-t" x="381" y="89">Sua marca</text>
+      </svg>
+      <p class="note">Posições atribuídas por mim a partir do que cada um promete. Nomes e fontes estão no estudo de mercado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="estrategia">
+  <h2>Estratégia</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Promessa <span class="tag hip">hipótese</span></h3>
+      <blockquote class="promessa">"Eu construo cirurgiões capilares que o paciente escolhe pelo nome, mesmo com uma rede mais barata na mesma cidade."</blockquote>
+      <p class="sub" style="margin-top:10px">É impacto, não processo: descreve o que o médico vive no fim. Para valer também para a harmonização, a promessa-mãe seria "agendas de pacientes que escolheram o profissional pelo nome".</p>
+    </div>
+    <div class="card demanda">
+      <h3>Inimigo <span class="tag dado">lido</span></h3>
+      <p><b>A guerra do folículo.</b> A comparação por preço e quantidade, que o médico autoral já rejeita em público.</p>
+      <p>Bordão: <b>"Nome antes de folículo."</b></p>
+      <p class="sub">"Agência que promete e some" já é o inimigo dos dois concorrentes. Nunca citar rede ou concorrente pelo nome: a briga é com a ideia.</p>
+    </div>
+    <div class="card receita">
+      <h3>Categoria <span class="tag neutro">complemento</span></h3>
+      <p><b>Assessoria de marca e agenda cirúrgica.</b></p>
+      <p class="sub">Uma evolução da assessoria de marketing, que o médico já conhece. Nome inventado custa caro para explicar.</p>
+      <h4>Palavra que o médico quer exibir <span class="tag hip">hipótese</span></h4>
+      <p><b>Autoral.</b> A marca empresta essa palavra a ele.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card plain">
+      <h3>Marca de duas palavras <span class="tag neutro">seu Notion</span></h3>
+      <p><b>Operador Essencialista.</b> Uma força e uma fraqueza reescrita.</p>
+      <ul class="tight">
+        <li><b>Operador:</b> faz e mede, em vez de aconselhar.</li>
+        <li><b>Essencialista:</b> corta o que não leva à cirurgia. No seu Notion, é a releitura de quem recusa complexidade.</li>
+      </ul>
+      <p class="sub">Coerência: as duas palavras credenciam a promessa, porque nome se constrói fazendo pouco e bem. No seu Notion elas ainda constam como hipótese a validar.</p>
+    </div>
+    <div class="panel">
+      <h3>Símbolo <span class="tag neutro">complemento</span></h3>
+      <svg viewBox="0 0 520 170" role="img" aria-label="A agenda cirúrgica da semana: cinco dias, de segunda a sexta, quatro com cirurgia marcada e um livre.">
+        <text class="ag-l" x="60" y="24">Seg</text><text class="ag-l" x="160" y="24">Ter</text><text class="ag-l" x="260" y="24">Qua</text><text class="ag-l" x="360" y="24">Qui</text><text class="ag-l" x="460" y="24">Sex</text>
+        <rect class="ag-day" x="16" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="26" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="60" y="95">cirurgia</text>
+        <rect class="ag-day" x="116" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="126" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="160" y="95">cirurgia</text>
+        <rect class="ag-day" x="216" y="36" width="88" height="118" rx="12"/><rect class="ag-off" x="226" y="48" width="68" height="94" rx="8"/><text class="ag-e" x="260" y="95">livre</text>
+        <rect class="ag-day" x="316" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="326" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="360" y="95">cirurgia</text>
+        <rect class="ag-day" x="416" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="426" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="460" y="95">cirurgia</text>
+      </svg>
+      <p><b>A agenda cirúrgica da semana.</b> É o que a promessa entrega e dá para mostrar toda semana.</p>
+      <p class="sub">Outros candidatos: a linha da hairline desenhada à caneta e o nome do médico na porta. O que hoje contradiz o símbolo: ainda não existe uma agenda capilar de cliente para mostrar.</p>
+    </div>
+  </div>
+
+  <h4>Três atributos inegociáveis</h4>
+  <div class="atrib">
+    <div><h3>Mede em cirurgia</h3><p>Lead e avaliação são etapas, não resultado.</p><p class="prova"><b>Prova:</b> relatório semanal do funil até a cirurgia, por cliente.</p></div>
+    <div><h3>Mostra o pior cenário</h3><p>O médico vê o mês ruim antes de assinar.</p><p class="prova"><b>Prova:</b> toda proposta traz o cenário pessimista da calculadora.</p></div>
+    <div><h3>Opera a pré-venda</h3><p>Quem atende o lead e marca a avaliação é o seu time.</p><p class="prova"><b>Prova:</b> o processo de atendimento à mostra, com script e tempos de resposta.</p></div>
+  </div>
+  <p class="note"><b>Complementares:</b> só atende quem tem RQE, não ostenta, fala curto, dá número com período e origem.</p>
+
+  <h4>Narrativa: o médico é o herói, a marca é a guia</h4>
+  <ol class="jornada">
+    <li data-etapa="Mundo comum">Opera bem e depende de indicação ou de uma rede.</li>
+    <li data-etapa="Chamado">Quer que o paciente venha pelo nome dele.</li>
+    <li data-etapa="Recusa">"Já tive agência. Tráfego não funciona. Não vou virar blogueiro."</li>
+    <li data-etapa="Mentor">Alguém que opera a parte comercial e mede em cirurgia.</li>
+    <li data-etapa="Jornada">Posicionamento, anúncio com destino, pré-venda, avaliação, cirurgia.</li>
+    <li data-etapa="Clímax">O paciente chega perguntando se é ele quem opera.</li>
+    <li data-etapa="Retorno">Agenda cheia sem entrar na disputa de preço.</li>
+  </ol>
+  <p class="note">A recusa usa frases que os concorrentes atribuem ao médico nos próprios anúncios. Teste a história com 3 a 5 médicos antes de gravar.</p>
+</section>
+
+<section id="identidade">
+  <h2>Identidade</h2>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Voz</h3>
+      <ul class="tight">
+        <li><b>Tom:</b> de operador para cirurgião. Direto, sem elogio e sem promessa.</li>
+        <li><b>Ritmo:</b> frases curtas, um número por frase.</li>
+        <li><b>Bordão:</b> "Nome antes de folículo."</li>
+        <li><b>Formato:</b> conflito, jeito errado, virada, jeito certo, moral. O convite vem depois da virada.</li>
+      </ul>
+    </div>
+    <div class="card plain">
+      <h3>Imagem</h3>
+      <ul class="tight">
+        <li><b>Uniforme:</b> um ou dois looks, sempre os mesmos. <span class="tag neutro">método</span></li>
+        <li><b>Cenário:</b> os fundos de escritório que você já tem prontos. <span class="tag neutro">seu Notion</span></li>
+        <li><b>Gancho visual recorrente:</b> a agenda da semana na tela, ou um anúncio de rede com a marca coberta. <span class="tag neutro">complemento</span></li>
+        <li><b>Sem:</b> ostentação, agulha, centro cirúrgico encenado, paciente identificável.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pares">
+    <div class="par"><div class="sim">"Na conta que eu uso, de 100 leads saem cerca de 4 cirurgias."</div><div class="nao">"Garantimos 10 cirurgias por mês."</div></div>
+    <div class="par"><div class="sim">"Nome antes de folículo."</div><div class="nao">Citar uma rede ou um concorrente pelo nome.</div></div>
+    <div class="par"><div class="sim">"Esse mês o marketing não se pagou. O motivo foi este."</div><div class="nao">"Resultados incríveis para nossos clientes."</div></div>
+    <div class="par"><div class="sim">"Só atendo dermatologista ou cirurgião plástico com RQE."</div><div class="nao">"Atendemos qualquer clínica capilar."</div></div>
+  </div>
+  <h4>Paleta <span class="tag neutro">do guia de marca do repositório</span></h4>
+  <div class="swatches">
+    <div class="sw"><i style="background:#fbf6ea"></i><div><b>Fundo</b><span>#fbf6ea</span></div></div>
+    <div class="sw"><i style="background:#f1e7cf"></i><div><b>Superfície</b><span>#f1e7cf</span></div></div>
+    <div class="sw"><i style="background:#3b2414"></i><div><b>Tinta</b><span>#3b2414</span></div></div>
+    <div class="sw"><i style="background:#4a2e1b"></i><div><b>Marca</b><span>#4a2e1b</span></div></div>
+    <div class="sw"><i style="background:#d9588f"></i><div><b>Demanda</b><span>#d9588f</span></div></div>
+    <div class="sw"><i style="background:#2f8f87"></i><div><b>Receita</b><span>#2f8f87</span></div></div>
+  </div>
+  <p class="note">São as cores do Guia de Marca e Receita que já está no repositório. Não confirmei que são as mesmas do seu Instagram.</p>
+</section>
+
+<section id="conteudo">
+  <h2>Temas e formatos</h2>
+  <p class="lead">Cinco pilares saem do posicionamento. No começo, só dois formatos entram em teste, de 4 a 6 vezes cada, antes de qualquer conclusão.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pilar</th><th>O que diz</th><th>Gancho de exemplo</th><th>Serve a</th></tr></thead>
+      <tbody>
+        <tr><th>Nome antes de folículo</th><td>Desmonta a lógica de um anúncio de rede e mostra a resposta autoral.</td><td class="q">"Esse anúncio promete recorde de folículos. Você perde se responder com número."</td><td>Inimigo</td></tr>
+        <tr><th>Lead não é cirurgia</th><td>Onde a cirurgia se perde entre o anúncio e a sala.</td><td class="q">"Seu anúncio manda o paciente para o perfil. É aí que a cirurgia some."</td><td>Atributo 1</td></tr>
+        <tr><th>O que você pode anunciar</th><td>RQE, antes e depois, o que o conselho veda.</td><td class="q">"Sem RQE você pode operar transplante. Anunciar, não."</td><td>Filtro de cliente</td></tr>
+        <tr><th>O pior cenário</th><td>A conta aberta dos primeiros 90 dias, inclusive quando dá errado.</td><td class="q">"Vou te mostrar o mês em que o marketing não se paga."</td><td>Atributo 2</td></tr>
+        <tr><th>Autoria na prática</th><td>Bastidor do médico autoral. Depois, os cases dos fundadores.</td><td class="q">"Ele disse ao paciente que não havia indicação."</td><td>Palavra emprestada</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Proporção sugerida, adaptada da que está no seu Notion: 60% mercado capilar (três primeiros pilares), 25% bastidor de operação (dois últimos), 15% narrativa pessoal. Os dois primeiros ganchos se apoiam em padrões lidos nos anúncios; o terceiro, no Parecer CFM 3/2023.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Formato A · Anúncio desmontado</h3>
+      <p class="sub">Reel de 45 a 60 segundos. Serve à descoberta. Rascunho para teste.</p>
+      <ol class="roteiro">
+        <li><b>Gancho</b><span>Na tela, um anúncio de rede com a marca coberta e o número de folículos em destaque. Texto: "Você perde se responder com número". Fala: "Esse anúncio promete recorde de folículos. Se você responder com número, já perdeu."</span></li>
+        <li><b>Conflito</b><span>"O paciente vê isso antes de te conhecer. E passa a comparar todo médico por duas coisas: quantos folículos e quanto custa a parcela."</span></li>
+        <li><b>Jeito errado</b><span>"A maioria responde no mesmo jogo: mais folículos, avaliação gratuita, parcela menor. Só que rede tem escala. Você não."</span></li>
+        <li><b>Virada</b><span>"Os médicos que saem dessa disputa anunciam outra coisa: quem opera, como desenham a linha, quando dizem que não há indicação."</span></li>
+        <li><b>Jeito certo</b><span>"É outro critério de escolha. O paciente deixa de perguntar quantos fios e passa a perguntar quem vai operar."</span></li>
+        <li><b>Moral</b><span>"Nome antes de folículo."</span></li>
+        <li><b>Convite</b><span>"Comenta NOME que eu te mando a conta de quanto isso vale na sua agenda."</span></li>
+      </ol>
+      <p class="note">A fala do "jeito certo" é a tese, não um resultado medido. Quando houver cliente, troque por algo que você viu acontecer.</p>
+    </div>
+    <div class="card receita">
+      <h3>Formato B · A conta aberta</h3>
+      <p class="sub">Carrossel de 8 telas. Serve a desejo e autoridade. Um número por tela.</p>
+      <ol class="telas">
+        <li>"A conta de um médico que investe R$ 4 mil em anúncio."</li>
+        <li class="num">100 leads no mês.</li>
+        <li class="num">22 agendam avaliação.</li>
+        <li class="num">15 comparecem.</li>
+        <li class="num">Perto de 4 cirurgias. R$ 61.600 de faturamento.</li>
+        <li class="num">Depois da cirurgia e do marketing, sobram R$ 22.916.</li>
+        <li class="num">O mês ruim: 67 leads, 6 avaliações, menos de 1 cirurgia. Faltam R$ 1.156 para empatar.</li>
+        <li>"Comenta CONTA que eu faço a sua com os seus números."</li>
+      </ol>
+      <p class="note">Números dos cenários médio e pessimista do médico iniciante na calculadora do estudo, com ticket de R$ 16 mil. São premissas, não resultado de cliente: diga isso na legenda.</p>
+    </div>
+  </div>
+</section>
+
+<section id="anunciar">
+  <h2>O que anunciar</h2>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Regra</h3>
+      <ul class="tight">
+        <li>Só vira anúncio a peça que segurou atenção no orgânico. <span class="tag neutro">método</span></li>
+        <li>Conteúdo só de venda fala com a pequena parte que já quer comprar. Anuncie o conteúdo, e o convite vem no fim. <span class="tag neutro">método</span></li>
+        <li>Comunidade antes de alcance: de 10 a 50 médicos certos valem mais que mil visualizações fora do público. <span class="tag neutro">método</span></li>
+      </ul>
+    </div>
+    <div class="card demanda">
+      <h3>Oferta do anúncio <span class="tag neutro">complemento</span></h3>
+      <p><b>A conta da sua agenda.</b> Vinte minutos, a calculadora preenchida com os números do médico, e ele sai com os três cenários.</p>
+      <p class="sub">É mais concreta que uma consultoria gratuita e já existe: é a calculadora do estudo.</p>
+      <h4>Palavras-chave no comentário</h4>
+      <p><b>NOME</b> para o formato A, <b>CONTA</b> para o formato B, <b>RQE</b> para o pilar de regras.</p>
+    </div>
+    <div class="card receita">
+      <h3>Onde roda <span class="tag neutro">complemento</span></h3>
+      <ul class="tight">
+        <li>Seu perfil hoje fala com a doutora de harmonização. Até existir case capilar, estes temas rodam em anúncio segmentado e em um destaque fixo, sem trocar o feed.</li>
+        <li>A Meta não segmenta por especialidade médica. O caminho é o público de quem assistiu e comentou, mais o direct um a um para a lista de médicos.</li>
+        <li>Com dois cases publicados, decidir entre uma série dentro do perfil ou um perfil próprio.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="medir">
+  <h2>Como medir</h2>
+  <p class="lead">Um indicador por etapa, de trás para a frente. O dono de cada um ainda precisa ser definido.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Etapa</th><th>Indicador</th><th>Dono</th></tr></thead>
+      <tbody>
+        <tr><th>Entrega</th><td>Cirurgias atribuídas por cliente no mês</td><td>a definir</td></tr>
+        <tr><th>Contrato</th><td>Clientes fundadores fechados (meta: 3)</td><td>a definir</td></tr>
+        <tr><th>Proposta</th><td>Propostas enviadas com a conta do médico</td><td>a definir</td></tr>
+        <tr><th>Conta</th><td>Calculadoras preenchidas com um médico</td><td>a definir</td></tr>
+        <tr><th>Conversa</th><td>Comentários com palavra-chave e directs respondidos por médicos</td><td>a definir</td></tr>
+        <tr><th>Atenção</th><td>Quantos assistem até a virada de cada peça</td><td>a definir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Rotina semanal: melhor e pior peça, hipótese do motivo e uma única ação. Mude uma alavanca por vez. A parte de governança do método está incompleta na base que usei.</p>
+</section>
+
+<section id="limites">
+  <h2>Limites e próximo passo</h2>
+  <div class="grid">
+    <div class="card plain">
+      <h3>O que é frágil aqui</h3>
+      <ul class="tight">
+        <li>Nenhum médico de transplante foi entrevistado. Público, dor de identidade e promessa são hipóteses.</li>
+        <li>Não há case capilar. A prova dos atributos existe na harmonização, não nesta vertical.</li>
+        <li>Não li as imagens da sua página de marca pessoal no Notion nem os arquivos do seu sistema de conteúdo.</li>
+        <li>Se os médicos disserem que a dor é falta de avaliação, e não comparação com rede, a promessa e o primeiro pilar mudam.</li>
+      </ul>
+    </div>
+    <div class="card plain">
+      <h3>Regras que não mudam</h3>
+      <ul class="tight">
+        <li>Publicidade de transplante é privativa de dermatologista ou cirurgião plástico com RQE (Parecer CFM 3/2023). Vale para o cliente que você aceita.</li>
+        <li>Nada de resultado garantido, para o paciente ou para o médico.</li>
+        <li>Número sempre com período e origem.</li>
+        <li>Nenhum cliente ou paciente citado sem autorização.</li>
+      </ul>
+    </div>
+    <div class="card demanda">
+      <h3>Próximo passo</h3>
+      <p>Gravar 4 vezes o formato A e mandar por direct aos 15 médicos da sua lista de referência.</p>
+      <p class="sub">As respostas servem de teste de formato e de primeira escuta do público. Anote as palavras exatas que eles usarem.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Documento interno. Apoia-se no estudo de mercado <a href="https://claude.ai/artifact/GvUqTr89apB6zGNRLXiGYy">Quanto cobrar de um médico de transplante capilar?</a>, onde estão as fontes, os concorrentes pelo nome e a calculadora.</footer>
+
+</div>
+</body>
+</html>
