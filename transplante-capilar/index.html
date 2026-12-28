@@ -56,9 +56,8 @@
   h4 { font-size: 13px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
   p { margin: 8px 0; }
   p.lead { color: var(--ink-soft); max-width: 66ch; margin: 0; }
-  .prose { max-width: 70ch; }
   a { color: var(--receita); text-underline-offset: 2px; }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
   section { padding: 40px 0 8px; scroll-margin-top: 12px; }
   .num { font-variant-numeric: tabular-nums; }
 
@@ -66,8 +65,8 @@
   nav.toc a { font-size: 14px; text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 999px; padding: 5px 12px; }
   nav.toc a:hover { background: var(--surface-2); }
 
-  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 16px; }
-  .grid.three { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 16px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
   .grid.two .wide { grid-column: 1 / -1; }
   .grid.two .wide ul { columns: 2 300px; column-gap: 28px; }
@@ -82,9 +81,9 @@
   ul.tight li { margin: 4px 0; }
 
   .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; vertical-align: 1px; white-space: nowrap; }
-  .tag.dado { background: var(--ok-bg); color: var(--ok); }
-  .tag.hip { background: var(--warn-bg); color: var(--warn); }
-  .tag.alerta { background: var(--bad-bg); color: var(--bad); }
+  .tag.dado, .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .tag.hip, .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.alerta, .pill.bad { background: var(--bad-bg); color: var(--bad); }
   .tag.neutro { background: var(--surface-2); color: var(--ink); }
 
   /* resposta direta */
@@ -96,9 +95,6 @@
   .cen .big { font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.2; margin: 2px 0; white-space: nowrap; }
   .cen .small { font-size: 13px; color: var(--ink-soft); }
   .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; margin-top: 6px; }
-  .pill.ok { background: var(--ok-bg); color: var(--ok); }
-  .pill.warn { background: var(--warn-bg); color: var(--warn); }
-  .pill.bad { background: var(--bad-bg); color: var(--bad); }
 
   /* tiles de mercado */
   .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 16px; }
@@ -141,9 +137,9 @@
   .perfil-in label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; }
   .split { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--surface-2); min-width: 120px; }
   .split i { display: block; height: 100%; }
-  .split .s-midia { background: var(--marca); }
-  .split .s-fee { background: var(--demanda); }
-  .split .s-sobra { background: var(--receita); }
+  .s-midia { background: var(--marca); }
+  .s-fee { background: var(--demanda); }
+  .s-sobra { background: var(--receita); }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
   .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .note { font-size: 14px; color: var(--ink-soft); margin: 10px 2px 0; max-width: 78ch; }
@@ -394,7 +390,7 @@
 
 <section id="perfis">
   <h2>Perfis de referência</h2>
-  <p class="lead">Os 15 perfis de Instagram enviados. O Instagram limitou o acesso automático depois das primeiras leituras: 4 foram lidos e 11 seguem pendentes.</p>
+  <p class="lead">Os <span data-b="perfis.total|int"></span> perfis de Instagram enviados. O Instagram limitou o acesso automático depois das primeiras leituras: <span data-b="perfis.lidos|int"></span> foram lidos e <span data-b="perfis.pend|int"></span> seguem pendentes.</p>
   <div class="scroll">
     <table>
       <thead><tr><th>Perfil</th><th class="n">Seguidores</th><th class="n">Posts</th><th>Como se apresenta</th><th>Anuncia?</th><th>Situação</th></tr></thead>
@@ -413,20 +409,20 @@
     <button class="btn" id="reset" type="button">Voltar às premissas originais</button>
   </div>
   <div class="seg" role="group" aria-label="Perfil do médico">
-    <button type="button" id="tab-ini" aria-pressed="true">Médico iniciante</button>
-    <button type="button" id="tab-est" aria-pressed="false">Clínica estabelecida</button>
+    <button type="button" data-tab="ini" aria-pressed="true">Médico iniciante</button>
+    <button type="button" data-tab="est" aria-pressed="false">Clínica estabelecida</button>
   </div>
   <div class="scroll">
-    <table id="calc">
+    <table>
       <thead><tr><th>Premissa</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th></tr></thead>
       <tbody id="calc-in"></tbody>
       <tbody id="calc-out"></tbody>
     </table>
   </div>
-  <div class="legend"><span><i style="background:var(--marca)"></i>Anúncios</span><span><i style="background:var(--demanda)"></i>Fee da HZL</span><span><i style="background:var(--receita)"></i>Sobra para o médico</span></div>
+  <div class="legend"><span><i class="s-midia"></i>Anúncios</span><span><i class="s-fee"></i>Fee da HZL</span><span><i class="s-sobra"></i>Sobra para o médico</span></div>
   <h4>Premissas do perfil</h4>
   <div class="perfil-in" id="perfil-in"></div>
-  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada, com o mesmo valor nos três cenários de cada perfil (R$ 16 mil e R$ 22 mil) para que só o funil mude. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico 3 vezes o que ele gasta com marketing.</p>
+  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada, com o mesmo valor nos três cenários de cada perfil (R$ 16 mil e R$ 22 mil) para que só o funil mude. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico <span data-b="alvo|int"></span> vezes o que ele gasta com marketing.</p>
 </section>
 
 <section id="modelos">
@@ -502,7 +498,7 @@
         <li>A HZL não tem dados próprios de campanha capilar. O primeiro cliente substitui estas premissas por números reais.</li>
         <li>Números de concorrentes são alegações deles.</li>
         <li>Dos anúncios foi lido o texto, não o vídeo nem a imagem.</li>
-        <li>11 dos 15 perfis de Instagram não puderam ser lidos.</li>
+        <li><span data-b="perfis.pend|int"></span> dos <span data-b="perfis.total|int"></span> perfis de Instagram não puderam ser lidos.</li>
       </ul>
     </div>
     <div class="card plain">
@@ -578,38 +574,41 @@ const PROF_IN = [
   ['clinPct', 'Avaliações que fecham tratamento clínico', '%', 1],
   ['clinTicket', 'Ticket do tratamento clínico', 'R$', 100]
 ];
+// [usuário, seguidores, posts, como se apresenta, anuncia?]. Perfil sem seguidores registrados ainda não foi lido.
 const PERFIS = [
-  ['drbrunocabelo', '36 mil', '1.533', '"Referência em Tricologia. Queda de cabelo e calvície têm solução. +1000 casos tratados." Tricologia clínica em Manaus.', 'Sim: 3 anúncios entre os mais veiculados de tricologia', 'lido'],
-  ['medtour_servicosmedicos', '49 mil', '911', 'Empresa com responsável técnico. "Consulta gratuita pelo link", destaques de planejamento e antes e depois.', 'Não apareceu nas amostras', 'lido'],
-  ['georgenhauagge', '194 mil', '3.547', '"Cirurgia Facial e Capilar. Aprenda o que te embeleza e o que evitar. 17 anos, +20 mil pacientes. Palestrante internacional, autor." Marca pessoal grande, educativa.', 'Não apareceu nas amostras', 'lido'],
-  ['ibramec.oficial', '15 mil', '694', 'Escola, não clínica. "Formação prática em transplante capilar e sobrancelhas. Vamos até sua cidade operar com você. 72% dos alunos faturando + 80K em 90 dias."', 'Não apareceu nas amostras', 'lido'],
-  ['drajulianearaujo_', '', '', '', 'Uma página com o mesmo nome tem anúncios ativos; não confirmei que é o mesmo perfil', 'pendente'],
-  ['institutobrunosaraiva', '', '', 'Provável clínica do mesmo médico de drbrunocabelo; não confirmado', '', 'pendente'],
-  ['segredosdomeutransplante', '', '', '', '', 'pendente'],
-  ['draisabellagoncalvess', '', '', '', '', 'pendente'],
-  ['drahevelynmendes', '', '', '', '', 'pendente'],
-  ['clinica.hausgarten', '', '', '', '', 'pendente'],
-  ['dr_yaselhernandez', '', '', '', '', 'pendente'],
-  ['dr.carlosbritocaj', '', '', '', '', 'pendente'],
-  ['dr.lucasmvieira', '', '', '', '', 'pendente'],
-  ['draflaviasalema', '', '', '', '', 'pendente'],
-  ['dra.tayanebatistela', '', '', '', '', 'pendente']
+  ['drbrunocabelo', '36 mil', '1.533', '"Referência em Tricologia. Queda de cabelo e calvície têm solução. +1000 casos tratados." Tricologia clínica em Manaus.', 'Sim: 3 anúncios entre os mais veiculados de tricologia'],
+  ['medtour_servicosmedicos', '49 mil', '911', 'Empresa com responsável técnico. "Consulta gratuita pelo link", destaques de planejamento e antes e depois.', 'Não apareceu nas amostras'],
+  ['georgenhauagge', '194 mil', '3.547', '"Cirurgia Facial e Capilar. Aprenda o que te embeleza e o que evitar. 17 anos, +20 mil pacientes. Palestrante internacional, autor." Marca pessoal grande, educativa.', 'Não apareceu nas amostras'],
+  ['ibramec.oficial', '15 mil', '694', 'Escola, não clínica. "Formação prática em transplante capilar e sobrancelhas. Vamos até sua cidade operar com você. 72% dos alunos faturando + 80K em 90 dias."', 'Não apareceu nas amostras'],
+  ['drajulianearaujo_', '', '', '', 'Uma página com o mesmo nome tem anúncios ativos; não confirmei que é o mesmo perfil'],
+  ['institutobrunosaraiva', '', '', 'Provável clínica do mesmo médico de drbrunocabelo; não confirmado'],
+  ['segredosdomeutransplante'],
+  ['draisabellagoncalvess'],
+  ['drahevelynmendes'],
+  ['clinica.hausgarten'],
+  ['dr_yaselhernandez'],
+  ['dr.carlosbritocaj'],
+  ['dr.lucasmvieira'],
+  ['draflaviasalema'],
+  ['dra.tayanebatistela']
 ];
 
+const LIDOS = PERFIS.filter(p => p[1]).length;
+const PERFIS_N = { total: PERFIS.length, lidos: LIDOS, pend: PERFIS.length - LIDOS };
+
 // ---------- Estado ----------
-const clone = o => JSON.parse(JSON.stringify(o));
-let S = { tab: 'ini', cfg: clone(DEFAULTS) };
+let S = { tab: 'ini', cfg: structuredClone(DEFAULTS) };
+const TABS = document.querySelectorAll('.seg button');
 
 // ---------- Cálculo (função pura) ----------
+const ALVO = 3; // quantas vezes a margem das cirurgias deve devolver o marketing para o retorno ter folga
 function calc(P, c) {
   const leads = c.cpl > 0 ? c.verba / c.cpl : 0;
   const agend = leads * c.ag / 100;
   const real = agend * c.comp / 100;
   const demanda = real * c.fech / 100;
   const cir = Math.min(demanda, Math.max(0, P.cap));
-  const fatCir = cir * c.ticket;
-  const fatClin = real * P.clinPct / 100 * P.clinTicket;
-  const fat = fatCir + fatClin;
+  const fat = cir * c.ticket + real * P.clinPct / 100 * P.clinTicket;
   const mb = fat * P.margem / 100;
   const feeC = P.fixo + fat * P.varp / 100;
   let degrau = 0;
@@ -617,16 +616,14 @@ function calc(P, c) {
   const feeB = P.fixo + degrau;
   const feeA = P.fixoPuro;
   const invest = c.verba + feeC;
-  const lucro = mb - invest;
-  const retorno = invest > 0 ? mb / invest : 0;
-  const teto = Math.max(0, mb / 3 - c.verba);
-  return { leads, agend, real, demanda, cir, capped: demanda > P.cap, fatCir, fatClin, fat, mb, feeA, feeB, feeC,
-    invest, lucro, retorno, teto, cac: cir > 0 ? c.verba / cir : null, hzl: feeC - P.custo,
-    retA: (c.verba + feeA) > 0 ? mb / (c.verba + feeA) : 0, retB: (c.verba + feeB) > 0 ? mb / (c.verba + feeB) : 0 };
+  const ret = fee => c.verba + fee > 0 ? mb / (c.verba + fee) : 0;
+  return { leads, agend, real, cir, capped: demanda > P.cap, fat, mb, feeA, feeB, feeC, invest, lucro: mb - invest,
+    retorno: ret(feeC), retA: ret(feeA), retB: ret(feeB), teto: Math.max(0, mb / ALVO - c.verba),
+    cac: cir > 0 ? c.verba / cir : null, hzl: feeC - P.custo };
 }
 function all() {
-  const out = {};
-  for (const p of ['ini', 'est']) {
+  const out = { alvo: ALVO, perfis: PERFIS_N };
+  for (const p of Object.keys(DEFAULTS)) {
     out[p] = Object.assign({}, S.cfg[p]);
     for (const [k] of CENS) out[p][k] = calc(S.cfg[p], S.cfg[p].cen[k]);
   }
@@ -638,36 +635,41 @@ function all() {
 const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nfp = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const F = {
   brl: v => (v < 0 ? '−R$ ' : 'R$ ') + nf0.format(Math.abs(Math.round(v))),
   int: v => nf0.format(Math.round(v)),
   dec: v => nf1.format(v),
-  pct: v => nf1.format(v).replace(',0', '') + '%',
+  pct: v => nfp.format(v) + '%',
   x: v => (v < 1 ? nf2.format(v) : nf1.format(v)) + '×'
 };
 function estado(r) {
-  if (r >= 3) return ['ok', 'paga com folga'];
+  if (r >= ALVO) return ['ok', 'paga com folga'];
   if (r >= 1.5) return ['warn', 'apertado'];
   if (r >= 1) return ['warn', 'empata'];
   return ['bad', 'não se paga'];
 }
+function pill(ret, antes = '') {
+  const [cls, t] = estado(ret);
+  return `<span class="pill ${cls}">${antes}${t}</span>`;
+}
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
 // ---------- Montagem dos campos (uma vez por troca de perfil) ----------
-function campo(id, val, unit, step, label) {
+// k é a premissa; c é o cenário, ou vazio quando a premissa vale para o perfil inteiro.
+function campo(k, c, val, unit, step, label) {
   const pre = unit === 'R$' ? '<span>R$</span>' : '';
   const pos = unit === '%' ? '<span>%</span>' : '';
-  return `<span class="field">${pre}<input type="number" id="${id}" value="${val}" min="0" step="${step}" inputmode="decimal" aria-label="${esc(label)}">${pos}</span>`;
+  return `<span class="field">${pre}<input type="number" id="in-${c}-${k}" data-k="${k}" data-c="${c}" value="${val}" min="0" step="${step}" inputmode="decimal" aria-label="${esc(label)}">${pos}</span>`;
 }
 function buildInputs() {
-  const p = S.tab, P = S.cfg[p];
+  const P = S.cfg[S.tab];
   document.getElementById('calc-in').innerHTML = ROWS_IN.map(([k, lab, unit, step]) =>
     `<tr><th scope="row">${lab}</th>` + CENS.map(([c, cn]) =>
-      `<td class="inp">${campo(`c-${p}-${c}-${k}`, P.cen[c][k], unit, step, lab + ', cenário ' + cn)}</td>`).join('') + '</tr>').join('');
+      `<td class="inp">${campo(k, c, P.cen[c][k], unit, step, lab + ', cenário ' + cn)}</td>`).join('') + '</tr>').join('');
   document.getElementById('perfil-in').innerHTML = PROF_IN.map(([k, lab, unit, step]) =>
-    `<label for="p-${p}-${k}">${lab} ${campo(`p-${p}-${k}`, P[k], unit, step, lab)}</label>`).join('');
-  document.getElementById('tab-ini').setAttribute('aria-pressed', String(p === 'ini'));
-  document.getElementById('tab-est').setAttribute('aria-pressed', String(p === 'est'));
+    `<label for="in--${k}">${lab} ${campo(k, '', P[k], unit, step, lab)}</label>`).join('');
+  TABS.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === S.tab)));
 }
 
 // ---------- Saídas ----------
@@ -684,8 +686,8 @@ const OUT = [
   ['feeC', 'Fee da HZL (fixo + variável)', r => F.brl(r.feeC)],
   ['invest', 'Marketing total (anúncios + fee)', r => F.brl(r.invest)],
   ['lucro', 'Sobra para o médico', r => F.brl(r.lucro), 'total'],
-  ['retorno', 'Retorno sobre o marketing', r => { const [c, t] = estado(r.retorno); return F.x(r.retorno) + ` <span class="pill ${c}">${t}</span>`; }],
-  ['split', 'Para onde vai a margem', r => splitBar(r)],
+  ['retorno', 'Retorno sobre o marketing', r => F.x(r.retorno) + ' ' + pill(r.retorno)],
+  ['split', 'Para onde vai a margem', splitBar],
   ['sep', 'Lado da HZL'],
   ['teto', 'Teto de fee que o resultado sustenta', r => r.teto > 0 ? F.brl(r.teto) : 'nenhum'],
   ['hzl', 'Margem da HZL neste cliente', r => F.brl(r.hzl)]
@@ -708,11 +710,10 @@ function render() {
   }).join('');
   // resposta direta
   document.querySelectorAll('[data-cen3]').forEach(el => {
-    const p = el.dataset.cen3;
     el.innerHTML = CENS.map(([c, cn]) => {
-      const r = A[p][c]; const [cls, t] = estado(r.retorno);
+      const r = A[el.dataset.cen3][c];
       return `<div class="cen"><div class="lab">${cn}</div><div class="big num">${F.brl(r.feeC)}</div>` +
-        `<div class="small">fee no mês · ${F.dec(r.cir)} cirurgias · médico fatura ${F.brl(r.fat)}</div><span class="pill ${cls}">retorno ${F.x(r.retorno)} · ${t}</span></div>`;
+        `<div class="small">fee no mês · ${F.dec(r.cir)} cirurgias · médico fatura ${F.brl(r.fat)}</div>${pill(r.retorno, `retorno ${F.x(r.retorno)} · `)}</div>`;
     }).join('');
   });
   // valores soltos no texto
@@ -722,49 +723,48 @@ function render() {
     el.textContent = v == null ? '' : F[fmt](v);
   });
   // modelos de cobrança
-  const P = S.cfg[S.tab];
   const linha = (nome, desc, fee, ret, risco) => `<tr><th scope="row">${nome}<br><span class="sub">${desc}</span></th>` +
-    CENS.map(([c]) => { const r = cur[c]; const [cls, t] = estado(ret(r)); return `<td class="n">${F.brl(fee(r))}<br><span class="pill ${cls}">${F.x(ret(r))} · ${t}</span></td>`; }).join('') + `<td>${risco}</td></tr>`;
-  const esc1 = P.escada[0], esc2 = P.escada[1];
+    CENS.map(([c]) => `<td class="n">${F.brl(fee(cur[c]))}<br>${pill(ret(cur[c]), F.x(ret(cur[c])) + ' · ')}</td>`).join('') + `<td>${risco}</td></tr>`;
+  const [esc1, esc2] = cur.escada;
   document.getElementById('modelos-body').innerHTML =
-    linha('Fixo puro', `${F.brl(P.fixoPuro)} por mês`, r => r.feeA, r => r.retA, '<span class="tag dado">baixo</span> Fee não depende de paciente.') +
-    linha('Fixo + escada', `${F.brl(P.fixo)} e sobe a partir de ${esc1[0]} e de ${esc2[0]} cirurgias`, r => r.feeB, r => r.retB, '<span class="tag hip">médio</span> Faixas de resultado, revistas todo mês.') +
-    linha('Fixo + variável', `${F.brl(P.fixo)} + ${F.pct(P.varp)} do faturamento atribuído`, r => r.feeC, r => r.retorno, '<span class="tag alerta">alto</span> Parecido com pagamento por paciente.');
+    linha('Fixo puro', `${F.brl(cur.fixoPuro)} por mês`, r => r.feeA, r => r.retA, '<span class="tag dado">baixo</span> Fee não depende de paciente.') +
+    linha('Fixo + escada', `${F.brl(cur.fixo)} e sobe a partir de ${esc1[0]} e de ${esc2[0]} cirurgias`, r => r.feeB, r => r.retB, '<span class="tag hip">médio</span> Faixas de resultado, revistas todo mês.') +
+    linha('Fixo + variável', `${F.brl(cur.fixo)} + ${F.pct(cur.varp)} do faturamento atribuído`, r => r.feeC, r => r.retorno, '<span class="tag alerta">alto</span> Parecido com pagamento por paciente.');
+  const perfil = [...TABS].find(b => b.dataset.tab === S.tab).textContent.toLowerCase();
   document.getElementById('modelos-nota').textContent =
-    `Perfil selecionado: ${S.tab === 'ini' ? 'médico iniciante' : 'clínica estabelecida'}. Escada: +${F.brl(esc1[1])} a partir de ${esc1[0]} cirurgias no mês, +${F.brl(esc2[1])} a partir de ${esc2[0]}. Cada célula mostra o fee do mês e quanto a margem do médico devolve sobre o marketing total.`;
+    `Perfil selecionado: ${perfil}. Escada: +${F.brl(esc1[1])} a partir de ${esc1[0]} cirurgias no mês, +${F.brl(esc2[1])} a partir de ${esc2[0]}. Cada célula mostra o fee do mês e quanto a margem do médico devolve sobre o marketing total.`;
 }
 function renderPerfis() {
-  document.getElementById('perfis-body').innerHTML = PERFIS.map(([u, seg, posts, bio, ads, sit]) =>
+  document.getElementById('perfis-body').innerHTML = PERFIS.map(([u, seg = '', posts = '', bio = '', ads = '']) =>
     `<tr><th scope="row"><a href="https://www.instagram.com/${encodeURIComponent(u)}/">@${esc(u)}</a></th><td class="n">${seg || '·'}</td><td class="n">${posts || '·'}</td>` +
     `<td>${bio ? esc(bio) : '<span class="sub">não lido</span>'}</td><td>${ads ? esc(ads) : '<span class="sub">não verificado</span>'}</td>` +
-    `<td><span class="tag ${sit === 'lido' ? 'dado' : 'neutro'}">${sit}</span></td></tr>`).join('');
+    `<td><span class="tag ${seg ? 'dado' : 'neutro'}">${seg ? 'lido' : 'pendente'}</span></td></tr>`).join('');
 }
 
 // ---------- Eventos e persistência ----------
 function onInput(e) {
-  const m = /^(c|p)-(ini|est)-(?:(pes|med|oti)-)?([a-zA-Z]+)$/.exec(e.target.id || '');
-  if (!m) return;
+  const { k, c } = e.target.dataset;
+  if (!k) return;
   const v = parseFloat(String(e.target.value).replace(',', '.'));
-  const val = Number.isFinite(v) && v >= 0 ? v : 0;
-  if (m[1] === 'c') S.cfg[m[2]].cen[m[3]][m[4]] = val; else S.cfg[m[2]][m[4]] = val;
+  const P = S.cfg[S.tab];
+  (c ? P.cen[c] : P)[k] = Number.isFinite(v) && v >= 0 ? v : 0;
   render();
 }
-function setTab(t) { S.tab = t; buildInputs(); render(); }
+function refresh() { buildInputs(); render(); }
 function start(saved) {
   if (saved && saved.cfg) {
-    for (const p of ['ini', 'est']) {
+    for (const p of Object.keys(DEFAULTS)) {
       const src = saved.cfg[p] || {};
       for (const [k] of PROF_IN) if (Number.isFinite(src[k])) S.cfg[p][k] = src[k];
       for (const [c] of CENS) for (const [k] of ROWS_IN) if (src.cen && src.cen[c] && Number.isFinite(src.cen[c][k])) S.cfg[p].cen[c][k] = src.cen[c][k];
     }
-    if (saved.tab === 'est') S.tab = 'est';
+    if (saved.tab in DEFAULTS) S.tab = saved.tab;
   }
   document.getElementById('calc-in').addEventListener('input', onInput);
   document.getElementById('perfil-in').addEventListener('input', onInput);
-  document.getElementById('tab-ini').addEventListener('click', () => setTab('ini'));
-  document.getElementById('tab-est').addEventListener('click', () => setTab('est'));
-  document.getElementById('reset').addEventListener('click', () => { S.cfg = clone(DEFAULTS); buildInputs(); render(); });
-  renderPerfis(); buildInputs(); render();
+  TABS.forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.tab; refresh(); }));
+  document.getElementById('reset').addEventListener('click', () => { S.cfg = structuredClone(DEFAULTS); refresh(); });
+  renderPerfis(); refresh();
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ tab: S.tab, cfg: S.cfg }));

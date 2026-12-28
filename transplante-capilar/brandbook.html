@@ -58,21 +58,19 @@
   nav.toc a:hover { background: var(--surface-2); }
 
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 16px; }
-  .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   .card { background: var(--surface); border-radius: 16px; padding: 18px; border-top: 5px solid var(--marca); min-width: 0; }
   .card.demanda { border-top-color: var(--demanda); }
   .card.receita { border-top-color: var(--receita); }
   .card.plain { border-top: 0; }
-  .card > p:last-child, .card > ul:last-child, .card > ol:last-child { margin-bottom: 0; }
+  .card > p:last-child, .card > ul:last-child { margin-bottom: 0; }
   .sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 10px; }
-  ul.tight, ol.tight { margin: 6px 0; padding-left: 20px; }
-  ul.tight li, ol.tight li { margin: 4px 0; }
+  ul.tight { margin: 6px 0; padding-left: 20px; }
+  ul.tight li { margin: 4px 0; }
   .note { font-size: 14px; color: var(--ink-soft); margin: 10px 2px 0; max-width: 78ch; }
 
   .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; vertical-align: 1px; white-space: nowrap; }
   .tag.dado { background: var(--ok-bg); color: var(--ok); }
   .tag.hip { background: var(--warn-bg); color: var(--warn); }
-  .tag.alerta { background: var(--bad-bg); color: var(--bad); }
   .tag.neutro { background: var(--surface-2); color: var(--ink); }
   .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); align-items: center; }
 
@@ -97,10 +95,8 @@
   .chip-t { fill: var(--on-dark); font-size: 12.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
   .chip-you { fill: var(--demanda); }
   .ag-day { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
-  .ag-on { fill: var(--marca); }
   .ag-off { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 6; }
   .ag-l { fill: var(--ink-soft); font-size: 13px; font-weight: 600; text-anchor: middle; }
-  .ag-t { fill: var(--on-dark); font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
   .ag-e { fill: var(--ink-soft); font-size: 12px; text-anchor: middle; dominant-baseline: central; }
 
   .atrib { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-top: 16px; counter-reset: a; }
@@ -128,9 +124,6 @@
   .sw b { display: block; font-size: 14px; }
   .sw span { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
-  ol.roteiro { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
-  ol.roteiro li { display: grid; grid-template-columns: minmax(96px, 130px) 1fr; gap: 12px; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
-  ol.roteiro b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding-top: 3px; }
   .subh { margin-top: 30px; }
   .grid.rots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .rot dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 8px 0 12px; }
@@ -143,7 +136,6 @@
   .convite { font-size: 14.5px; margin: 10px 0 0; }
   ol.telas { margin: 12px 0 0; padding-left: 22px; }
   ol.telas li { margin: 5px 0; }
-  @media (max-width: 520px) { ol.roteiro li { grid-template-columns: 1fr; gap: 2px; } }
   footer { padding: 36px 0 60px; color: var(--ink-soft); font-size: 14px; }
 </style>
 </head>
@@ -272,11 +264,11 @@
       <h3>Símbolo <span class="tag neutro">complemento</span></h3>
       <svg viewBox="0 0 520 170" role="img" aria-label="A agenda cirúrgica da semana: cinco dias, de segunda a sexta, quatro com cirurgia marcada e um livre.">
         <text class="ag-l" x="60" y="24">Seg</text><text class="ag-l" x="160" y="24">Ter</text><text class="ag-l" x="260" y="24">Qua</text><text class="ag-l" x="360" y="24">Qui</text><text class="ag-l" x="460" y="24">Sex</text>
-        <rect class="ag-day" x="16" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="26" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="60" y="95">cirurgia</text>
-        <rect class="ag-day" x="116" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="126" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="160" y="95">cirurgia</text>
+        <rect class="ag-day" x="16" y="36" width="88" height="118" rx="12"/><rect class="chip-d" x="26" y="48" width="68" height="94" rx="8"/><text class="chip-t" x="60" y="95">cirurgia</text>
+        <rect class="ag-day" x="116" y="36" width="88" height="118" rx="12"/><rect class="chip-d" x="126" y="48" width="68" height="94" rx="8"/><text class="chip-t" x="160" y="95">cirurgia</text>
         <rect class="ag-day" x="216" y="36" width="88" height="118" rx="12"/><rect class="ag-off" x="226" y="48" width="68" height="94" rx="8"/><text class="ag-e" x="260" y="95">livre</text>
-        <rect class="ag-day" x="316" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="326" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="360" y="95">cirurgia</text>
-        <rect class="ag-day" x="416" y="36" width="88" height="118" rx="12"/><rect class="ag-on" x="426" y="48" width="68" height="94" rx="8"/><text class="ag-t" x="460" y="95">cirurgia</text>
+        <rect class="ag-day" x="316" y="36" width="88" height="118" rx="12"/><rect class="chip-d" x="326" y="48" width="68" height="94" rx="8"/><text class="chip-t" x="360" y="95">cirurgia</text>
+        <rect class="ag-day" x="416" y="36" width="88" height="118" rx="12"/><rect class="chip-d" x="426" y="48" width="68" height="94" rx="8"/><text class="chip-t" x="460" y="95">cirurgia</text>
       </svg>
       <p><b>A agenda cirúrgica da semana.</b> É o que a promessa entrega e dá para mostrar toda semana.</p>
       <p class="sub">Outros candidatos: a linha da hairline desenhada à caneta e o nome do médico na porta. O que hoje contradiz o símbolo: ainda não existe uma agenda capilar de cliente para mostrar.</p>

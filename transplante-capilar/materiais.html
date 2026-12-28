@@ -44,39 +44,47 @@
   h5 { font-size: 15px; margin: 0; font-weight: 600; }
   p { margin: 6px 0; }
   p.lead { color: var(--ink-soft); max-width: 70ch; margin: 0; }
+  p.lead + p.lead { margin-top: 8px; }
   a { color: var(--receita); text-underline-offset: 2px; }
   a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
-  section { padding: 44px 0 4px; scroll-margin-top: 64px; }
-  .num { font-variant-numeric: tabular-nums; }
+  section { padding: 44px 0 4px; scroll-margin-top: 12px; }
   .sub { color: var(--ink-soft); font-size: 14px; margin: 0; }
   nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
   nav.toc a { font-size: 14px; text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 999px; padding: 5px 12px; }
   nav.toc a:hover { background: var(--surface-2); }
 
-  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+  .bar { background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 8px; }
+  /* A barra gruda no topo só onde cabe em uma linha (65px de altura); em tela estreita ela rola com a página. */
+  @media (min-width: 1100px) {
+    .bar { position: sticky; top: 0; z-index: 5; }
+    section { scroll-margin-top: 76px; }
+  }
   .chip { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--marca); color: var(--on-dark); border-color: var(--marca); font-weight: 600; }
   .chip b { font-variant-numeric: tabular-nums; font-weight: 600; opacity: .8; margin-left: 4px; }
   .btn { font: inherit; font-size: 14px; border: 0; background: var(--receita); color: var(--on-dark); padding: 7px 14px; border-radius: 999px; cursor: pointer; margin-left: auto; font-weight: 600; }
   .copied { font-size: 13px; color: var(--ok); }
 
-  .mat { background: var(--surface); border-radius: 16px; padding: 18px 18px 8px; margin-top: 16px; border-top: 5px solid var(--marca); }
-  .mat.b { border-top-color: var(--demanda); }
-  .mat.c { border-top-color: var(--receita); }
+  .card { background: var(--surface); border-radius: 16px; padding: 18px 18px 8px; margin-top: 16px; border-top: 5px solid var(--marca); }
+  .card.demanda { border-top-color: var(--demanda); }
+  .card.receita { border-top-color: var(--receita); }
   .it { display: grid; grid-template-columns: minmax(200px, 32%) minmax(0, 1fr); gap: 6px 22px; padding: 12px 0; border-top: 1px solid var(--line); }
   .it > * { min-width: 0; }
   .it > div > p:first-child { margin-top: 0; }
   .it > div > :last-child { margin-bottom: 0; }
   .it ul, .it ol { margin: 4px 0; padding-left: 20px; }
   .it li { margin: 3px 0; }
-  .it[hidden] { display: none; }
-  h5::after { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
-  .it[data-t="lido"] h5::after { content: "lido"; background: var(--ok-bg); color: var(--ok); }
-  .it[data-t="seu"] h5::after { content: "seu material"; background: var(--info-bg); color: var(--info); }
-  .it[data-t="hip"] h5::after { content: "hipótese"; background: var(--warn-bg); color: var(--warn); }
-  .it[data-t="sug"] h5::after { content: "sugestão"; background: var(--surface-2); color: var(--ink); }
-  .it[data-t="pend"] h5::after { content: "pendente"; background: var(--bad-bg); color: var(--bad); }
-  .it[data-t="voce"] h5::after { content: "só você responde"; background: var(--demanda); color: var(--on-dark); }
+  [hidden] { display: none !important; }
+  /* Etiqueta de origem: cor e rótulo vêm de data-t, no item e na legenda. */
+  [data-t="lido"] { --tb: var(--ok-bg); --tf: var(--ok); --tl: "lido"; }
+  [data-t="seu"] { --tb: var(--info-bg); --tf: var(--info); --tl: "seu material"; }
+  [data-t="hip"] { --tb: var(--warn-bg); --tf: var(--warn); --tl: "hipótese"; }
+  [data-t="sug"] { --tb: var(--surface-2); --tf: var(--ink); --tl: "sugestão"; }
+  [data-t="pend"] { --tb: var(--bad-bg); --tf: var(--bad); --tl: "pendente"; }
+  [data-t="voce"] { --tb: var(--demanda); --tf: var(--on-dark); --tl: "só você responde"; }
+  h5::after, .pill { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; white-space: nowrap; background: var(--tb); color: var(--tf); }
+  h5::after { content: var(--tl); margin-left: 8px; vertical-align: 1px; }
+  .pill { margin-right: 6px; }
   textarea { font: inherit; font-size: 15px; width: 100%; min-height: 64px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); resize: vertical; }
   .q { font-style: italic; }
   blockquote { margin: 6px 0; padding: 10px 14px; border-left: 4px solid var(--demanda); background: var(--bg); border-radius: 0 10px 10px 0; font-weight: 600; }
@@ -87,11 +95,7 @@
   tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
   tbody th { font-weight: 600; }
   .legend { display: grid; gap: 6px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
-  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-right: 6px; white-space: nowrap; }
-  .pill.lido { background: var(--ok-bg); color: var(--ok); } .pill.seu { background: var(--info-bg); color: var(--info); }
-  .pill.hip { background: var(--warn-bg); color: var(--warn); } .pill.sug { background: var(--surface-2); color: var(--ink); }
-  .pill.pend { background: var(--bad-bg); color: var(--bad); } .pill.voce { background: var(--demanda); color: var(--on-dark); }
-  #copybox { width: 100%; min-height: 160px; margin-top: 10px; }
+  #copybox { min-height: 160px; margin-top: 10px; }
   footer { padding: 36px 0 60px; color: var(--ink-soft); font-size: 14px; }
   @media (max-width: 640px) { .it { grid-template-columns: minmax(0, 1fr); } .btn { margin-left: 0; } }
 </style>
@@ -103,14 +107,14 @@
   <div class="eyebrow">Caderno de trabalho · vertical de transplante capilar · dezembro de 2026</div>
   <h1>Os materiais do método, preenchidos para a sua marca</h1>
   <p class="lead">Cada exercício do consolidado que está no seu Drive, respondido com o que já se sabe. Segue a ordem do método: diagnóstico, visão, DNA, símbolos, identidade, conteúdo e algoritmo. As perguntas estão resumidas com as minhas palavras; os textos originais são da Vinci Society e continuam nos seus arquivos. É dedução pelo método, não fala da Tay Dantas.</p>
-  <p class="lead" style="margin-top:8px">Onde o seu estudo de capilar de dezembro, "Da marca à escolha", já tinha uma resposta, ela aparece junto. Nas duas palavras você escolheu a do estudo, Desbravador Obcecado, e o segundo arquétipo passou a ser Explorador.</p>
+  <p class="lead">Onde o seu estudo de capilar de dezembro, "Da marca à escolha", já tinha uma resposta, ela aparece junto. Nas duas palavras você escolheu a do estudo, Desbravador Obcecado, e o segundo arquétipo passou a ser Explorador.</p>
   <div class="legend">
-    <span><span class="pill lido">lido</span>dado visto em anúncio, site, perfil ou norma</span>
-    <span><span class="pill seu">seu material</span>já estava no seu Notion ou Drive, ou você decidiu</span>
-    <span><span class="pill hip">hipótese</span>resposta provisória minha, para validar</span>
-    <span><span class="pill sug">sugestão</span>proposta minha, pronta para você aprovar ou trocar</span>
-    <span><span class="pill pend">pendente</span>depende de entrevista ou de algo que não consegui ver</span>
-    <span><span class="pill voce">só você responde</span>há um campo para escrever a sua resposta</span>
+    <span><span class="pill" data-t="lido">lido</span>dado visto em anúncio, site, perfil ou norma</span>
+    <span><span class="pill" data-t="seu">seu material</span>já estava no seu Notion ou Drive, ou você decidiu</span>
+    <span><span class="pill" data-t="hip">hipótese</span>resposta provisória minha, para validar</span>
+    <span><span class="pill" data-t="sug">sugestão</span>proposta minha, pronta para você aprovar ou trocar</span>
+    <span><span class="pill" data-t="pend">pendente</span>depende de entrevista ou de algo que não consegui ver</span>
+    <span><span class="pill" data-t="voce">só você responde</span>há um campo para escrever a sua resposta</span>
   </div>
   <nav class="toc" aria-label="Partes">
     <a href="#p1">1 · Diagnóstico</a>
@@ -121,6 +125,8 @@
     <a href="#p6">6 · Conteúdo e canais</a>
     <a href="#p7">7 · Algoritmo e boas práticas</a>
   </nav>
+</header>
+
   <div class="bar" role="group" aria-label="Filtrar respostas">
     <button class="chip" type="button" data-f="all" aria-pressed="true">Tudo<b></b></button>
     <button class="chip" type="button" data-f="voce" aria-pressed="false">Só você responde<b></b></button>
@@ -133,14 +139,13 @@
     <span class="copied" id="copied" role="status"></span>
   </div>
   <textarea id="copybox" hidden aria-label="Suas respostas, para copiar"></textarea>
-</header>
 
 <!-- ============================ PARTE 1 ============================ -->
 <section id="p1">
   <h2>Parte 1 · Diagnóstico</h2>
   <p class="lead">Quatro olhares (você, o público, o mercado, o mundo) e um mapa que junta os quatro.</p>
 
-  <article class="mat">
+  <article class="card">
     <h3>Diagnóstico do Eu: Luz &amp; Sombra</h3>
     <p class="sub">Aula 4. Quase tudo aqui depende de você e de quem convive com você.</p>
     <h4>Etapa 1 · Como as pessoas te veem</h4>
@@ -156,7 +161,7 @@
     <div class="it" data-t="seu"><h5>Marca de duas palavras</h5><div><blockquote>Desbravador Obcecado</blockquote><p>Escolha sua, em 25 de dezembro de 2026. Estava no seu estudo de capilar como "hipótese de linguagem interna". Desbravador é a luz: vai ver o que ninguém olhou. Obcecado é a sombra reescrita: não larga a pergunta até achar o motivo. "Operador Essencialista", do seu Notion, fica como alternativa descartada.</p></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Diagnóstico profundo do público-alvo</h3>
     <p class="sub">Aula 5. O público é o médico de transplante capilar. Nenhum foi entrevistado; o que não foi lido é hipótese.</p>
     <h4>Quem é na superfície</h4>
@@ -190,7 +195,7 @@
     <div class="it" data-t="hip"><h5>O que a solução não resolve, mas a sua marca pode representar</h5><div><p>A recusa de ser tratado como commodity. "Nome antes de folículo."</p></div></div>
   </article>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Diagnóstico do mercado e dos concorrentes</h3>
     <p class="sub">Aula 6. Feito por observação de anúncios, páginas e sites. A parte de entrevistas está por fazer.</p>
     <h4>Etapa 1 · Percepção do mercado</h4>
@@ -223,7 +228,7 @@
     <div class="it" data-t="hip"><h5>Atributos que mais pesam na decisão</h5><div><p>Prova dentro do nicho, quem atende o paciente interessado, previsibilidade de cirurgias por mês, não precisar aparecer e prazo de contrato. Ordem a confirmar.</p></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>Diagnóstico do mundo</h3>
     <p class="sub">Aula 7.</p>
     <h4>Etapa 1 · O mundo ao redor</h4>
@@ -239,7 +244,7 @@
     <div class="it" data-t="hip"><h5>O espaço simbólico livre</h5><div><p>Entre os que vendem marketing para o nicho, ninguém defende o nome do médico. É onde cabe "nome antes de folículo".</p></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Mapa de diagnóstico integrado</h3>
     <p class="sub">Aula 8. Junta as quatro camadas em um quadro só.</p>
     <div class="it" data-t="seu"><h5>O Eu: maiores luzes</h5><div><p>Resolver problemas, calma e equilíbrio, astúcia com gentileza.</p></div></div>
@@ -259,7 +264,7 @@
 <section id="p2">
   <h2>Parte 2 · Visão e posicionamento</h2>
 
-  <article class="mat">
+  <article class="card">
     <h3>A Grande Visão</h3>
     <p class="sub">Aula 9. O que está nos seus arquivos foi escrito para a harmonização.</p>
     <div class="it" data-t="voce" data-k="gv-1"><h5>A transformação que você quer provocar</h5><div><p>Mesma pergunta-ponte da parte 1. Vale uma frase só para as duas verticais.</p></div></div>
@@ -270,7 +275,7 @@
     <div class="it" data-t="voce" data-k="gv-cap"><h5>Como a vertical capilar entra nessa visão</h5><div><p>Três saídas possíveis: a visão passa a ser "clínicas de procedimento estético e cirúrgico"; o capilar vira uma segunda marca; ou o capilar é um teste de 6 meses com os três fundadores.</p></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Mapa de posicionamento</h3>
     <p class="sub">Aula 10.</p>
     <div class="it" data-t="voce" data-k="pos-1"><h5>Frases reais de feedback, agrupadas em até três atributos</h5><div><p>Precisa das palavras dos seus clientes de clínica. Formato: "frase" → atributo. Exemplo de como anotar: "você mostrou o que não estava funcionando" → verdadeiro.</p></div></div>
@@ -283,7 +288,7 @@
     <div class="it" data-t="sug"><h5>Declaração de posicionamento</h5><div><blockquote>Para cirurgiões capilares que querem ser procurados pelo próprio nome, atuo na categoria de assessoria de marca e agenda cirúrgica, oferecendo a investigação do motivo da escolha, marca pessoal, anúncio e pré-venda operada, com medição até a cirurgia, e me diferencio por construir médicos que o paciente escolhe pelo nome, não pelo preço.</blockquote></div></div>
   </article>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Estratégia de marca pessoal, aula ao vivo</h3>
     <p class="sub">Aula 01. Os cinco blocos a replicar.</p>
     <div class="it" data-t="sug"><h5>Declaração de posicionamento</h5><div><p>A que está logo acima.</p></div></div>
@@ -299,7 +304,7 @@
   <h2>Parte 3 · DNA da marca</h2>
   <p class="lead">Três pilares: a promessa, a marca de duas palavras e os atributos de percepção.</p>
 
-  <article class="mat">
+  <article class="card">
     <h3>A promessa</h3>
     <p class="sub">Aulas 12 e 14.</p>
     <div class="it" data-t="hip"><h5>A principal dor do público</h5><div><p>Operar bem e, ainda assim, ser escolhido ou descartado por preço.</p></div></div>
@@ -311,7 +316,7 @@
     <div class="it" data-t="hip"><h5>Validação da promessa</h5><div><ul><li><b>O benefício fica claro?</b> Sim.</li><li><b>É diferente dos concorrentes?</b> Sim: eles prometem volume.</li><li><b>Vale para todos os produtos?</b> Só para a vertical capilar. Para valer também na harmonização, a promessa-mãe seria "agendas de pacientes que escolheram o profissional pelo nome".</li><li><b>Gera curiosidade?</b> A testar com cinco médicos.</li></ul></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Marca de duas palavras</h3>
     <p class="sub">Aulas 13 e 14.</p>
     <div class="it" data-t="voce" data-k="dp-1"><h5>Cinco forças e cinco fraquezas</h5><div><p>Forças registradas no Notion: resolutor de problemas, calmo, astuto, gentil, criativo. Fraquezas registradas: preguiça, no Notion, e pressa de resolver, no estudo de capilar. Faltam três.</p></div></div>
@@ -321,7 +326,7 @@
     <div class="it" data-t="hip"><h5>Validação</h5><div><ul><li><b>Deixa claro um benefício?</b> Só com o complemento: obcecado pelo motivo da escolha. Sem ele, lembra o "obcecado por resultado" dos gurus que a marca rejeita.</li><li><b>É diferente dos concorrentes?</b> Sim: eles se apresentam pelo volume de clínicas e de avaliações.</li><li><b>Vale para todos os produtos?</b> Sim.</li><li><b>Gera curiosidade?</b> Provável, porque pede a pergunta "obcecado com o quê?". A testar com cinco médicos.</li></ul></div></div>
   </article>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Atributos de percepção</h3>
     <p class="sub">Aula 14. São adjetivos que o público percebe sem você dizer, diferentes dos atributos funcionais que se comprovam.</p>
     <div class="it" data-t="hip"><h5>O que as pessoas precisam perceber em você para a promessa parar em pé</h5><div><p>Que você investiga antes de opinar, fala claro sobre o que funciona e o que não funciona, e volta com o que foi medido. Com calma e constância.</p></div></div>
@@ -332,7 +337,7 @@
     <div class="it" data-t="hip"><h5>Validação dos atributos</h5><div><p>Apoiam a promessa e o posicionamento, diferenciam e são relevantes para o médico. O ponto fraco é a autenticidade nesta vertical: os três se demonstram hoje na harmonização, ainda não em transplante.</p></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>DNA integrado, análise de referência e implementação</h3>
     <p class="sub">Aula 14, etapas 4 a 6.</p>
     <div class="it" data-t="sug"><h5>Quadro do DNA</h5><div><ul><li><b>Promessa:</b> cirurgiões capilares que o paciente escolhe pelo nome</li><li><b>Marca de duas palavras:</b> Desbravador Obcecado</li><li><b>Atributos fundamentais:</b> investigativo, claro, responsável</li><li><b>Atributos complementares:</b> calmo, consistente, essencialista, acessível</li></ul></div></div>
@@ -355,7 +360,7 @@
 <section id="p4">
   <h2>Parte 4 · Símbolos e narrativa</h2>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Caça aos símbolos</h3>
     <p class="sub">Aulas 15 e 18. No método, símbolo é uma figura reconhecível que carrega os seus atributos. A escolha é sua; as figuras abaixo são sugestões.</p>
     <div class="it" data-t="seu"><h5>O objeto de marca que você já desenhou</h5><div><p>O caderno de duas colunas: uma para a origem do contato, outra para o motivo da escolha. A segunda começa vazia. O seu estudo recomenda preservar e dá o critério: se o público lembrar o objeto e esquecer a pergunta, virou decoração. Ele entra na cenografia. As figuras abaixo são outra coisa: pessoas que emprestam atributos.</p></div></div>
@@ -371,7 +376,7 @@
     <div class="it" data-t="lido"><h5>O que você faz hoje que contradiz esse símbolo</h5><div><p>O perfil vazio: nenhuma investigação à mostra. E o vocabulário de um roteiro antigo ("roteiro milionário", "ecossistema comercial"), que é de quem promete, não de quem investiga.</p></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>Minha narrativa pessoal</h3>
     <p class="sub">Aula 16. É a sua história, contada de um jeito em que o médico se reconheça. Não tenho como escrever por você: deixei o molde de cada etapa e o que encontrei nos seus materiais.</p>
     <div class="it" data-t="voce" data-k="nar-1"><h5>O mundo comum: a vida antes da virada</h5><div><p>Molde: contexto do dia a dia, o que você sentia, o sinal de desconforto.</p></div></div>
@@ -392,7 +397,7 @@
 <section id="p5">
   <h2>Parte 5 · Identidade da marca pessoal</h2>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Escolhendo canais</h3>
     <div class="it" data-t="lido"><h5>Onde a audiência se reúne</h5><div><p>No Instagram. Congressos e grupos de alunos de formação são prováveis, mas não confirmei.</p></div></div>
     <div class="it" data-t="seu"><h5>A divisão entre o seu perfil e o da HZL</h5><div><p>Do seu estudo: no seu perfil, você mostra como investiga a escolha de um médico e leva um critério de decisão que o gestor possa testar. No perfil da HZL, a equipe mostra uma execução autorizada e o limite dela. Mídia paga distribui a hipótese para quem é público.</p></div></div>
@@ -407,7 +412,7 @@
     <div class="it" data-t="sug"><h5>Como filtrar quem não é público</h5><div><p>Vocabulário de cirurgião no conteúdo, que afasta paciente, e três perguntas no direct: você tem RQE, já opera e quantas cirurgias faz por mês.</p></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>Dinâmica de identidade</h3>
     <div class="it" data-t="sug"><h5>Uniforme: uma ou duas combinações</h5><div><ol><li>Camisa de botão lisa, cor fechada, manga dobrada. Sem gravata e sem blazer.</li><li>Camiseta ou malha lisa na mesma paleta, com sobrecamisa ou jaqueta lisa.</li></ol><p>Nunca jaleco, pijama cirúrgico ou estetoscópio.</p></div></div>
     <div class="it" data-t="sug"><h5>Cenografia de um Reels</h5><div><p>Fundo Estúdio Minimal, um dos cinco que você já tem. Mesa limpa, com o caderno de duas colunas aberto. Uma tela com o anúncio analisado ou com a agenda da semana. De vez em quando, em campo, na visita a uma clínica. Marrom, creme e azul-marinho; rosa e verde só nas tarjas e nos gráficos.</p></div></div>
@@ -415,7 +420,7 @@
     <div class="it" data-t="sug"><h5>Parecer como consultor de marca</h5><div><ul><li><b>Coerência:</b> roupa, cenário e fala apontam para o mesmo lugar, a calma de quem foi olhar antes de falar.</li><li><b>Impacto e clareza:</b> ainda não há. O perfil não mostra nada disso.</li><li><b>O que ajustar:</b> primeiro a bio e um post fixado; depois, repetir o mesmo look por quatro a seis vídeos.</li></ul></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Tom de voz</h3>
     <p class="sub">Os dez campos do modelo.</p>
     <div class="it" data-t="hip"><h5>Arquétipo e a atitude que ele expressa</h5><div><p>Sábio com tempero de Explorador, o par que a sua planilha propunha testar e que acompanha Desbravador Obcecado. Atitude: ir ver antes de opinar e voltar com o que achou.</p></div></div>
@@ -441,7 +446,7 @@
   <h2>Parte 6 · Estratégia de conteúdos e canais</h2>
   <p class="lead">Aula 25. Preenchi os quatro canais porque o material pede, mas a recomendação é ficar só no Instagram até validar um formato.</p>
 
-  <article class="mat">
+  <article class="card">
     <h3>Mentalidade de cientista</h3>
     <div class="it" data-t="lido"><h5>Cinco conteúdos de referência: tema, gancho, por que prende e gatilho</h5><div><p>O exercício pede os que você salvou. Coloquei os cinco que eu analisei; troque pelos seus.</p><div class="scroll"><table><thead><tr><th>Tema</th><th>Gancho</th><th>Por que prende</th><th>Gatilho</th></tr></thead><tbody>
       <tr><td>Recorde de extração</td><td>"17.022 folículos"</td><td>Número absurdo logo de cara</td><td>Prova e autoridade</td></tr>
@@ -453,14 +458,14 @@
     <div class="it" data-t="sug"><h5>Armário de formatos</h5><div><p>Reproduzíveis com consistência: talking head de análise, carrossel de conta, resposta a comentário. Para depois: vlog de visita a clínica. Já testados e com bom desempenho: nenhum, o perfil não tem histórico.</p></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Instagram</h3>
     <div class="it" data-t="lido"><h5>Diagnóstico dos últimos dez posts</h5><div><p>Não há dez. São 6 posts entre outubro de 2024 e julho de 2026, pessoais e sem legenda visível. Não existe base para comparar engajamento.</p></div></div>
     <div class="it" data-t="sug"><h5>Regra 70/20/10</h5><div><p>Ainda não se aplica: não há formato validado. Pelo método, o começo é todo de teste. Depois de quatro a seis repetições: 70% no formato que segurou atenção, 20% no que mostrou potencial, 10% em novidade.</p></div></div>
     <div class="it" data-t="lido"><h5>Engenharia reversa de um post de referência</h5><div><p>Anúncio da Aza para médicos.</p><ul><li><b>Gancho:</b> prova de volume ("Atendemos mais de 120 clínicas").</li><li><b>Desenvolvimento:</b> espelho ("Você já teve agência. Já rodou tráfego."), a conclusão fácil ("o tráfego não funciona") e a virada ("se o problema fosse só o tráfego, por que você já trocou de agência e nada mudou?").</li><li><b>Fechamento:</b> formulário.</li><li><b>Gatilhos:</b> prova social, identificação, inimigo comum.</li><li><b>Execução técnica:</b> não vista, só o texto.</li></ul></div></div>
   </article>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>YouTube</h3>
     <div class="it" data-t="pend"><h5>Diagnóstico de dois vídeos</h5><div><p>Não há canal, e não analisei vídeos de referência.</p></div></div>
     <div class="it" data-t="sug"><h5>Um vídeo de alta retenção</h5><div><p><b>Título:</b> "4 erros caros que travam a agenda de transplante em 90 dias". <b>Gancho:</b> a sala parada de uma quarta-feira. <b>Desenvolvimento:</b> os quatro erros, um por bloco. <b>Fechamento:</b> convite para fazer a conta.</p></div></div>
@@ -468,7 +473,7 @@
     <div class="it" data-t="sug"><h5>Três vídeos perenes, um por semana</h5><div><ol><li>Quanto custa um dia de centro cirúrgico parado</li><li>Sem RQE pode anunciar transplante? O que o CFM diz</li><li>Da primeira mensagem à cirurgia: o caminho em quatro etapas</li></ol></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>LinkedIn</h3>
     <div class="it" data-t="pend"><h5>Auditoria dos últimos dez posts</h5><div><p>Não tenho acesso ao seu LinkedIn.</p></div></div>
     <div class="it" data-t="sug"><h5>Um post reescrito começando pela análise</h5><div><p>"Dos 23 anúncios de transplante capilar mais vistos no Brasil, 9 são da mesma clínica. O que ela anuncia é um sistema com nome próprio. Depois de ler todos, mudei a forma como oriento os médicos que atendo."</p></div></div>
@@ -476,7 +481,7 @@
     <div class="it" data-t="sug"><h5>Cinco posts em duas semanas</h5><div><p>Quatro de autoridade, um para cada vídeo do anúncio desmontado, e um de bastidor: a segunda-feira em que o time olha a agenda.</p></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>TikTok</h3>
     <div class="it" data-t="sug"><h5>Bio e nome de usuário</h5><div><p>"Analiso o mercado de transplante capilar para médicos que querem ser escolhidos pelo nome." Mesmo @ do Instagram.</p></div></div>
     <div class="it" data-t="sug"><h5>Um vídeo com os três ganchos</h5><div><p>Verbal: "Dos 23 primeiros, 9 eram da mesma clínica." Visual: você contando os anúncios com o dedo na tela. Escrito: "9 de 23 são da mesma clínica".</p></div></div>
@@ -489,7 +494,7 @@
 <section id="p7">
   <h2>Parte 7 · Algoritmo e boas práticas</h2>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Perfil e checklist de otimização</h3>
     <div class="it" data-t="sug"><h5>Nome do perfil com a palavra-chave</h5><div><p>Henry Zago | Transplante capilar: marca e agenda</p></div></div>
     <div class="it" data-t="sug"><h5>Bio: problema, solução e por que importa</h5><div><blockquote>Desbravador Obcecado<br>Investigo por que o paciente escolhe um cirurgião capilar<br>Transformo o motivo em marca, anúncio e agenda<br>↓ A conta da sua agenda</blockquote><p>Cabe no limite de 150 caracteres. Vale se o perfil falar só com médico de transplante.</p></div></div>
@@ -500,14 +505,14 @@
     <div class="it" data-t="hip"><h5>Perguntas frequentes que viram conteúdo</h5><div><ol><li>Tráfego funciona para transplante?</li><li>Preciso aparecer nos vídeos?</li><li>Quanto investir em anúncio?</li><li>Posso anunciar sem RQE?</li><li>Antes e depois pode?</li><li>Quantas avaliações para fechar uma cirurgia?</li><li>Por que o paciente some depois que falo o preço?</li></ol><p>São as que eu esperaria. As reais saem do direct.</p></div></div>
   </article>
 
-  <article class="mat">
+  <article class="card">
     <h3>Legendas, Reels e Stories</h3>
     <div class="it" data-t="sug"><h5>Legenda no molde do material, para o vídeo 1</h5><div><ul><li><b>Gancho:</b> "Abri a Biblioteca de Anúncios para entender quem domina o transplante capilar no Brasil."</li><li><b>Desenvolvimento:</b> "Então contei: dos 23 primeiros, 9 eram da mesma clínica. É por isso que vale olhar o que ela anuncia, e não quanto gasta. Apesar de usar a mesma técnica que você, ela deu um nome próprio ao que faz."</li><li><b>Palavras-chave:</b> transplante capilar, anúncio, marketing médico.</li><li><b>Chamada:</b> "Comenta NOME que eu olho o seu anúncio." Leitura de 25 de dezembro de 2026.</li></ul></div></div>
     <div class="it" data-t="sug"><h5>Por que um Reel de referência funcionou</h5><div><p>Pelo anúncio analisado na parte 6: abre com prova, espelha a frustração do médico e vira a conclusão dele. Na sua gaveta de roteiros, anote sempre os três passos: inspiração, análise, adaptação.</p></div></div>
     <div class="it" data-t="sug"><h5>Sequência de Stories em atenção, interesse, desejo e ação</h5><div><p>O material traz dois casos de exercício. Montei a sequência para o seu.</p><ol><li><b>Atenção:</b> captura da busca com as marcas cobertas e o texto "9 de 23 são da mesma clínica".</li><li><b>Interesse:</b> enquete "Seu anúncio leva para onde? Perfil, WhatsApp, não sei".</li><li><b>Desejo:</b> a tela da calculadora com a conta de quem investe R$ 4 mil.</li><li><b>Ação:</b> "Responde CONTA que eu faço a sua."</li></ol></div></div>
   </article>
 
-  <article class="mat b">
+  <article class="card demanda">
     <h3>Direct, séries e collabs</h3>
     <div class="it" data-t="sug"><h5>Quem é o cliente e como classificar os contatos</h5><div><p>Cliente: cirurgião capilar com RQE. Níveis: frio (assistiu), morno (comentou a palavra-chave), quente (pediu a conta), cliente. Quem já comprou nesta vertical: ninguém.</p></div></div>
     <div class="it" data-t="sug"><h5>Script de direct</h5><div><ol><li><b>Primeira abordagem:</b> "Oi, Dr(a). ___. Vi que você comentou CONTA. Para eu montar com os seus números: quantas cirurgias você faz por mês e quanto investe em anúncio hoje?"</li><li><b>Valor:</b> envie os três cenários com os números dele e uma observação só: "No seu caso, o que mais pesa é ___."</li><li><b>Chamada:</b> "Quer que eu te mostre em 20 minutos onde essa conta melhora?" Antes de marcar, confirme o RQE.</li></ol></div></div>
@@ -515,7 +520,7 @@
     <div class="it" data-t="sug"><h5>Checklist de collab</h5><div><ul><li><b>Objetivo:</b> autoridade.</li><li><b>Parceiro com afinidade:</b> um cirurgião autoral da sua lista.</li><li><b>Narrativa:</b> "o que eu vi no seu anúncio", análise feita com ele e com autorização.</li><li><b>Formatos:</b> Reel em collab e uma live curta.</li><li><b>Relacionamento:</b> entregar a análise por escrito antes de publicar.</li></ul></div></div>
   </article>
 
-  <article class="mat c">
+  <article class="card receita">
     <h3>Métricas</h3>
     <div class="it" data-t="sug"><h5>Como criar algo com que o público se identifique</h5><div><p>Partindo do anúncio que ele mesmo publica. Todo médico da sua lista tem um anúncio no ar ou já pensou em ter.</p></div></div>
     <div class="it" data-t="pend"><h5>O que os potenciais clientes mais perguntam</h5><div><p>Não há perguntas registradas. Comece uma lista no dia do primeiro direct.</p></div></div>
@@ -554,8 +559,8 @@ function build() {
 function apply() {
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === S.f)));
   document.querySelectorAll('.it').forEach(it => { it.hidden = S.f !== 'all' && it.dataset.t !== S.f; });
-  document.querySelectorAll('.mat').forEach(m => { m.hidden = !m.querySelector('.it:not([hidden])'); });
-  document.querySelectorAll('.mat h4').forEach(h => {
+  document.querySelectorAll('.card').forEach(m => { m.hidden = !m.querySelector('.it:not([hidden])'); });
+  document.querySelectorAll('.card h4').forEach(h => {
     let n = h.nextElementSibling, any = false;
     while (n && n.tagName !== 'H4') { if (n.classList.contains('it') && !n.hidden) any = true; n = n.nextElementSibling; }
     h.hidden = !any;
@@ -577,8 +582,7 @@ function copy() {
 function start(d) { if (d && d.a) S.a = Object.assign({}, S.a, d.a); if (d && d.f) S.f = d.f; build(); }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ f: S.f, a: S.a }));
-const go = () => { if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {}); };
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 </script>
 </body>
 </html>
