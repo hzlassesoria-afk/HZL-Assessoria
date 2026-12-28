@@ -113,13 +113,23 @@
   table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); white-space: nowrap; }
-  thead th:first-child { white-space: normal; } /* o título da primeira coluna nomeia as linhas e pode quebrar */
   tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
   tbody th { font-weight: 600; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   tr.sep th, tr.sep td { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); padding: 6px 12px; }
   tr.total th, tr.total td { font-weight: 700; }
   .q { font-style: italic; }
+  /* negociação: em tela estreita cada cenário vira um bloco, com o nome da coluna à esquerda do valor */
+  .neg thead th { white-space: normal; }
+  .neg .pill { margin-top: 4px; }
+  @media (max-width: 820px) {
+    .neg thead { display: none; }
+    .neg, .neg tbody, .neg tr, .neg th, .neg td { display: block; }
+    .neg tr { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    .neg th, .neg td { border-bottom: 0; }
+    .neg td { display: flex; justify-content: space-between; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
+    .neg td::before { content: attr(data-l); white-space: normal; text-align: left; color: var(--ink-soft); font-size: 13px; }
+  }
 
   /* calculadora */
   .seg { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; gap: 4px; margin-top: 14px; flex-wrap: wrap; }
@@ -172,7 +182,6 @@
   .fontes li { break-inside: avoid; margin: 0 0 6px; }
   @media (max-width: 520px) {
     .cen3 { grid-template-columns: 1fr; }
-    td.n .sub { white-space: normal; } /* no celular a linha de apoio de um valor quebra para a tabela caber */
     .bar-row { grid-template-columns: 1fr auto; }
     .bar-row .bar-track { grid-column: 1 / -1; order: 3; }
   }
@@ -216,38 +225,18 @@
       <div class="cen3" data-cen3="est"></div>
     </div>
     <div class="card demanda wide">
-      <h3>Âncora, fechamento e piso</h3>
-      <p class="sub">Valor total do contrato de 6 meses (TCV), com o equivalente por mês embaixo. O anúncio fica fora, pago pelo médico. A tabela é o primeiro número que ele ouve; os três primeiros clientes fecham abaixo dela, porque a HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
-      <div class="grid two">
-        <table>
-          <thead><tr><th>Médico iniciante</th><th class="n">6 meses</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Âncora: tabela com setup</th><td class="n"><b data-b="ini.tcv.tabela|brl"></b><br><span class="sub"><span data-b="ini.mensal|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Setup único, já incluído na âncora</th><td class="n" data-b="ini.setup|brl"></td></tr>
-            <tr><th scope="row">Meio-termo: 3 meses de fundador e 3 de tabela</th><td class="n"><b data-b="ini.tcv.meio|brl"></b><br><span class="sub">sem setup</span></td></tr>
-            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n"><b data-b="ini.tcv.fundador|brl"></b><br><span class="sub"><span data-b="ini.fundador|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Piso da negociação</th><td class="n"><b data-b="ini.tcv.piso|brl"></b><br><span class="sub"><span data-b="ini.piso|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Seu custo de servir</th><td class="n"><b data-b="ini.tcv.custo|brl"></b><br><span class="sub"><span data-b="ini.custo|brl"></span> por&nbsp;mês</span></td></tr>
-          </tbody>
-        </table>
-        <table>
-          <thead><tr><th>Clínica estabelecida</th><th class="n">6 meses</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Âncora: tabela com setup</th><td class="n"><b data-b="est.tcv.tabela|brl"></b><br><span class="sub"><span data-b="est.mensal|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Setup único, já incluído na âncora</th><td class="n" data-b="est.setup|brl"></td></tr>
-            <tr><th scope="row">Meio-termo: 3 meses de fundador e 3 de tabela</th><td class="n"><b data-b="est.tcv.meio|brl"></b><br><span class="sub">sem setup</span></td></tr>
-            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n"><b data-b="est.tcv.fundador|brl"></b><br><span class="sub"><span data-b="est.fundador|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Piso da negociação</th><td class="n"><b data-b="est.tcv.piso|brl"></b><br><span class="sub"><span data-b="est.piso|brl"></span> por&nbsp;mês</span></td></tr>
-            <tr><th scope="row">Seu custo de servir</th><td class="n"><b data-b="est.tcv.custo|brl"></b><br><span class="sub"><span data-b="est.custo|brl"></span> por&nbsp;mês</span></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3>Ancoragem, preço falado e até onde podemos chegar</h3>
+      <p class="sub">Contrato de 6 meses, com o anúncio fora, pago pelo médico. Ancoragem é a tabela com o setup. Preço falado é o que você propõe aos três primeiros clientes. O limite é até onde o desconto pode ir. Os três valores são os mesmos em todos os cenários, porque o contrato é assinado antes de saber qual deles vem: o que muda em cada linha é o retorno do médico e quanto sobra ou falta para ele no período.</p>
+      <table class="neg">
+        <thead><tr><th>Cenário</th><th class="n">Ancoragem</th><th class="n">Preço falado</th><th class="n">Até onde podemos chegar</th></tr></thead>
+        <tbody id="neg-body"></tbody>
+      </table>
       <h4>O que ceder, nesta ordem, e o que pedir em troca</h4>
       <ul class="tight">
         <li><b>O setup</b>, em troca do direito de publicar o case com números e depoimento em vídeo.</li>
-        <li><b>Três meses no valor de fundador</b> e tabela a partir do quarto, em troca de mensalidade adiantada.</li>
-        <li><b>Desconto até o piso</b>, em troca dos números de fechamento todo mês e da indicação de dois colegas.</li>
-        <li><b>Duas formas de pagar o contrato:</b> à vista com 10% de desconto, ou entrada de 30% e cinco parcelas. Com as premissas originais, 10% no iniciante já encosta no piso.</li>
+        <li><b>Três meses no preço falado e tabela a partir do quarto</b> (<span data-b="ini.tcv.meio|brl"></span> no iniciante, <span data-b="est.tcv.meio|brl"></span> na estabelecida), em troca de mensalidade adiantada.</li>
+        <li><b>Desconto até o limite</b>, em troca dos números de fechamento todo mês e da indicação de dois colegas.</li>
+        <li><b>Duas formas de pagar o contrato:</b> à vista com 10% de desconto, ou entrada de 30% e cinco parcelas. Com as premissas originais, 10% no iniciante já encosta no limite.</li>
         <li><b>Não se negocia:</b> prazo de 6 meses, verba mínima de R$ 4 mil em anúncio, RQE e alguém na clínica para fechar a avaliação.</li>
         <li>Com 2 cases publicados, a tabela passa a valer para os próximos.</li>
       </ul>
@@ -763,6 +752,7 @@ function render() {
     const v = path.split('.').reduce((o, k) => o == null ? o : o[k], A);
     el.textContent = v == null ? '' : F[fmt](v);
   });
+  renderNeg(A);
   // modelos de cobrança
   const linha = (nome, desc, fee, ret, risco) => `<tr><th scope="row">${nome}<br><span class="sub">${desc}</span></th>` +
     CENS.map(([c]) => `<td class="n">${F.brl(fee(cur[c]))}<br>${pill(ret(cur[c]), F.x(ret(cur[c])) + ' · ')}</td>`).join('') + `<td>${risco}</td></tr>`;
@@ -774,6 +764,24 @@ function render() {
   const perfil = [...TABS].find(b => b.dataset.tab === S.tab).textContent.toLowerCase();
   document.getElementById('modelos-nota').textContent =
     `Perfil selecionado: ${perfil}. Escada: +${F.brl(esc1[1])} a partir de ${esc1[0]} cirurgias no mês, +${F.brl(esc2[1])} a partir de ${esc2[0]}. Cada célula mostra o fee do mês e quanto a margem do médico devolve sobre o marketing total.`;
+}
+// Negociação: os três valores do contrato em cada cenário, com o que cada um deixa para o médico e para a HZL.
+const NEG = [['tabela', 'Ancoragem'], ['fundador', 'Preço falado'], ['piso', 'Até onde podemos chegar']];
+function renderNeg(A) {
+  const cel = (lab, html) => `<td class="n" data-l="${lab}"><span class="v">${html}</span></td>`;
+  document.getElementById('neg-body').innerHTML = [...TABS].map(tab => {
+    const P = A[tab.dataset.tab];
+    const cenarios = CENS.map(([c, cn]) => {
+      const verba = P.cen[c].verba * MESES, mb = P[c].mb * MESES;
+      return `<tr><th scope="row">${cn}<br><span class="sub">${F.dec(P[c].cir * MESES)} cirurgias no contrato</span></th>` + NEG.map(([k, lab]) => {
+        const preco = P.tcv[k], sobra = mb - verba - preco, ret = verba + preco > 0 ? mb / (verba + preco) : 0;
+        return cel(lab, `<b>${F.brl(preco)}</b><br>${pill(ret, F.x(ret) + ' · ')}<br><span class="sub">${sobra < 0 ? 'faltam' : 'sobram'} ${F.brl(Math.abs(sobra))}</span>`);
+      }).join('') + '</tr>';
+    }).join('');
+    return `<tr class="sep"><th colspan="4">${tab.textContent}</th></tr>` + cenarios +
+      `<tr class="total"><th scope="row">Sobra para a HZL<br><span class="sub">depois do custo de ${F.brl(P.tcv.custo)}</span></th>` +
+      NEG.map(([k, lab]) => cel(lab, F.brl(P.tcv[k] - P.tcv.custo))).join('') + '</tr>';
+  }).join('');
 }
 function renderPerfis() {
   document.getElementById('perfis-body').innerHTML = PERFIS.map(([u, seg = '', posts = '', bio = '', ads = '']) =>
