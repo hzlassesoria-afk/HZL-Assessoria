@@ -113,6 +113,7 @@
   table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); white-space: nowrap; }
+  thead th:first-child { white-space: normal; } /* o título da primeira coluna nomeia as linhas e pode quebrar */
   tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
   tbody th { font-weight: 600; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -171,6 +172,7 @@
   .fontes li { break-inside: avoid; margin: 0 0 6px; }
   @media (max-width: 520px) {
     .cen3 { grid-template-columns: 1fr; }
+    td.n .sub { white-space: normal; } /* no celular a linha de apoio de um valor quebra para a tabela caber */
     .bar-row { grid-template-columns: 1fr auto; }
     .bar-row .bar-track { grid-column: 1 / -1; order: 3; }
   }
@@ -204,37 +206,39 @@
     <div class="card">
       <h3>Médico iniciante</h3>
       <p class="sub">Até 4 cirurgias por mês, pouca marca, verba de anúncio perto de R$ 4 mil.</p>
-      <p class="tarifa">Cobrar <b><span data-b="ini.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="ini.setup|brl"></span>.</p>
+      <p class="tarifa">Cobrar <b><span data-b="ini.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="ini.setup|brl"></span>. No contrato de 6 meses, com o setup: <span data-b="ini.tcv.tabela|brl"></span>.</p>
       <div class="cen3" data-cen3="ini"></div>
     </div>
     <div class="card receita">
       <h3>Clínica estabelecida</h3>
       <p class="sub">De 5 a 15 cirurgias por mês, já anuncia, quer lotar a agenda e subir ticket.</p>
-      <p class="tarifa">Cobrar <b><span data-b="est.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="est.setup|brl"></span>.</p>
+      <p class="tarifa">Cobrar <b><span data-b="est.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="est.setup|brl"></span>. No contrato de 6 meses, com o setup: <span data-b="est.tcv.tabela|brl"></span>.</p>
       <div class="cen3" data-cen3="est"></div>
     </div>
     <div class="card demanda wide">
       <h3>Âncora, fechamento e piso</h3>
-      <p class="sub">A tabela é o primeiro número que o médico ouve. Os três primeiros clientes fecham abaixo dela, porque a HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
+      <p class="sub">Valor total do contrato de 6 meses (TCV), com o equivalente por mês embaixo. O anúncio fica fora, pago pelo médico. A tabela é o primeiro número que ele ouve; os três primeiros clientes fecham abaixo dela, porque a HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
       <div class="grid two">
         <table>
-          <thead><tr><th colspan="2">Médico iniciante</th></tr></thead>
+          <thead><tr><th>Médico iniciante</th><th class="n">6 meses</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Âncora: tabela por mês</th><td class="n" data-b="ini.mensal|brl"></td></tr>
-            <tr><th scope="row">Setup único da tabela</th><td class="n" data-b="ini.setup|brl"></td></tr>
-            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n" data-b="ini.fundador|brl"></td></tr>
-            <tr><th scope="row">Piso da negociação</th><td class="n" data-b="ini.piso|brl"></td></tr>
-            <tr><th scope="row">Seu custo de servir</th><td class="n" data-b="ini.custo|brl"></td></tr>
+            <tr><th scope="row">Âncora: tabela com setup</th><td class="n"><b data-b="ini.tcv.tabela|brl"></b><br><span class="sub"><span data-b="ini.mensal|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Setup único, já incluído na âncora</th><td class="n" data-b="ini.setup|brl"></td></tr>
+            <tr><th scope="row">Meio-termo: 3 meses de fundador e 3 de tabela</th><td class="n"><b data-b="ini.tcv.meio|brl"></b><br><span class="sub">sem setup</span></td></tr>
+            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n"><b data-b="ini.tcv.fundador|brl"></b><br><span class="sub"><span data-b="ini.fundador|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Piso da negociação</th><td class="n"><b data-b="ini.tcv.piso|brl"></b><br><span class="sub"><span data-b="ini.piso|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Seu custo de servir</th><td class="n"><b data-b="ini.tcv.custo|brl"></b><br><span class="sub"><span data-b="ini.custo|brl"></span> por&nbsp;mês</span></td></tr>
           </tbody>
         </table>
         <table>
-          <thead><tr><th colspan="2">Clínica estabelecida</th></tr></thead>
+          <thead><tr><th>Clínica estabelecida</th><th class="n">6 meses</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Âncora: tabela por mês</th><td class="n" data-b="est.mensal|brl"></td></tr>
-            <tr><th scope="row">Setup único da tabela</th><td class="n" data-b="est.setup|brl"></td></tr>
-            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n" data-b="est.fundador|brl"></td></tr>
-            <tr><th scope="row">Piso da negociação</th><td class="n" data-b="est.piso|brl"></td></tr>
-            <tr><th scope="row">Seu custo de servir</th><td class="n" data-b="est.custo|brl"></td></tr>
+            <tr><th scope="row">Âncora: tabela com setup</th><td class="n"><b data-b="est.tcv.tabela|brl"></b><br><span class="sub"><span data-b="est.mensal|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Setup único, já incluído na âncora</th><td class="n" data-b="est.setup|brl"></td></tr>
+            <tr><th scope="row">Meio-termo: 3 meses de fundador e 3 de tabela</th><td class="n"><b data-b="est.tcv.meio|brl"></b><br><span class="sub">sem setup</span></td></tr>
+            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n"><b data-b="est.tcv.fundador|brl"></b><br><span class="sub"><span data-b="est.fundador|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Piso da negociação</th><td class="n"><b data-b="est.tcv.piso|brl"></b><br><span class="sub"><span data-b="est.piso|brl"></span> por&nbsp;mês</span></td></tr>
+            <tr><th scope="row">Seu custo de servir</th><td class="n"><b data-b="est.tcv.custo|brl"></b><br><span class="sub"><span data-b="est.custo|brl"></span> por&nbsp;mês</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -243,6 +247,7 @@
         <li><b>O setup</b>, em troca do direito de publicar o case com números e depoimento em vídeo.</li>
         <li><b>Três meses no valor de fundador</b> e tabela a partir do quarto, em troca de mensalidade adiantada.</li>
         <li><b>Desconto até o piso</b>, em troca dos números de fechamento todo mês e da indicação de dois colegas.</li>
+        <li><b>Duas formas de pagar o contrato:</b> à vista com 10% de desconto, ou entrada de 30% e cinco parcelas. Com as premissas originais, 10% no iniciante já encosta no piso.</li>
         <li><b>Não se negocia:</b> prazo de 6 meses, verba mínima de R$ 4 mil em anúncio, RQE e alguém na clínica para fechar a avaliação.</li>
         <li>Com 2 cases publicados, a tabela passa a valer para os próximos.</li>
       </ul>
@@ -506,6 +511,7 @@
         <li>Recebe cerca de <b data-b="cur.med.cir|dec"></b> cirurgias e <b data-b="cur.med.fat|brl"></b> de faturamento.</li>
         <li>Depois dos custos da cirurgia e do marketing, sobram <b data-b="cur.med.lucro|brl"></b>.</li>
         <li>Cada real em marketing volta <b data-b="cur.med.retorno|x"></b> em margem.</li>
+        <li>Em 6 meses, contrato de tabela e anúncio somam <b data-b="cur.tcv.total|brl"></b>, que se pagam com <b data-b="cur.tcv.cir|int"></b> cirurgias no período.</li>
       </ul>
       <p class="sub">Mostre também o pessimista. Promessa de resultado é vedada, e o médico confia mais em quem mostra o pior caso.</p>
     </div>
@@ -647,10 +653,18 @@ function calc(P, c) {
     retorno: ret(fee), retB: ret(feeB), retC: ret(feeC), teto: Math.max(0, mb / ALVO - c.verba),
     cac: cir > 0 ? c.verba / cir : null, hzl: fee - P.custo };
 }
+const MESES = 6; // prazo do contrato
+// Total do contrato (TCV) em cada degrau da negociação, e quantas cirurgias pagam o contrato de tabela mais o anúncio do cenário médio.
+function contrato(P) {
+  const tabela = P.mensal * MESES + P.setup, total = tabela + P.cen.med.verba * MESES;
+  const porCirurgia = P.cen.med.ticket * P.margem / 100;
+  return { tabela, meio: (P.fundador + P.mensal) * MESES / 2, fundador: P.fundador * MESES, piso: P.piso * MESES, custo: P.custo * MESES,
+    total, cir: porCirurgia > 0 ? Math.ceil(total / porCirurgia) : 0 };
+}
 function all() {
   const out = { alvo: ALVO, perfis: PERFIS_N };
   for (const p of Object.keys(DEFAULTS)) {
-    out[p] = Object.assign({}, S.cfg[p]);
+    out[p] = Object.assign({ tcv: contrato(S.cfg[p]) }, S.cfg[p]);
     for (const [k] of CENS) out[p][k] = calc(S.cfg[p], S.cfg[p].cen[k]);
   }
   out.cur = out[S.tab];
