@@ -93,7 +93,7 @@
   .cen { background: var(--bg); border-radius: 12px; padding: 10px; min-width: 0; }
   .cen .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
   .cen .big { font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.2; margin: 2px 0; white-space: nowrap; }
-  .cen .small { font-size: 13px; color: var(--ink-soft); }
+  .cen .big small, .cen .small { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
   .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; margin-top: 6px; }
 
   /* tiles de mercado */
@@ -199,32 +199,56 @@
 
 <section id="resposta">
   <h2>Resposta direta</h2>
-  <p class="lead">O preço é definido antes de saber qual cenário vai acontecer. Por isso a recomendação é uma tarifa de duas partes: um fixo que cobre o custo de servir e uma variável que acompanha o resultado. Os valores abaixo saem da calculadora e mudam junto com ela.</p>
+  <p class="lead">A recomendação é cobrar um fixo mensal, com o anúncio pago pelo médico direto à Meta e contrato de 6 meses. O fixo não depende de paciente, o que afasta a leitura de pagamento por paciente do Código de Ética Médica, e dispensa provar qual cirurgia veio do anúncio. Os valores abaixo saem da calculadora e mudam junto com ela.</p>
   <div class="grid two">
     <div class="card">
       <h3>Médico iniciante</h3>
       <p class="sub">Até 4 cirurgias por mês, pouca marca, verba de anúncio perto de R$ 4 mil.</p>
-      <p class="tarifa">Cobrar <b><span data-b="ini.fixo|brl"></span></b> fixos por mês + <b><span data-b="ini.varp|pct"></span></b> do faturamento atribuído. Setup único de <span data-b="ini.setup|brl"></span>.</p>
+      <p class="tarifa">Cobrar <b><span data-b="ini.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="ini.setup|brl"></span>.</p>
       <div class="cen3" data-cen3="ini"></div>
     </div>
     <div class="card receita">
       <h3>Clínica estabelecida</h3>
       <p class="sub">De 5 a 15 cirurgias por mês, já anuncia, quer lotar a agenda e subir ticket.</p>
-      <p class="tarifa">Cobrar <b><span data-b="est.fixo|brl"></span></b> fixos por mês + <b><span data-b="est.varp|pct"></span></b> do faturamento atribuído. Setup único de <span data-b="est.setup|brl"></span>.</p>
+      <p class="tarifa">Cobrar <b><span data-b="est.mensal|brl"></span></b> fixos por mês. Setup único de <span data-b="est.setup|brl"></span>.</p>
       <div class="cen3" data-cen3="est"></div>
     </div>
     <div class="card demanda wide">
-      <h3>Três clientes fundadores</h3>
-      <p class="sub">Antes da tabela cheia. A HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
+      <h3>Âncora, fechamento e piso</h3>
+      <p class="sub">A tabela é o primeiro número que o médico ouve. Os três primeiros clientes fecham abaixo dela, porque a HZL ainda não tem case capilar e o concorrente principal declara mais de 110 clínicas.</p>
+      <div class="grid two">
+        <table>
+          <thead><tr><th colspan="2">Médico iniciante</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Âncora: tabela por mês</th><td class="n" data-b="ini.mensal|brl"></td></tr>
+            <tr><th scope="row">Setup único da tabela</th><td class="n" data-b="ini.setup|brl"></td></tr>
+            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n" data-b="ini.fundador|brl"></td></tr>
+            <tr><th scope="row">Piso da negociação</th><td class="n" data-b="ini.piso|brl"></td></tr>
+            <tr><th scope="row">Seu custo de servir</th><td class="n" data-b="ini.custo|brl"></td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th colspan="2">Clínica estabelecida</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Âncora: tabela por mês</th><td class="n" data-b="est.mensal|brl"></td></tr>
+            <tr><th scope="row">Setup único da tabela</th><td class="n" data-b="est.setup|brl"></td></tr>
+            <tr><th scope="row">Fechamento dos três primeiros, sem setup</th><td class="n" data-b="est.fundador|brl"></td></tr>
+            <tr><th scope="row">Piso da negociação</th><td class="n" data-b="est.piso|brl"></td></tr>
+            <tr><th scope="row">Seu custo de servir</th><td class="n" data-b="est.custo|brl"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>O que ceder, nesta ordem, e o que pedir em troca</h4>
       <ul class="tight">
-        <li>Fixo no piso: <b><span data-b="ini.piso|brl"></span></b> (iniciante) ou <b><span data-b="est.piso|brl"></span></b> (estabelecida), sem setup.</li>
-        <li>Mesma variável, contrato de 6 meses.</li>
-        <li>Em troca: direito de publicar o case com números e depoimento em vídeo.</li>
-        <li>Com 2 cases publicados, a tabela cheia passa a valer para os próximos.</li>
+        <li><b>O setup</b>, em troca do direito de publicar o case com números e depoimento em vídeo.</li>
+        <li><b>Três meses no valor de fundador</b> e tabela a partir do quarto, em troca de mensalidade adiantada.</li>
+        <li><b>Desconto até o piso</b>, em troca dos números de fechamento todo mês e da indicação de dois colegas.</li>
+        <li><b>Não se negocia:</b> prazo de 6 meses, verba mínima de R$ 4 mil em anúncio, RQE e alguém na clínica para fechar a avaliação.</li>
+        <li>Com 2 cases publicados, a tabela passa a valer para os próximos.</li>
       </ul>
     </div>
   </div>
-  <p class="note">Leitura rápida, com as premissas originais: no cenário pessimista o médico iniciante não recupera o que gasta e a clínica estabelecida apenas empata. Quem protege a relação nesse caso é o piso, um prazo de rampa de 90 dias combinado em contrato e a medição semanal. No cenário médio, a margem das cirurgias devolve ao médico entre 3 e 5 vezes o que ele gasta com marketing.</p>
+  <p class="note">Leitura rápida, com as premissas originais: no cenário pessimista o médico iniciante não recupera o que gasta e a clínica estabelecida apenas empata. Quem protege a relação nesse caso é um prazo de rampa de 90 dias combinado em contrato e a medição semanal. No cenário médio, a margem das cirurgias devolve ao médico entre 3 e 6 vezes o que ele gasta com marketing. O percentual sobre o faturamento rende mais para a HZL quando o resultado vem e fica para a renovação, depois de parecer jurídico.</p>
 </section>
 
 <section id="mercado">
@@ -439,9 +463,9 @@
     <div class="card plain">
       <h3>Qual escolher</h3>
       <ul class="tight">
-        <li><b>Fixo puro</b> é o mais simples e o mais seguro para o médico. Você deixa dinheiro na mesa no cenário otimista e fica caro no pessimista.</li>
+        <li><b>Fixo mensal</b> é o recomendado: o mais simples e o mais seguro para o médico. Você deixa dinheiro na mesa quando o resultado vem; o reajuste por tempo e a renovação recuperam parte disso.</li>
         <li><b>Fixo + escada</b> sobe o fee por faixa de resultado, revista a cada mês. Protege os dois lados e é fácil de explicar.</li>
-        <li><b>Fixo + variável</b> é o que mais acompanha o resultado. É também o que mais se parece com pagamento por paciente.</li>
+        <li><b>Fixo + variável</b> é o que mais rende quando o resultado vem. É também o que mais se parece com pagamento por paciente: só com parecer jurídico.</li>
       </ul>
     </div>
     <div class="card plain">
@@ -542,14 +566,15 @@
 
 <script>
 // ---------- Premissas originais ----------
+// mensal: fixo de tabela, o modelo recomendado. fundador e piso: degraus da negociação. fixo, varp e escada: modelos alternativos.
 const DEFAULTS = {
-  ini: { cap: 8, margem: 55, fixo: 4500, varp: 4, custo: 3800, setup: 3000, piso: 3500, fixoPuro: 6000,
+  ini: { cap: 8, margem: 55, mensal: 6000, fundador: 5000, piso: 4500, setup: 3000, custo: 3800, fixo: 4500, varp: 4,
     escada: [[3, 2500], [6, 5500]], clinPct: 0, clinTicket: 3000,
     cen: {
       pes: { verba: 4000, cpl: 60, ag: 15, comp: 60, fech: 15, ticket: 16000 },
       med: { verba: 4000, cpl: 40, ag: 22, comp: 70, fech: 25, ticket: 16000 },
       oti: { verba: 5000, cpl: 28, ag: 28, comp: 75, fech: 30, ticket: 16000 } } },
-  est: { cap: 20, margem: 60, fixo: 9000, varp: 4, custo: 5500, setup: 6000, piso: 6000, fixoPuro: 14000,
+  est: { cap: 20, margem: 60, mensal: 14000, fundador: 10000, piso: 8000, setup: 6000, custo: 5500, fixo: 9000, varp: 4,
     escada: [[6, 8000], [13, 18000]], clinPct: 0, clinTicket: 3000,
     cen: {
       pes: { verba: 12000, cpl: 70, ag: 15, comp: 60, fech: 15, ticket: 22000 },
@@ -568,9 +593,10 @@ const ROWS_IN = [
 const PROF_IN = [
   ['cap', 'Teto de cirurgias por mês (agenda)', '', 1],
   ['margem', 'Margem por cirurgia antes do marketing', '%', 1],
-  ['fixo', 'Fee fixo mensal da HZL', 'R$', 100],
-  ['varp', 'Variável sobre faturamento atribuído', '%', 0.5],
+  ['mensal', 'Fee fixo mensal da HZL', 'R$', 100],
   ['custo', 'Custo da HZL para servir o cliente', 'R$', 100],
+  ['fixo', 'Modelo alternativo: parte fixa', 'R$', 100],
+  ['varp', 'Modelo alternativo: variável sobre o faturamento', '%', 0.5],
   ['clinPct', 'Avaliações que fecham tratamento clínico', '%', 1],
   ['clinTicket', 'Ticket do tratamento clínico', 'R$', 100]
 ];
@@ -610,16 +636,16 @@ function calc(P, c) {
   const cir = Math.min(demanda, Math.max(0, P.cap));
   const fat = cir * c.ticket + real * P.clinPct / 100 * P.clinTicket;
   const mb = fat * P.margem / 100;
-  const feeC = P.fixo + fat * P.varp / 100;
+  const fee = P.mensal; // modelo recomendado: fixo mensal
   let degrau = 0;
   for (const [n, v] of P.escada) if (cir >= n) degrau = v;
-  const feeB = P.fixo + degrau;
-  const feeA = P.fixoPuro;
-  const invest = c.verba + feeC;
-  const ret = fee => c.verba + fee > 0 ? mb / (c.verba + fee) : 0;
-  return { leads, agend, real, cir, capped: demanda > P.cap, fat, mb, feeA, feeB, feeC, invest, lucro: mb - invest,
-    retorno: ret(feeC), retA: ret(feeA), retB: ret(feeB), teto: Math.max(0, mb / ALVO - c.verba),
-    cac: cir > 0 ? c.verba / cir : null, hzl: feeC - P.custo };
+  const feeB = P.fixo + degrau; // alternativa: fixo + escada
+  const feeC = P.fixo + fat * P.varp / 100; // alternativa: fixo + variável
+  const invest = c.verba + fee;
+  const ret = f => c.verba + f > 0 ? mb / (c.verba + f) : 0;
+  return { leads, agend, real, cir, capped: demanda > P.cap, fat, mb, fee, feeB, feeC, invest, lucro: mb - invest,
+    retorno: ret(fee), retB: ret(feeB), retC: ret(feeC), teto: Math.max(0, mb / ALVO - c.verba),
+    cac: cir > 0 ? c.verba / cir : null, hzl: fee - P.custo };
 }
 function all() {
   const out = { alvo: ALVO, perfis: PERFIS_N };
@@ -637,7 +663,7 @@ const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFr
 const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nfp = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const F = {
-  brl: v => (v < 0 ? '−R$ ' : 'R$ ') + nf0.format(Math.abs(Math.round(v))),
+  brl: v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf0.format(Math.abs(Math.round(v))), // espaço que não quebra: o valor nunca se separa do R$
   int: v => nf0.format(Math.round(v)),
   dec: v => nf1.format(v),
   pct: v => nfp.format(v) + '%',
@@ -683,7 +709,7 @@ const OUT = [
   ['fat', 'Faturamento atribuído', r => F.brl(r.fat)],
   ['cac', 'Custo de anúncio por cirurgia', r => r.cac === null ? 'sem cirurgia' : F.brl(r.cac)],
   ['mb', 'Margem das cirurgias', r => F.brl(r.mb)],
-  ['feeC', 'Fee da HZL (fixo + variável)', r => F.brl(r.feeC)],
+  ['fee', 'Fee da HZL (fixo mensal)', r => F.brl(r.fee)],
   ['invest', 'Marketing total (anúncios + fee)', r => F.brl(r.invest)],
   ['lucro', 'Sobra para o médico', r => F.brl(r.lucro), 'total'],
   ['retorno', 'Retorno sobre o marketing', r => F.x(r.retorno) + ' ' + pill(r.retorno)],
@@ -693,12 +719,12 @@ const OUT = [
   ['hzl', 'Margem da HZL neste cliente', r => F.brl(r.hzl)]
 ];
 function splitBar(r) {
-  const verba = r.invest - r.feeC;
+  const verba = r.invest - r.fee;
   const total = Math.max(r.mb, r.invest, 1);
   const w = v => (Math.max(0, v) / total * 100).toFixed(1);
   const sobra = Math.max(0, r.lucro);
-  const txt = r.lucro < 0 ? `Faltam ${F.brl(-r.lucro)} para a margem cobrir o marketing.` : `Anúncios ${F.brl(verba)}, fee ${F.brl(r.feeC)}, sobra ${F.brl(sobra)}.`;
-  return `<div class="split" role="img" aria-label="${txt}"><i class="s-midia" style="width:${w(verba)}%"></i><i class="s-fee" style="width:${w(r.feeC)}%"></i><i class="s-sobra" style="width:${w(sobra)}%"></i></div>`;
+  const txt = r.lucro < 0 ? `Faltam ${F.brl(-r.lucro)} para a margem cobrir o marketing.` : `Anúncios ${F.brl(verba)}, fee ${F.brl(r.fee)}, sobra ${F.brl(sobra)}.`;
+  return `<div class="split" role="img" aria-label="${txt}"><i class="s-midia" style="width:${w(verba)}%"></i><i class="s-fee" style="width:${w(r.fee)}%"></i><i class="s-sobra" style="width:${w(sobra)}%"></i></div>`;
 }
 function render() {
   const A = all(), cur = A.cur;
@@ -712,8 +738,9 @@ function render() {
   document.querySelectorAll('[data-cen3]').forEach(el => {
     el.innerHTML = CENS.map(([c, cn]) => {
       const r = A[el.dataset.cen3][c];
-      return `<div class="cen"><div class="lab">${cn}</div><div class="big num">${F.brl(r.feeC)}</div>` +
-        `<div class="small">fee no mês · ${F.dec(r.cir)} cirurgias · médico fatura ${F.brl(r.fat)}</div>${pill(r.retorno, `retorno ${F.x(r.retorno)} · `)}</div>`;
+      const sobra = r.lucro < 0 ? `faltam ${F.brl(-r.lucro)}` : `sobram ${F.brl(r.lucro)}`;
+      return `<div class="cen"><div class="lab">${cn}</div><div class="big num">${F.dec(r.cir)} <small>cirurgias</small></div>` +
+        `<div class="small">médico fatura ${F.brl(r.fat)} · ${sobra}</div>${pill(r.retorno, `retorno ${F.x(r.retorno)} · `)}</div>`;
     }).join('');
   });
   // valores soltos no texto
@@ -727,9 +754,9 @@ function render() {
     CENS.map(([c]) => `<td class="n">${F.brl(fee(cur[c]))}<br>${pill(ret(cur[c]), F.x(ret(cur[c])) + ' · ')}</td>`).join('') + `<td>${risco}</td></tr>`;
   const [esc1, esc2] = cur.escada;
   document.getElementById('modelos-body').innerHTML =
-    linha('Fixo puro', `${F.brl(cur.fixoPuro)} por mês`, r => r.feeA, r => r.retA, '<span class="tag dado">baixo</span> Fee não depende de paciente.') +
+    linha('Fixo mensal', `${F.brl(cur.mensal)} por mês · recomendado`, r => r.fee, r => r.retorno, '<span class="tag dado">baixo</span> Fee não depende de paciente.') +
     linha('Fixo + escada', `${F.brl(cur.fixo)} e sobe a partir de ${esc1[0]} e de ${esc2[0]} cirurgias`, r => r.feeB, r => r.retB, '<span class="tag hip">médio</span> Faixas de resultado, revistas todo mês.') +
-    linha('Fixo + variável', `${F.brl(cur.fixo)} + ${F.pct(cur.varp)} do faturamento atribuído`, r => r.feeC, r => r.retorno, '<span class="tag alerta">alto</span> Parecido com pagamento por paciente.');
+    linha('Fixo + variável', `${F.brl(cur.fixo)} + ${F.pct(cur.varp)} do faturamento atribuído`, r => r.feeC, r => r.retC, '<span class="tag alerta">alto</span> Parecido com pagamento por paciente.');
   const perfil = [...TABS].find(b => b.dataset.tab === S.tab).textContent.toLowerCase();
   document.getElementById('modelos-nota').textContent =
     `Perfil selecionado: ${perfil}. Escada: +${F.brl(esc1[1])} a partir de ${esc1[0]} cirurgias no mês, +${F.brl(esc2[1])} a partir de ${esc2[0]}. Cada célula mostra o fee do mês e quanto a margem do médico devolve sobre o marketing total.`;
