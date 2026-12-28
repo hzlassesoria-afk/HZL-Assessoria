@@ -51,7 +51,7 @@ main{padding:30px clamp(16px,4vw,46px) 70px;min-width:0}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .ok{color:var(--ok)}.wait{color:var(--wait)}.later{color:var(--later)}.iac{color:var(--ia)}
 .num{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding:2px 0 2px 12px;max-width:72ch}
+.btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font:inherit;font-weight:600;font-size:14px;color:#1a1205;background:var(--amber);border:0;border-radius:9px;padding:7px 14px;text-decoration:none;cursor:pointer}.btn.ghost{background:transparent;color:var(--cru);border:1px solid var(--line)}.btn.bad{background:transparent;color:var(--ia);border:1px solid var(--ia)}.back{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px}.back:hover{color:var(--amber)}.doc{background:var(--cru);color:#14233b;border-radius:10px;padding:26px 30px;display:flex;flex-direction:column;gap:12px;max-width:70ch}.doc h2{font-size:24px}.doc h3{font-size:15px;margin-top:6px}.doc p,.doc li{font-size:14px;color:#2b3a52}.doc ul{margin:0;padding-left:18px}.up{border:1.5px dashed var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.chat{display:flex;flex-direction:column;gap:8px}.bub{max-width:80%;padding:8px 12px;border-radius:14px;font-size:14px;background:var(--panel2)}.bub.me{align-self:flex-end;background:var(--amber);color:#1a1205}.check{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:9px;padding:8px 12px;font-size:14px}.check i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#0a1422;flex:none}.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding:2px 0 2px 12px;max-width:72ch}
 .scroll{overflow-x:auto}
 svg text{font-family:var(--body);fill:var(--cru)}
 svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.08em}
@@ -211,6 +211,7 @@ svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.
     <div class="board brainwrap scroll"><svg id="brain" viewBox="0 0 720 520" role="img" aria-label="Documentos da empresa em volta do cérebro"></svg></div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="card" id="docd" aria-live="polite"></div>
+      <a class="btn" href="#documento">Abrir documento</a>
       <div class="card"><span class="tag">Legenda</span><span class="chip ok">modelo sai na versão 1</span><span class="chip wait">precisa de advogado</span><span class="chip later">depois</span></div>
     </div>
   </div>
@@ -248,7 +249,7 @@ svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.
       <div class="legend"><span><i style="background:var(--amber)"></i>Reel</span><span><i style="background:var(--ok)"></i>Carrossel</span><span><i style="background:var(--later)"></i>Leitura</span><span>Tracejado: Stories do dia</span></div>
       <div class="scroll"><div class="cal" id="cal"></div></div>
     </div>
-    <div class="card script"><div class="phone" id="pv"></div><div id="script" aria-live="polite"></div></div>
+    <div class="card script"><div class="phone" id="pv"></div><div id="script" aria-live="polite"></div><a class="btn" href="#roteiro">Abrir roteiro</a></div>
   </div>
 </section>
 
@@ -268,9 +269,9 @@ svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.
       <div class="trk"><span>Trilha</span><div class="lane"><i style="left:0;width:98%;background:var(--ok)">liberada para uso comercial</i></div></div>
     </div></div>
     <p class="tag">Antes de você ver: a edição é comparada com o seu melhor vídeo e corrigida no que não bate.</p></div>
-  <div><h2>Kit de preparação do clone</h2></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2>Kit de preparação do clone</h2><a class="btn" href="#clone">Treinar o clone</a></div>
   <div class="kit" id="kit"></div>
-  <div><h2>Fila de peças</h2><p class="lead">Exemplo de como a semana aparece.</p></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2>Fila de peças</h2><p class="lead">Exemplo de como a semana aparece.</p></div><a class="btn" href="#aprovacao">Revisar peça</a></div>
   <div class="scroll"><div class="pipe">
     <div class="col"><h3>Roteiro <span class="num">2</span></h3><div class="item">Voltei ao número nº 2<small>quinta, 14/01</small></div><div class="item">A segunda coluna nº 3<small>terça, 19/01</small></div></div>
     <div class="col"><h3>Gravado <span class="num">1</span></h3><div class="item">A segunda coluna nº 2<small>você, look marinho</small></div></div>
@@ -292,7 +293,7 @@ svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.
   <div class="board flow scroll"><div style="display:flex;justify-content:space-between;padding:0 4px 8px"><h3>Funil do mês por anúncio</h3><span class="tag">largura comprimida para caber · vale o número</span></div><svg id="sankey" viewBox="0 0 1000 330" role="img" aria-label="Funil por anúncio, do clique ao contrato"></svg></div>
   <div><h2>Anúncios rodando, com prévia</h2></div>
   <div class="ads" id="ads"></div>
-  <div class="card"><h3>Caminho de um lead, exemplo</h3>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3>Caminho de um lead, exemplo</h3><a class="btn" href="#lead">Ver ficha do lead</a></div>
     <div class="path">
       <div><b>Viu o anúncio</b><small>SEG 21h17 · REEL 4</small></div>
       <div><b>Abriu o perfil</b><small>FICOU 40 S</small></div>
@@ -302,9 +303,121 @@ svg .m{font-family:var(--mono);fill:var(--muted);font-size:10px;letter-spacing:.
       <div><b>Diagnóstico</b><small>30 DIAS</small></div>
     </div></div>
   <div class="grid">
-    <div class="card"><h3>Leitura de toda sexta</h3><ul><li>Melhor Reel e por quê</li><li>Pior Reel e por quê</li><li>Uma mudança para a semana seguinte</li><li>Decisão só depois de 4 repetições</li></ul></div>
+    <div class="card"><h3>Leitura de toda sexta</h3><ul><li>Melhor Reel e por quê</li><li>Pior Reel e por quê</li><li>Uma mudança para a semana seguinte</li><li>Decisão só depois de 4 repetições</li></ul><a class="btn" href="#leitura">Abrir leitura de sexta</a></div>
     <div class="card"><h3>Para onde cada resultado volta</h3><ul><li>Formato fraco: nova hipótese no planejamento</li><li>Clone soa errado: mais exemplos no treino</li><li>Percepção diferente da intenção: refazer o diagnóstico</li></ul></div>
   </div>
+</section>
+
+<!-- DOCUMENTO -->
+<section class="view" id="v-documento">
+  <div><a class="back" href="#cerebro">← VOLTAR AO CÉREBRO</a><span class="eyebrow" style="display:block;margin-top:8px">Documento 06 de 12 · modelo</span><h1>Termo de clone de I.A.</h1>
+  <p class="lead">O que o documento precisa ter. O texto final passa por advogado antes de qualquer assinatura.</p></div>
+  <div class="two">
+    <div class="doc"><h2>Autorização de uso de imagem e voz em clone de I.A.</h2>
+      <h3>1. O que é autorizado</h3><ul><li>Treinar um avatar em vídeo e uma voz sintética da pessoa</li><li>Consentimento separado para rosto, voz e gestos</li></ul>
+      <h3>2. Onde pode ser usado</h3><ul><li>Conteúdo orgânico e anúncios, nas plataformas listadas</li></ul>
+      <h3>3. O que nunca pode</h3><ul><li>Fala que a pessoa não aprovou</li><li>Diagnóstico, orientação individual ou promessa de resultado</li></ul>
+      <h3>4. Prazo e saída</h3><ul><li>Vale enquanto durar o contrato</li><li>Pode ser revogado a qualquer momento</li><li>No fim, o modelo é excluído das ferramentas</li></ul>
+      <h3>5. Rótulo</h3><ul><li>Quem marca o aviso de I.A. em cada plataforma</li></ul></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card"><span class="tag">Situação</span><span class="chip wait">precisa de advogado</span><p class="lead" style="margin:0">Modelo pronto na versão 1. Rosto e voz são dados sensíveis.</p></div>
+      <div class="card"><span class="tag">Quem lê este documento</span><ul><li>Agente de Reels e de anúncios</li><li>Revisor, antes de liberar peça com clone</li></ul></div>
+      <a class="btn" href="#cerebro">Voltar ao cérebro</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROTEIRO -->
+<section class="view" id="v-roteiro">
+  <div><a class="back" href="#planejamento">← VOLTAR AO CALENDÁRIO</a><span class="eyebrow" style="display:block;margin-top:8px">Roteiro · terça, 05/01 · linha A segunda coluna</span><h1>A segunda coluna nº 1</h1>
+  <p class="lead">O roteiro inteiro em uma tela, com a prévia ao lado. Os campos mostram o que entra em cada parte.</p></div>
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="card script"><dl>
+        <dt>Gancho</dt><dd><b>“52 anunciantes. Só 2 contam isso.”</b><br><span class="tag">visual: o caderno aberto · escrito: a mesma frase na tela</span></dd>
+        <dt>Conflito</dt><dd>O jeito errado que o médico reconhece no próprio perfil.</dd>
+        <dt>Virada</dt><dd>O jeito certo, mostrado na segunda coluna do caderno.</dd>
+        <dt>Moral</dt><dd>Uma frase que prova autoridade.</dd>
+        <dt>Pedido</dt><dd>Comente LEITURA e receba uma observação sobre o seu perfil.</dd></dl></div>
+      <div class="card"><h3>3 ganchos extras, para testar com quem não segue</h3><div class="hooks"><span>Pergunta: “Seu perfil diz por que escolhem você?”</span><span>Número: “2 de 52.”</span><span>Contraste: “Todos mostram a técnica. Quase ninguém mostra o motivo.”</span></div><p class="tag">exemplos de preenchimento</p></div>
+      <div class="card"><h3>Quem grava</h3><div class="hooks"><span style="border-style:solid;border-color:var(--amber);color:var(--cru)">Você: vídeo principal</span><span>Clone: os 3 ganchos extras</span></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#aprovacao">Enviar para produção</a><a class="btn ghost" href="#planejamento">Voltar ao calendário</a></div>
+    </div>
+    <div class="card"><div class="phone"><div class="scene"></div><div class="book"></div><div class="hook">52 anunciantes. Só 2 contam isso.</div><div class="sub"><span>e por que ele escolheu você?</span></div><div class="ui"><span>05/01 · REEL</span><span>0:40</span></div></div><p class="tag" style="text-align:center">prévia no cenário da marca</p></div>
+  </div>
+</section>
+
+<!-- CLONE -->
+<section class="view" id="v-clone">
+  <div><a class="back" href="#producao">← VOLTAR AO ESTÚDIO</a><span class="eyebrow" style="display:block;margin-top:8px">Treino do clone</span><h1>Três envios e um teste</h1>
+  <p class="lead">Você grava uma vez. O clone só entra em produção depois do teste de reconhecimento.</p></div>
+  <div class="grid">
+    <div class="up"><span class="tag">Passo 1</span><h3>Vídeo de treino</h3><p class="lead" style="margin:0">2 a 5 minutos, fala natural, rosto bem iluminado. Um por look.</p><span class="chip wait">aguardando envio</span><span class="btn ghost">Enviar vídeo</span></div>
+    <div class="up"><span class="tag">Passo 2</span><h3>Vídeo de consentimento</h3><p class="lead" style="margin:0">Gravado por você, exigido pela ferramenta.</p><span class="chip wait">aguardando envio</span><span class="btn ghost">Enviar vídeo</span></div>
+    <div class="up"><span class="tag">Passo 3</span><h3>Áudio da voz</h3><p class="lead" style="margin:0">30 minutos ou mais, limpo, sem eco.</p><span class="chip wait">aguardando envio</span><span class="btn ghost">Enviar áudio</span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h2>Teste de reconhecimento</h2><p class="lead" style="margin:0">Mostre um vídeo do clone a 3 pessoas e pergunte: “Parece ele de verdade?”</p>
+      <div class="check"><i style="background:var(--later)">1</i>Pessoa 1 <span class="tag" style="margin-left:auto">sem resposta</span></div>
+      <div class="check"><i style="background:var(--later)">2</i>Pessoa 2 <span class="tag" style="margin-left:auto">sem resposta</span></div>
+      <div class="check"><i style="background:var(--later)">3</i>Pessoa 3 <span class="tag" style="margin-left:auto">sem resposta</span></div>
+      <p class="tag">2 de 3 reconhecem: aprovado. Menos que isso: volta ao treino.</p></div>
+    <div class="card"><div class="phone"><div class="scene"></div><div class="book"></div><span class="badge">feito com I.A.</span><div class="hook" style="font-size:18px">E por que ele escolheu você?</div><div class="ui"><span>FRASE DE TESTE</span><span>0:06</span></div></div><a class="btn" href="#producao" style="align-self:center">Voltar ao estúdio</a></div>
+  </div>
+</section>
+
+<!-- APROVAÇÃO -->
+<section class="view" id="v-aprovacao">
+  <div><a class="back" href="#producao">← VOLTAR À FILA</a><span class="eyebrow" style="display:block;margin-top:8px">Peça em aprovação · exemplo</span><h1>Voltei ao número nº 1</h1>
+  <p class="lead">O revisor já conferiu. Falta o seu sim.</p></div>
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="card"><h3>O que o revisor conferiu</h3>
+        <div class="check"><i style="background:var(--ok)">✓</i>Soa como você</div>
+        <div class="check"><i style="background:var(--ok)">✓</i>Sem frase ou alegação proibida</div>
+        <div class="check"><i style="background:var(--ok)">✓</i>Fatos e números reais</div>
+        <div class="check"><i style="background:var(--ok)">✓</i>Edição comparada com o seu melhor vídeo</div>
+        <div class="check"><i style="background:var(--later)">–</i>Rótulo de I.A.: não se aplica, você gravou</div></div>
+      <div class="card"><h3>Versões</h3><div class="hooks"><span style="border-style:solid;border-color:var(--amber);color:var(--cru)">Principal</span><span>Gancho 2</span><span>Gancho 3</span><span>Gancho 4</span></div><p class="tag">capa gerada · legenda com palavra-chave · agenda: quinta, 07/01</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#producao">Aprovar e agendar</a><a class="btn bad" href="#roteiro">Pedir mudança</a></div>
+      <p class="tag">a aprovação fica registrada com data</p>
+    </div>
+    <div class="card"><div class="phone"><div class="scene"></div><div class="book"></div><div class="hook">Voltei ao número um mês depois.</div><div class="sub"><span>o que mudou de verdade</span></div><div class="ui"><span>07/01 · REEL</span><span>0:38</span></div></div></div>
+  </div>
+</section>
+
+<!-- LEAD -->
+<section class="view" id="v-lead">
+  <div><a class="back" href="#aquisicao">← VOLTAR À AQUISIÇÃO</a><span class="eyebrow" style="display:block;margin-top:8px">Ficha do lead · todos os dados são de exemplo</span><h1>Médico A, transplante capilar</h1>
+  <p class="lead">De qual anúncio veio, o que fez em cada etapa e o que falta para o contrato.</p></div>
+  <div class="grid">
+    <div class="card"><span class="tag">Origem</span><h2>Reel 4 impulsionado</h2><p class="tag">instagram · campanha janeiro · anúncio AD04</p></div>
+    <div class="card"><span class="tag">Etapa atual</span><h2>Conversa de 15 min</h2><span class="chip wait">agendada</span></div>
+    <div class="card"><span class="tag">Próximo passo</span><h2>Propor o diagnóstico</h2><p class="tag">30 dias, antes da operação de 6 meses</p></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Caminho</h3><div class="path">
+      <div><b>Viu o anúncio</b><small>SEG 21h17</small></div><div><b>Abriu o perfil</b><small>FICOU 40 S</small></div><div><b>Comentou LEITURA</b><small>SEG 21h20</small></div><div><b>Direct</b><small>QUA</small></div><div><b>15 min</b><small>SEX, AGENDADA</small></div></div>
+      <p class="note">Nada de dado clínico de paciente aqui: só o contato do médico e o que ele fez.</p></div>
+    <div class="card"><h3>Conversa</h3><div class="chat"><div class="bub">LEITURA</div><div class="bub me">Vi o seu perfil. Posso mandar uma observação?</div><div class="bub">Pode sim</div><div class="bub me">Quer ver isso em 15 minutos?</div></div><p class="tag">o robô registra e avisa; quem conversa é você</p></div>
+  </div>
+  <a class="btn" href="#aquisicao">Voltar à aquisição</a>
+</section>
+
+<!-- LEITURA -->
+<section class="view" id="v-leitura">
+  <div><a class="back" href="#aquisicao">← VOLTAR À AQUISIÇÃO</a><span class="eyebrow" style="display:block;margin-top:8px">Leitura de sexta · 30 minutos · exemplo</span><h1>Semana de 04 a 08 de janeiro</h1>
+  <p class="lead">Três respostas e uma decisão. O formato só fica ou sai depois de 4 repetições.</p></div>
+  <div class="grid">
+    <div class="card" style="border-color:var(--ok)"><span class="tag ok">Melhor post</span><h2>A segunda coluna nº 1</h2><p class="lead" style="margin:0">Por quê? Escreva o motivo, não o número.</p></div>
+    <div class="card" style="border-color:var(--ia)"><span class="tag iac">Pior post</span><h2>Voltei ao número nº 1</h2><p class="lead" style="margin:0">Por quê? O que o início não entregou.</p></div>
+    <div class="card" style="background:var(--amber);color:#1a1205;border-color:var(--amber)"><span class="tag" style="color:#1a1205">Uma mudança</span><h2>Trocar o gancho da quinta</h2><p style="font-size:14px">Só uma por semana, para saber o que causou o resultado.</p></div>
+  </div>
+  <div class="card"><h3>Repetições de cada formato</h3>
+    <div class="check"><i style="background:var(--amber)">1</i>A segunda coluna <span class="tag" style="margin-left:auto">1 de 4 · ainda sem decisão</span></div>
+    <div class="check"><i style="background:var(--amber)">1</i>Voltei ao número <span class="tag" style="margin-left:auto">1 de 4 · ainda sem decisão</span></div>
+    <p class="tag">acima da mediana: ganha espaço · parecido: muda uma parte · abaixo: sai · poucas views mas traz conversa: fica</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#planejamento">Levar a mudança ao calendário</a><a class="btn ghost" href="#aquisicao">Voltar à aquisição</a></div>
 </section>
 
 </main>
@@ -316,13 +429,15 @@ function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(va
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
 
 // Navegação por âncora.
-var views=['mapa','cerebro','marca','planejamento','producao','aquisicao'];
+var views=['mapa','cerebro','marca','planejamento','producao','aquisicao','documento','roteiro','clone','aprovacao','lead','leitura'];
+var pai={documento:'cerebro',roteiro:'planejamento',clone:'producao',aprovacao:'producao',lead:'aquisicao',leitura:'aquisicao'};
 function show(){
   var h=location.hash.replace('#','');if(views.indexOf(h)<0)h='mapa';
   views.forEach(function(v){
     document.getElementById('v-'+v).classList.toggle('on',v===h);
     var a=document.querySelector('nav a[href="#'+v+'"]');
-    if(v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    if(!a)return;
+    if(v===h||pai[h]===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   window.scrollTo(0,0);
 }
