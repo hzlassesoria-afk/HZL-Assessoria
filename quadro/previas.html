@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Prévias do quadro</title>
+<style>
+:root{--cru:#f6f1e6;--ink:#14233b;--navy:#1c3557;--mut:#6a7689;--line:#d5cdbb;--amber:#e39a25;--ok:#2f8a5c;--no:#c4553f;--blue:#b9d3ee;--wood:#6b4a2b}
+*{box-sizing:border-box}body{margin:0;background:#888;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;padding:8px}
+.pv{width:480px;height:300px;background:var(--cru);border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+.t{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.r{display:flex;gap:12px;align-items:stretch;flex:1;min-height:0}.c{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.b{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:17px;font-weight:700;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.b small,.s{font-size:13px;font-weight:500;color:var(--mut)}
+.ln{height:7px;border-radius:4px;background:var(--line)}.ln.s2{width:70%}.ln.s3{width:45%}
+.chip{display:inline-block;font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px;border:1.5px solid var(--ink);background:#fff}
+.am{background:var(--amber);border-color:var(--amber);color:#1a1205}.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.li{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px}
+.li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.y i{background:var(--ok)}.n i{background:var(--no)}.n{color:var(--no)}
+.big{font-size:38px;font-weight:900;line-height:.95;letter-spacing:-.02em}.big span{color:var(--amber);display:block}
+.ph{width:92px;flex:none;aspect-ratio:9/16;border-radius:14px;border:4px solid #0a1422;position:relative;overflow:hidden;background:radial-gradient(circle at 78% 46%,#f0a63a 0 4px,rgba(240,166,58,.4) 5px 18px,transparent 34px),radial-gradient(160px 120px at -20% 30%,rgba(246,241,230,.4),transparent 65%),linear-gradient(180deg,#0f1c30 0 66%,var(--wood) 66% 70%,#4d341d 70%)}
+.ph b{position:absolute;left:6px;right:6px;top:14%;color:#fff;font-size:12px;line-height:1.1;text-align:center}
+.ph u{position:absolute;left:8px;right:8px;bottom:8px;text-decoration:none;background:var(--amber);color:#1a1205;font-size:10px;font-weight:800;text-align:center;border-radius:4px;padding:2px}
+.ph em{position:absolute;right:4px;top:4px;font-style:normal;font-size:8px;font-weight:800;background:#0a1422;color:#ef7d6b;border:1px solid #ef7d6b;border-radius:99px;padding:1px 5px}
+.sw{display:flex;border-radius:8px;overflow:hidden;height:46px}.sw div{flex:1}
+.gar{width:54px;border-radius:20px 20px 3px 3px;align-self:flex-end}
+.scene{flex:1;border-radius:10px;background:radial-gradient(circle at 78% 46%,#f0a63a 0 6px,rgba(240,166,58,.4) 7px 28px,transparent 54px),radial-gradient(300px 200px at -12% 30%,rgba(246,241,230,.4),transparent 62%),linear-gradient(180deg,#0f1c30 0 66%,var(--wood) 66% 70%,#4d341d 70%)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:1}.cal div{background:#fff;border:1px solid var(--line);border-radius:5px;font-size:10px;padding:2px 3px;color:var(--mut);position:relative}
+.cal .x{background:transparent;border-style:dashed}.cal .re::after,.cal .ca::after,.cal .le::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:9px;border-radius:3px}
+.cal .re::after{background:var(--amber)}.cal .ca::after{background:var(--ok)}.cal .le::after{background:var(--mut)}
+.lane{position:relative;height:26px;background:#fff;border:1px solid var(--line);border-radius:6px}.lane i{position:absolute;top:3px;bottom:3px;border-radius:4px;font-style:normal;font-size:11px;font-weight:700;padding:2px 6px;white-space:nowrap;overflow:hidden}
+.lb{font-size:12px;font-weight:700;color:var(--mut);width:70px;flex:none;align-self:center}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:14px;font-weight:600}.bar div{height:18px;border-radius:5px;background:var(--navy)}.bar b{text-align:right;font-size:16px}
+.dot{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.cols{display:flex;align-items:flex-end;gap:10px;flex:1;border-bottom:2px solid var(--ink);position:relative}.cols div{flex:1;background:var(--blue);border-radius:5px 5px 0 0;position:relative}
+.dot.nv{background:var(--navy)}.dot.am{background:var(--amber)}.cols span{position:absolute;top:-18px;white-space:nowrap;left:0;right:0;text-align:center;font-size:12px;font-weight:800}
+.bub{max-width:78%;padding:8px 12px;border-radius:14px;font-size:15px;font-weight:600;background:#fff;border:1.5px solid var(--line)}.bub.me{align-self:flex-end;background:var(--navy);color:#fff;border-color:var(--navy)}
+.ex{position:absolute;right:12px;top:14px;font-size:11px;font-weight:800;color:var(--mut);border:1px dashed var(--mut);border-radius:6px;padding:1px 6px}
+</style></head><body>
+
+<div class="pv" id="p11"><div class="t">Três políticas, uma página cada</div><div class="r">
+ <div class="b">Marketing<div class="ln"></div><div class="ln s2"></div><div class="ln"></div><div class="ln s3"></div><small>tom, canais, o que nunca se publica</small></div>
+ <div class="b">Comercial<div class="ln"></div><div class="ln s2"></div><div class="ln"></div><div class="ln s3"></div><small>cliente ideal, preço, etapas</small></div>
+ <div class="b">Atendimento<div class="ln"></div><div class="ln s2"></div><div class="ln"></div><div class="ln s3"></div><small>canais, prazos, reuniões</small></div></div></div>
+
+<div class="pv" id="p12"><div class="t">Pasta de contratos</div><div class="c">
+ <div class="li y"><i>1</i>Proposta comercial</div><div class="li y"><i>2</i>Contrato de serviços</div><div class="li y"><i>3</i>Termo de clone: rosto e voz</div><div class="li y"><i>4</i>Tratamento de dados</div></div>
+ <div><span class="chip am">advogado revisa antes de assinar</span></div></div>
+
+<div class="pv" id="p13"><div class="t">O que é proibido dizer</div><div class="c">
+ <div class="li n"><i>✕</i>“Resultado garantido”</div><div class="li n"><i>✕</i>Diagnóstico pelo direct</div><div class="li n"><i>✕</i>Frase que soa como robô</div><div class="li y"><i>✓</i>Conteúdo educativo, aprovado</div></div></div>
+
+<div class="pv" id="p14"><div class="t">Entrada do cliente em 30 dias</div><div class="r">
+ <div class="b"><span class="chip nv">Sem 1</span>Briefing e acessos</div><div class="b"><span class="chip nv">Sem 2</span>Marca</div><div class="b"><span class="chip nv">Sem 3</span>Plano do mês</div><div class="b"><span class="chip am">Sem 4</span>Primeiras peças</div></div>
+ <div class="s">Cada peça aprovada fica registrada com data.</div></div>
+
+<div class="pv" id="p21"><div class="t">Diagnóstico: quatro leituras</div><div class="r" style="flex-wrap:wrap;gap:8px">
+ <div class="b" style="flex:1 1 45%">Você<small>forças e a fraqueza reescrita</small></div><div class="b" style="flex:1 1 45%">Quem compra<small>dores e palavras exatas</small></div>
+ <div class="b" style="flex:1 1 45%">Mercado<small>o que falam e o que calam</small></div><div class="b" style="flex:1 1 45%">Mundo<small>a tensão da época</small></div></div>
+ <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%)"><span class="chip am">espaço livre</span></div></div>
+
+<div class="pv" id="p22"><div class="t">Ficha da estratégia</div><div class="big">Desbravador <span>Obcecado</span></div>
+ <div style="font-size:17px;font-weight:600">Clínicas que o paciente escolhe mesmo quando existe uma mais barata.</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">inovador</span><span class="chip">autoridade</span><span class="chip">confiança</span></div></div>
+
+<div class="pv" id="p23"><div class="t">Guia visual e de voz</div><div class="r">
+ <div class="c"><div class="sw"><div style="background:#1c3557"></div><div style="background:#ece4d2"></div><div style="background:#b9d3ee"></div><div style="background:#e39a25"></div></div>
+ <div class="r" style="justify-content:center"><div class="gar" style="height:80px;background:#ece4d2;border:1.5px solid var(--line)"></div><div class="gar" style="height:96px;background:#1c3557"></div><div class="gar" style="height:80px;background:#b9d3ee"></div></div></div>
+ <div class="c"><div class="scene"></div><div style="font-size:15px;font-weight:800">“E por que ele escolheu você?”</div></div></div></div>
+
+<div class="pv" id="p24"><div class="t">Guia para a I.A.</div><span class="ex">exemplo</span><div class="r">
+ <div class="c"><span class="chip" style="align-self:flex-start;border-color:var(--ok);color:var(--ok)">na voz</span><div class="b">“E por que ele escolheu você?”<small>tom baixo e direto</small></div></div>
+ <div class="c"><span class="chip" style="align-self:flex-start;border-color:var(--no);color:var(--no)">fora da voz</span><div class="b" style="color:var(--no);text-decoration:line-through">“Alavanque seus resultados agora!”<small style="text-decoration:none">soa como vendedor</small></div></div></div></div>
+
+<div class="pv" id="p31"><div class="t">Linha editorial</div><div class="r">
+ <div class="b"><span class="chip am">terça</span>A segunda coluna<small>prova autoridade</small></div><div class="b"><span class="chip am">quinta</span>Voltei ao número<small>prova confiança</small></div><div class="b"><span class="chip">todo dia</span>Stories<small>10 a 15 min</small></div></div></div>
+
+<div class="pv" id="p32"><div class="t">Janeiro de 2027</div><div class="cal" id="calp"></div>
+ <div class="s"><b style="color:var(--amber)">■</b> Reel &nbsp; <b style="color:var(--ok)">■</b> Carrossel &nbsp; <b style="color:var(--mut)">■</b> Leitura da semana</div></div>
+
+<div class="pv" id="p33"><div class="t">Temas: 5 contas, posts fora da curva</div><span class="ex">exemplo</span><div class="r">
+ <div class="c" style="flex:none;justify-content:center"><div class="r" style="flex:none"><div class="dot">=</div><div class="dot">=</div></div><div class="r" style="flex:none"><div class="dot nv" style="color:#fff">+</div><div class="dot nv" style="color:#fff">+</div></div><div class="dot am">outro</div></div>
+ <div class="c"><div class="cols" style="margin-top:26px"><div style="height:22%"></div><div style="height:30%"></div><div style="height:88%;background:var(--amber)"><span>fora da curva</span></div><div style="height:26%"></div><div style="height:18%"></div><div style="height:34%"></div></div><div class="s">Fica a estrutura; troca a história.</div></div></div></div>
+
+<div class="pv" id="p34"><div class="t">Modelo de roteiro</div><div class="c">
+ <div class="li y"><i>1</i>Gancho <small class="s">visual, falado, escrito</small></div><div class="li y"><i>2</i>Conflito <small class="s">o jeito errado</small></div><div class="li y"><i>3</i>Virada <small class="s">o jeito certo</small></div><div class="li y"><i>4</i>Moral</div><div class="li y"><i>5</i>Um pedido só</div></div></div>
+
+<div class="pv" id="p35"><div class="t">8 roteiros prontos para gravar</div><div class="r" style="flex-wrap:wrap;gap:8px">
+ <div class="b" style="flex:1 1 22%;border-left:5px solid var(--amber)">Coluna 1</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--amber)">Coluna 2</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--amber)">Coluna 3</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--amber)">Coluna 4</div>
+ <div class="b" style="flex:1 1 22%;border-left:5px solid var(--navy)">Número 1</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--navy)">Número 2</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--navy)">Número 3</div><div class="b" style="flex:1 1 22%;border-left:5px solid var(--navy)">Número 4</div></div>
+ <div class="s">Cada um com 3 ganchos extras.</div></div>
+
+<div class="pv" id="p36"><div class="t">Stories do dia e carrossel</div><div class="r">
+ <div class="b" style="background:var(--navy);color:#fff">Atenção<small style="color:#cfd8e6">1 tela</small></div><div class="b" style="background:var(--navy);color:#fff">Interesse<small style="color:#cfd8e6">3 telas</small></div><div class="b" style="background:var(--navy);color:#fff">Desejo<small style="color:#cfd8e6">1 tela</small></div><div class="b am">Ação<small style="color:#1a1205">1 tela</small></div></div>
+ <div class="s">Carrossel: capa · história · identificação · pedido</div></div>
+
+<div class="pv" id="p41"><div class="t">Material de treino do clone</div><div class="r">
+ <div class="c"><div class="scene" style="position:relative"><span class="chip" style="position:absolute;left:8px;top:8px;background:var(--no);border-color:var(--no);color:#fff">● REC</span></div></div>
+ <div class="c"><div class="li y"><i>1</i>Vídeo de 2 a 5 min</div><div class="li y"><i>2</i>Consentimento</div><div class="li y"><i>3</i>Áudio de 30 min+</div><div class="s">Um vídeo por look.</div></div></div></div>
+
+<div class="pv" id="p42"><div class="t">Treino de voz e avatar</div><div class="r">
+ <div class="c"><div class="b" style="justify-content:center"><svg viewBox="0 0 200 60" width="100%" height="70"><g fill="#1c3557"><rect x="4" y="24" width="6" height="12"/><rect x="16" y="14" width="6" height="32"/><rect x="28" y="20" width="6" height="20"/><rect x="40" y="6" width="6" height="48"/><rect x="52" y="18" width="6" height="24"/><rect x="64" y="10" width="6" height="40"/><rect x="76" y="22" width="6" height="16"/><rect x="88" y="4" width="6" height="52"/><rect x="100" y="16" width="6" height="28"/><rect x="112" y="24" width="6" height="12"/><rect x="124" y="12" width="6" height="36"/><rect x="136" y="20" width="6" height="20"/><rect x="148" y="8" width="6" height="44"/><rect x="160" y="22" width="6" height="16"/><rect x="172" y="16" width="6" height="28"/><rect x="184" y="26" width="6" height="8"/></g></svg><small>voz</small></div></div>
+ <div class="c"><div class="li y"><i>✓</i>Termos técnicos</div><div class="li y"><i>✓</i>Pronúncia</div><div class="li" style="border-color:var(--amber)"><i style="background:var(--amber)">?</i>Sotaque: teste com ouvinte</div></div></div></div>
+
+<div class="pv" id="p43"><div class="t">Looks e cenário do clone</div><div class="r">
+ <div class="r" style="flex:none;align-items:flex-end"><div class="gar" style="height:120px;background:#1c3557;width:70px"></div><div class="gar" style="height:104px;background:#b9d3ee;width:62px"></div></div>
+ <div class="c"><div class="scene"></div><div class="s">Conferir mãos, dentes e bordas da roupa.</div></div></div></div>
+
+<div class="pv" id="p44"><div class="t">Estilo de edição salvo</div><div class="c">
+ <div class="r" style="flex:none"><span class="lb">Cortes</span><div class="lane" style="flex:1"><i style="left:1%;width:22%;background:var(--blue)">boa</i><i style="left:27%;width:30%;background:var(--blue)">boa</i><i style="left:61%;width:37%;background:var(--blue)">boa</i></div></div>
+ <div class="r" style="flex:none"><span class="lb">Legendas</span><div class="lane" style="flex:1"><i style="left:1%;width:16%;background:var(--amber)">gancho</i><i style="left:20%;width:22%;background:var(--amber)">conflito</i><i style="left:45%;width:20%;background:var(--amber)">virada</i><i style="left:68%;width:16%;background:var(--amber)">moral</i></div></div>
+ <div class="r" style="flex:none"><span class="lb">Imagens</span><div class="lane" style="flex:1"><i style="left:28%;width:16%;background:#cfd8e6">caderno</i><i style="left:62%;width:16%;background:#cfd8e6">perfil</i></div></div>
+ <div class="r" style="flex:none"><span class="lb">Trilha</span><div class="lane" style="flex:1"><i style="left:1%;width:97%;background:#bfe3cf">liberada para uso comercial</i></div></div></div></div>
+
+<div class="pv" id="p45"><div class="t">Clone ou você</div><div class="r">
+ <div class="ph"><b>E por que ele escolheu você?</b><u>VOCÊ</u></div><div class="c"><b style="font-size:17px">Você grava</b><div class="s">história, objeção, oferta, caso</div></div>
+ <div class="ph"><em>feito com I.A.</em><b>3 perguntas antes de anunciar</b><u>CLONE</u></div><div class="c"><b style="font-size:17px">Clone grava</b><div class="s">educativo e variações</div></div></div></div>
+
+<div class="pv" id="p46"><div class="t">Teste de reconhecimento</div><div style="font-size:24px;font-weight:900">“Parece ele de verdade?”</div>
+ <div class="r" style="flex:none"><div class="li y" style="flex:1"><i>✓</i>Pessoa 1</div><div class="li y" style="flex:1"><i>✓</i>Pessoa 2</div><div class="li n" style="flex:1"><i>✕</i>Pessoa 3</div></div>
+ <div class="s">2 de 3 reconhecem: aprovado. Menos que isso: volta ao treino.</div><span class="ex">exemplo</span></div>
+
+<div class="pv" id="p51"><div class="t">Gravação em bloco</div><div class="r">
+ <div class="b">Seg</div><div class="b am">Ter<small style="color:#1a1205">grava 3 h</small></div><div class="b">Qua</div><div class="b">Qui</div><div class="b">Sex</div></div>
+ <div class="r" style="flex:none"><div class="li y" style="flex:1"><i>▶</i>Reel de terça</div><div class="li y" style="flex:1"><i>▶</i>Reel de quinta</div></div><span class="ex">exemplo</span></div>
+
+<div class="pv" id="p52"><div class="t">Edição automática</div><div class="c">
+ <div class="s">Bruto</div><div class="lane"><i style="left:1%;width:14%;background:var(--blue)"></i><i style="left:17%;width:9%;background:#e8b9ae">erro</i><i style="left:28%;width:22%;background:var(--blue)"></i><i style="left:52%;width:12%;background:#e8b9ae">silêncio</i><i style="left:66%;width:32%;background:var(--blue)"></i></div>
+ <div class="s">Editado, com legenda</div><div class="lane"><i style="left:1%;width:70%;background:var(--blue)"></i></div><div class="lane"><i style="left:1%;width:18%;background:var(--amber)">gancho</i><i style="left:21%;width:22%;background:var(--amber)">conflito</i><i style="left:45%;width:26%;background:var(--amber)">virada</i></div>
+ <div><span class="chip nv">você revisa o corte final</span></div></div></div>
+
+<div class="pv" id="p53"><div class="t">4 versões do mesmo vídeo</div><div class="r" style="justify-content:space-between">
+ <div class="ph"><b>gancho original</b></div><div class="ph"><b>gancho 2: pergunta</b></div><div class="ph" style="border-color:var(--amber)"><b>gancho 3: número</b><u>vencedor</u></div><div class="ph"><b>gancho 4: contraste</b></div></div><span class="ex">exemplo</span></div>
+
+<div class="pv" id="p54"><div class="t">Capa no padrão da marca</div><div class="r" style="justify-content:space-around">
+ <div class="ph" style="background:#1c3557"><b style="top:36%;font-size:14px">A segunda coluna</b></div><div class="ph" style="background:#ece4d2"><b style="top:36%;font-size:14px;color:#1c3557">A segunda coluna</b><u>escolhida</u></div><div class="ph" style="background:#e39a25"><b style="top:36%;font-size:14px;color:#1a1205">A segunda coluna</b></div></div></div>
+
+<div class="pv" id="p55"><div class="t">Revisor</div><div class="c">
+ <div class="li y"><i>✓</i>Soa como a pessoa</div><div class="li y"><i>✓</i>Sem alegação proibida</div><div class="li y"><i>✓</i>Fatos e números reais</div><div class="li n"><i>✕</i>Rótulo de I.A. não marcado</div></div>
+ <div><span class="chip" style="border-color:var(--no);color:var(--no)">devolvida para corrigir</span></div><span class="ex">exemplo</span></div>
+
+<div class="pv" id="p56"><div class="t">Aprovar e agendar</div><div class="r">
+ <div class="b"><small>Roteiro</small><div class="ln"></div><div class="ln"></div></div><div class="b"><small>Gravado</small><div class="ln"></div></div><div class="b"><small>Editado</small><div class="ln"></div><div class="ln"></div></div><div class="b" style="border-color:var(--ok)"><small style="color:var(--ok)">Aprovado</small>Reel 1<small>05/01/2027</small></div></div></div>
+
+<div class="pv" id="p61"><div class="t">Todo link leva a origem</div><span class="ex">exemplo</span>
+ <div class="b" style="font-family:Menlo,monospace;font-size:15px;flex:none;display:block;line-height:1.7">seusite.com.br/diagnostico<br>?origem=<span style="color:var(--amber)">instagram</span><br>&amp;campanha=<span style="color:var(--ok)">janeiro</span><br>&amp;anuncio=<span style="color:var(--no)">AD04</span></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip am">de onde veio</span><span class="chip" style="border-color:var(--ok);color:var(--ok)">qual campanha</span><span class="chip" style="border-color:var(--no);color:var(--no)">qual anúncio</span></div></div>
+
+<div class="pv" id="p62"><div class="t">Gasto e prévias em uma tela</div><span class="ex">exemplo</span><div class="r">
+ <div class="b" style="flex:1.2"><small>saindo hoje</small><span style="font-size:30px">R$ 60,00</span><small>atualiza a cada 15 min, aprox.</small></div>
+ <div class="ph"><b>anúncio 1</b><u>R$ 22</u></div><div class="ph"><em>feito com I.A.</em><b>anúncio 2</b><u>R$ 18</u></div><div class="ph"><b>anúncio 3</b><u>R$ 20</u></div></div></div>
+
+<div class="pv" id="p63"><div class="t">Funil por etapa</div><span class="ex">exemplo</span><div class="c" style="justify-content:center">
+ <div class="bar"><span>Abriram o perfil</span><div style="width:100%"></div><b>610</b></div><div class="bar"><span>Comentaram LEITURA</span><div style="width:58%"></div><b>38</b></div><div class="bar"><span>Conversa no direct</span><div style="width:44%"></div><b>21</b></div><div class="bar"><span>Conversa de 15 min</span><div style="width:30%"></div><b>9</b></div><div class="bar"><span>Diagnóstico</span><div style="width:16%"></div><b>3</b></div><div class="bar"><span>Contrato</span><div style="width:10%;background:var(--amber)"></div><b>2</b></div></div></div>
+
+<div class="pv" id="p64"><div class="t">Conversa no direct</div><span class="ex">exemplo</span><div class="c">
+ <div class="bub">LEITURA</div><div class="bub me">Vi o seu perfil. Posso mandar uma observação?</div><div class="bub">Pode sim</div><div class="bub me">Quer ver isso em 15 minutos?</div></div></div>
+
+<div class="pv" id="p65"><div class="t">Leitura de sexta, 30 minutos</div><div class="r">
+ <div class="b" style="border-color:var(--ok)"><small style="color:var(--ok)">melhor post</small>Por quê?<div class="ln"></div><div class="ln s2"></div></div>
+ <div class="b" style="border-color:var(--no)"><small style="color:var(--no)">pior post</small>Por quê?<div class="ln"></div><div class="ln s2"></div></div>
+ <div class="b am">Uma mudança<small style="color:#1a1205">para a semana seguinte</small></div></div></div>
+
+<div class="pv" id="p66"><div class="t">Decisão depois de 4 repetições</div><span class="ex">exemplo</span><div class="r">
+ <div class="c"><div class="cols" style="margin-top:22px"><div style="height:70%;background:var(--ok)"></div><div style="height:82%;background:var(--ok)"></div><div style="height:64%;background:var(--ok)"></div><div style="height:90%;background:var(--ok)"><span>fica</span></div><i style="position:absolute;left:0;right:0;bottom:50%;border-top:2px dashed var(--ink)"></i></div><div class="s">acima da mediana</div></div>
+ <div class="c"><div class="cols" style="margin-top:22px"><div style="height:30%;background:var(--no)"></div><div style="height:22%;background:var(--no)"></div><div style="height:38%;background:var(--no)"></div><div style="height:26%;background:var(--no)"><span>sai</span></div><i style="position:absolute;left:0;right:0;bottom:50%;border-top:2px dashed var(--ink)"></i></div><div class="s">abaixo da mediana</div></div></div></div>
+
+<script>
+var c=document.getElementById('calp'),re=[5,7,12,14,19,21,26,28],le=[15,22,29];
+for(var i=0;i<4;i++){var b=document.createElement('div');b.className='x';c.appendChild(b);}
+for(var d=1;d<=31;d++){var e=document.createElement('div');e.textContent=d;if(re.indexOf(d)>=0)e.className='re';else if(d===8)e.className='ca';else if(le.indexOf(d)>=0)e.className='le';c.appendChild(e);}
+</script>
+</body></html>

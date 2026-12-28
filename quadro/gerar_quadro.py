@@ -206,6 +206,42 @@ FASES = [
  ], "O formato trouxe conversa com médico?", "**Não:** volte à 3.3 e ache outro tema", "**Sim:** escale e volte à 3.2 para o mês seguinte"),
 ]
 
+PREVIAS = {
+    "p11": ("/_blob/f02d4cab513d3831b55d8086ff2c8b18", "Três políticas, uma página cada"),
+    "p12": ("/_blob/481ce5d40db2137bfde1e1dcdf81dd6d", "Pasta com os quatro contratos"),
+    "p13": ("/_blob/79abe13f9c5ddd9b61a2655ab3f44dec", "Lista do que é proibido dizer"),
+    "p14": ("/_blob/3e9b749d5eb6f7f8aec30a0e9d1e38bf", "Entrada do cliente em quatro semanas"),
+    "p21": ("/_blob/1052fe5cd0a760a9de357670a6a0ec1c", "As quatro leituras do diagnóstico"),
+    "p22": ("/_blob/870425278751736033c7c40df47b2d68", "Ficha da estratégia: Desbravador Obcecado"),
+    "p23": ("/_blob/5751fab1a1a9be4ab9564ecc21aa7638", "Paleta, uniforme e cenário da marca"),
+    "p24": ("/_blob/17fc75ab07b6c2053d6dade3cc1fc868", "Frase na voz e frase fora da voz"),
+    "p31": ("/_blob/7e0911bbdf8fe0dc4c99fd734b839395", "As linhas editoriais e seus dias"),
+    "p32": ("/_blob/5a37aae724526f3a07d2cd83ab3e4a09", "Calendário de janeiro de 2027"),
+    "p33": ("/_blob/7305fdf8bdbeabc01944bb8bebbba720", "Cinco contas e o post fora da curva"),
+    "p34": ("/_blob/2636bcff38f6d7c85c57a9ca466484e0", "Modelo de roteiro em cinco partes"),
+    "p35": ("/_blob/7693348fc0c91bd1158f06066d13e3ce", "Oito roteiros prontos para gravar"),
+    "p36": ("/_blob/62ef79bd51d0795bc98ce8368af412af", "Sequência de Stories e carrossel"),
+    "p41": ("/_blob/871243d931c87450a4fcf6d6dd642d00", "Material de treino do clone"),
+    "p42": ("/_blob/4024865d85785124f2ca1e572d0ad495", "Treino de voz e conferência de pronúncia"),
+    "p43": ("/_blob/10bfcbcb7fe3beae5f660a93cdcf9637", "Looks e cenário do clone"),
+    "p44": ("/_blob/8de308cef0c5ee02ffe9d06976f3fc32", "Estilo de edição em quatro faixas"),
+    "p45": ("/_blob/d0a3849708e536dc1de222be491b7380", "Vídeo gravado por você e vídeo do clone"),
+    "p46": ("/_blob/5c66ad928b7120223b27ad66ac993fa0", "Teste de reconhecimento com três pessoas"),
+    "p51": ("/_blob/e83ec1746c2081e6628de9bc14390c03", "Semana com um bloco de gravação"),
+    "p52": ("/_blob/d9a9880b320dcc58036152422997db48", "Vídeo bruto e vídeo editado com legenda"),
+    "p53": ("/_blob/8b869a17041d57c6ca884daf2217b75b", "Quatro versões do mesmo vídeo"),
+    "p54": ("/_blob/f3e62b0bc006b5d24cb54507549f020b", "Três opções de capa nas cores da marca"),
+    "p55": ("/_blob/e14417e80e640d59aa276defd92efeb3", "Lista de conferência do revisor"),
+    "p56": ("/_blob/4835203ed87b3e0b5699dc21b1a4d908", "Fila de peças até o aprovado"),
+    "p61": ("/_blob/3f82d2be611d198f70f71a07e7e3254a", "Link com origem, campanha e anúncio"),
+    "p62": ("/_blob/2211e1155afed492364c5ecbc21062ef", "Gasto do dia e prévias dos anúncios"),
+    "p63": ("/_blob/c09d7a3c589884cca78c2ffc1ad3be4b", "Funil por etapa com números de exemplo"),
+    "p64": ("/_blob/bc75f5d9cf44a46a0efc4bae6a68bf0d", "Conversa no direct a partir de LEITURA"),
+    "p65": ("/_blob/ed0cf81ea7e66a3fb26bcda5d6ede2ce", "Leitura de sexta: melhor, pior e uma mudança"),
+    "p66": ("/_blob/26f41801d5c967682417e6674e105a06", "Formato acima e abaixo da mediana"),
+}
+imagens = []
+
 # Topo
 add({"type": "text", "x": 0, "y": -330, "text": "Sistema HZL, passo a passo", "size": "huge"})
 add({"type": "text", "x": 0, "y": -185, "wrap": 1500, "size": "large",
@@ -225,7 +261,8 @@ for titulo, sub, etapas, pergunta, nao, sim in FASES:
     h_ex = max(altura(e[3]) for e in etapas)
     y_como, y_sai = c + 215, c + 215 + h_como + 20
     y_ex = y_sai + 100
-    h_c = (y_ex + h_ex + 40) - c
+    y_img = y_ex + h_ex + 20
+    h_c = (y_img + 150 + 40) - c
     add({"type": "container", "x": 0, "y": c, "w": 2480, "h": h_c, "text": sub}, back=True)
     ant = None
     for i, (nome, como, sai, ex) in enumerate(etapas):
@@ -234,6 +271,8 @@ for titulo, sub, etapas, pergunta, nao, sim in FASES:
         bloco(x, y_como, h_como, "\n".join("- " + b for b in como), "gray")
         bloco(x, y_sai, 80, sai, "green", esq=False)
         bloco(x, y_ex, h_ex, ex, oco=True)
+        src, alt = PREVIAS["p" + nome[:3].replace(".", "")]
+        imagens.append({"type": "image", "x": x, "y": y_img, "w": 240, "h": 150, "alt": alt, "src": src})
         if ant:
             seta(ant, cab)
         ant = cab
@@ -250,6 +289,9 @@ for titulo, sub, etapas, pergunta, nao, sim in FASES:
 
 add({"type": "text", "x": 0, "y": y, "wrap": 2400,
      "text": "De onde veio. Tay, Vinci, Método e Henry: o quadro do método da Tay. Referência e Painel de referência: os vídeos que o Henry salvou, vistos por imagens e legendas, sem o áudio. Pesquisa: busca na web em 28/12/2026, em parte por fontes secundárias. A divisão em fases, as perguntas nos losangos e as etapas 1.1 a 1.4, 2.4, 4.5 e 4.6 são sugestão minha. O rastreio em Google e YouTube veio da chamada de voz e está a confirmar. Contratos precisam de revisão de advogado."})
+
+for d in imagens:
+    add(d)
 
 for i, d in els.items():
     with open(os.path.join(OUT, i + ".json"), "w", encoding="utf-8") as f:
