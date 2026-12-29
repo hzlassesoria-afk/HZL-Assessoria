@@ -24,6 +24,7 @@ Português do Brasil, palavras simples, sem jargão.
 
 ### Sistema HZL
 - O repositório é público: nunca coloque nele foto, perfil ou dado de cliente. Isso fica só na página privada do sistema. Nenhum dado de paciente entra em lugar nenhum.
+- Conversa do direct só é salva quando a pessoa marca quem pode virar cliente. Não leia nem copie mensagens dela sem pedido. Contas de anúncio não são lidas nem mudadas.
 - O sistema não publica, não envia e não paga nada sozinho. A I.A. só escreve no clique, e a pessoa aprova.
 - Fato sem fonte vira "falta confirmar".
 
@@ -41,7 +42,8 @@ Quando chegar um pedido copiado da tela Gravar ou Editar:
 7. Avise que o vídeo está na tela Conferir.
 
 ## Onde está cada coisa
-- `sistema/`: o Sistema HZL de verdade (entregas 1 e 2, da marca ao vídeo aprovado), no visual Cinema. Página privada: https://claude.ai/artifact/68UDm6ZiUUhHVz5rG5rzgJ. `modelo.js` é o conteúdo igual para todos os clientes; `dados.js` salva; `ia.js` pede textos; `telas.js` e `app.js` montam as telas; `estudio.js` tem Estúdio e Aprovar (telas C e D). Aquisição é a entrega 3. Ao atualizar a página, não envie `testes/` nem `edicao/`.
+- `sistema/`: o Sistema HZL de verdade (entregas 1 e 2, da marca ao vídeo aprovado), no visual Cinema. Página privada: https://claude.ai/artifact/68UDm6ZiUUhHVz5rG5rzgJ. `modelo.js` é o conteúdo igual para todos os clientes; `dados.js` salva; `ia.js` pede textos; `telas.js` e `app.js` montam as telas; `estudio.js` tem Estúdio e Aprovar (telas C e D). `aquisicao.js` tem Agentes, Anúncios, Funil, Conversas e Leitura (tela E); `numeros.js` é a única parte que fala com os conectores. Ao atualizar a página, declare primeiro as permissões inteiras (`db`, `sample`, `assets`, `downloads`, `mcp`) e não envie `testes/` nem `edicao/`.
+- `servidor/`: servidor só de leitura entre a API oficial do Instagram e a página (projeto `hzl-instagram` na Vercel, conector "HZL Instagram"). Teste com `node servidor/testar.js`. A chave do Instagram e a senha ficam só na Vercel: nunca peça nem escreva em conversa, GitHub ou página. Mudou variável ou código, faça outra publicação de produção. O Windsor é a reserva e o caminho do direct.
 - `sistema/edicao/editar.py`: corta erros e pausas, põe legenda e ajusta o som. Nenhum vídeo entra no repositório.
 - `sistema/testes/testar.js`: teste com banco e I.A. simulados; rode com `node sistema/testes/testar.js` antes de atualizar a página.
 - `prototipo/esbocos.html`, `prototipo/img/` e `prototipo/gerar_fluxo.py`: esboços em cinza das telas e o script que monta a página "Protótipo" do quadro.

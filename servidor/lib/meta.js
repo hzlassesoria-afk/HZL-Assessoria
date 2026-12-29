@@ -1,5 +1,5 @@
 // Leituras na API oficial do Instagram. Só GET. Erro vira um código curto, sem repetir o que a Meta respondeu.
-const BASE = 'https://graph.instagram.com', VER = process.env.META_VERSAO || 'v24.0';
+const BASE = 'https://graph.instagram.com', VER = process.env.META_VERSAO || 'v27.0';
 export async function pede(cam, q, chave) {
   const u = new URL(cam.startsWith('http') ? cam : BASE + cam); if (u.origin !== BASE) throw new Error('META');
   Object.entries(q || {}).forEach(([k, v]) => u.searchParams.set(k, v)); u.searchParams.set('access_token', chave);
