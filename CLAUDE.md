@@ -22,7 +22,14 @@ Quando o pedido for explicar ou desenhar um processo, use o formato do quadro "P
 ### Texto
 Português do Brasil, palavras simples, sem jargão.
 
+### Sistema HZL
+- O repositório é público: nunca coloque nele foto, perfil ou dado de cliente. Isso fica só na página privada do sistema. Nenhum dado de paciente entra em lugar nenhum.
+- O sistema não publica, não envia e não paga nada sozinho. A I.A. só escreve no clique, e a pessoa aprova.
+- Fato sem fonte vira "falta confirmar".
+
 ## Onde está cada coisa
+- `sistema/`: o Sistema HZL de verdade (entrega 1, da marca ao roteiro), no visual Cinema. Página privada: https://claude.ai/artifact/68UDm6ZiUUhHVz5rG5rzgJ. `modelo.js` é o conteúdo igual para todos os clientes; `dados.js` salva; `ia.js` pede textos; `telas.js` e `app.js` montam as telas. Estúdio, aprovação e aquisição são as entregas 2 e 3. Ao atualizar a página, não envie `testes/`.
+- `sistema/testes/testar.js`: teste com banco e I.A. simulados; rode com `node sistema/testes/testar.js` antes de atualizar a página.
 - `prototipo/esbocos.html`, `prototipo/img/` e `prototipo/gerar_fluxo.py`: esboços em cinza das telas e o script que monta a página "Protótipo" do quadro.
 - `prototipo/visual.html`, `novas.js`, `ideias.js` e `temas.css`: as 24 telas com visual, clicáveis, em 3 versões (Claro, Cinema, Neon). `fotografar.js` e `testar.js` conferem cada versão: `node fotografar.js cinema`.
 - `referencias/`: folhas de referência visual escolhidas no Pinterest.

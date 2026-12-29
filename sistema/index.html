@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Sistema HZL</title>
+<meta name="claude:search" content="Sistema HZL: painel de trabalho para marca pessoal e conteúdo, separado por cliente. A pessoa preenche as fases da marca, guarda documentos, monta o banco de temas e o calendário do mês, e escreve roteiros, stories e carrosséis com ajuda da I.A., sempre com aprovação. Visual escuro e quente, com fotos ao fundo. Também chamado de planejador de conteúdo ou estúdio de marca.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body>
+<aside class="nav"><h1>HZL</h1><nav aria-label="Menu"></nav><button type="button" id="quem" aria-label="Trocar cliente"></button></aside>
+<div class="pag">
+<form id="pede" class="pd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg><input id="pedido" aria-label="Pedido para a I.A." autocomplete="off" maxlength="600"><button class="btn p" id="envia">Pedir</button></form>
+<p id="aviso" class="aviso" role="status" hidden></p>
+<main id="tela"></main></div>
+<dialog id="dlg"></dialog><div id="fala" role="status" aria-live="polite" hidden></div>
+<script src="modelo.js"></script><script src="dados.js"></script><script src="ia.js"></script><script src="telas.js"></script><script src="app.js"></script>
+</body></html>
