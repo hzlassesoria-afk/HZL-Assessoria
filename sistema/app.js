@@ -9,7 +9,8 @@ let pend = false, apertado = false, tj;
 function pinta(forca) {
   const at = document.activeElement;
   if (!forca && at && $('#tela').contains(at) && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName)) { pend = true; return; }
-  if (!forca && apertado) { pend = true; return; }
+  if (!forca && (apertado || [...document.querySelectorAll('#tela video')].some(v => !v.paused && !v.ended))) { pend = true; return; }
+  const onde = {}; document.querySelectorAll('#tela video').forEach(v => { if (v.currentTime) onde[v.dataset.v] = v.currentTime; });
   pend = false; const [k, arg] = rota(), c = Dados.cli(), cheio = Dados.estado === 'ok' && Dados.cid;
   document.querySelectorAll('.nav a').forEach(a => { const on = a.dataset.g === GRUPO[k[0]]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   const w = $('#quem'); w.innerHTML = `<span class="av" ${avatar(c)}>${c.foto ? '' : h((c.nome || '?')[0])}</span>`; w.title = 'Trocar cliente'; w.setAttribute('aria-label', 'Trocar cliente' + (c.nome ? '. Aberto: ' + c.nome : ''));
@@ -23,8 +24,8 @@ function pinta(forca) {
   else r = T[k](arg);
   UI.foco = r.foco || null;
   const pd = cheio && PEDE[k] && IA.estado !== 'sem' ? PEDE[k][0] : ''; $('#pede').hidden = !pd; if (pd) { $('#pedido').placeholder = pd; $('#envia').disabled = !!IA.ativa; }
-  const tr = cheio && TRILHA[k[0]] ? `<nav class="tr" aria-label="Etapas">${TRILHA[k[0]].map((x, i) => `<a href="#${k[0]}${i + 1}"${i + 1 === +k[1] ? ' class="on" aria-current="step"' : ''}><i>${i + 1}</i>${x}</a>`).join('')}</nav>` : '';
-  const y = scrollY; $('#tela').innerHTML = `<header class="hd"><div><h2>${h(r.t)}</h2><p>${h(r.s)} ${r.lado || ''}</p></div>${tr}</header>${r.c}`; const on = $('.tr .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 60;
+  const tr = cheio && TRILHA[k[0]] ? `<nav class="tr" aria-label="Etapas">${TRILHA[k[0]].map((x, i) => `<a href="#${k[0]}${i + 1}${/[CD]/.test(k[0]) && k[0] + (i + 1) !== 'C1' && k[0] + (i + 1) !== 'C2' && Dados.peca(UI.prod) ? '-' + h(UI.prod) : ''}"${i + 1 === +k[1] ? ' class="on" aria-current="step"' : ''}><i>${i + 1}</i>${x}</a>`).join('')}</nav>` : '';
+  const y = scrollY; $('#tela').innerHTML = `<header class="hd"><div><h2>${h(r.t)}</h2><p>${h(r.s)} ${r.lado || ''}</p></div>${tr}</header>${r.c}`; document.querySelectorAll('#tela video').forEach(v => { if (onde[v.dataset.v]) v.currentTime = onde[v.dataset.v]; }); if (r.depois) r.depois(); const on = $('.tr .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 60;
   if (pinta.k !== location.hash) { pinta.k = location.hash; scrollTo(0, 0); } else scrollTo(0, y);
 }
 const solta = () => { if (pend) pinta(); };
@@ -91,7 +92,7 @@ const A = {
     if (ult) { UI.peca = ult[0]; location.hash = 'B3-' + ult[1].slice(0, 7).replace('-', ''); } },
   'peca-nova': d => { Rasc.limpa(Rasc.foto('peca-nova')); jPeca(null, d); }, 'peca-edita': id => jPeca(id), 'peca-sel': id => { UI.peca = id; pinta(); },
   'peca-salva': async () => { const { f, id, p } = UI.dlg, v = lê(f, ['data', 'formato', 'titulo', 'linha', 'temaId', 'quem'], Object.assign({ quem: 'voce', temaId: '', linha: '' }, p)); if (!/^\d{4}-\d\d-\d\d$/.test(v.data)) return fala('Escolha a data.', 'bad'); const t = Dados.tema(v.temaId); if (v.formato === 'Leitura') v.temaId = ''; if (!v.titulo) v.titulo = v.formato === 'Leitura' ? 'Leitura' : t ? t.titulo : (Dados.linha(v.linha) || {}).nome || v.formato; const n = id || novoId(); if (await salva(f, 'pecas', n, v)) { UI.peca = n; fecha(); location.hash = 'B3-' + v.data.slice(0, 7).replace('-', ''); } },
-  'peca-apaga': id => certeza('Apagar a peça?', Dados.roteiro(id) ? 'O roteiro dela também sai. Isso não pode ser desfeito.' : 'O tema continua no banco de ideias.', 'Apagar', async () => { if (await salva('', 'pecas', id, null, 'Peça apagada.') && Dados.roteiro(id)) await salva('', 'roteiros', id, null, 'Peça e roteiro apagados.'); }),
+  'peca-apaga': id => certeza('Apagar a peça?', Dados.roteiro(id) ? 'O roteiro e os vídeos dela também saem. Isso não pode ser desfeito.' : 'O tema continua no banco de ideias.', 'Apagar', async () => { const x = Dados.producao(id), tem = Dados.roteiro(id), pr = (Dados.d.producoes || {})[id]; if (!await salva('', 'pecas', id, null, 'Peça apagada.')) return; if (tem) await salva('', 'roteiros', id, null, 'Peça e roteiro apagados.'); if (pr && await salva('', 'producoes', id, null, 'Peça, roteiro e vídeos apagados.')) for (const v of x.partes.concat(x.versoes)) await apagaArquivo(v.id); }),
   'mes-abre': async m => { const a = +m.slice(0, 4), n = +m.slice(4) - 1, hj = iso(new Date()), oc = new Set(Dados.pecas().map(p => p.data)), ls = Dados.linhas().filter(l => sem1(l.dia) && !/todo/.test(l.dia)), novas = []; for (let d = 1; d <= new Date(a, n + 1, 0).getDate(); d++) { const D = new Date(a, n, d), k = iso(D); if (k < hj || oc.has(k)) continue; const l = ls.find(x => DIAS.indexOf(sem1(x.dia)) === D.getDay()); if (l) novas.push({ data: k, formato: 'Reel', linha: l.id, titulo: l.nome, temaId: '', quem: 'voce' }); else if (D.getDay() === 5) novas.push({ data: k, formato: 'Leitura', linha: '', titulo: 'Leitura', temaId: '', quem: 'voce' }); }
     if (!novas.length) return fala(ls.length ? 'As datas deste mês já estão abertas.' : 'Crie as linhas com dia fixo primeiro.', ls.length ? '' : 'bad'); certeza('Abrir datas do mês?', `Vou marcar ${novas.length} datas: o dia de cada linha e a leitura de sexta. O que já existe não muda.`, 'Abrir datas', async () => { const r = await Promise.allSettled(novas.map(p => Dados.grava('pecas', 'd' + p.data.replace(/-/g, '') + novoId(), p))), ok = r.filter(x => x.status === 'fulfilled').length; fala(ok === novas.length ? ok + ' datas abertas.' : `Abri ${ok} de ${novas.length}. Aperte de novo para completar.`, ok === novas.length ? 'ok' : 'bad'); }); },
   'rot-salva': id => { const [f, , v] = lerRot(Dados.peca(id)); return salva(f, 'roteiros', id, roda(id, v), 'Roteiro salvo.'); }, 'car-salva': id => { const [f, , v] = lerRot(Dados.peca(id)); return salva(f, 'roteiros', id, roda(id, v), 'Carrossel salvo.'); },
@@ -105,12 +106,14 @@ const A = {
   'ia-stories': (d, ped) => { const p = Dados.pecas().find(x => x.data >= d && Dados.tema(x.temaId)), t = p && Dados.tema(p.temaId); return escreve(async () => { const r = await Pedidos.stories(d, t ? { titulo: t.titulo, evidencia: t.evidencia, chamada: t.chamada } : 'livre, dentro da marca', ped); IA.esquece('s-' + d); mete('st-' + d, r); }, 'Stories escritos. Confira e salve.'); },
   'ia-car': (id, ped) => { const p = Dados.peca(id); return escreve(async () => { const r = await Pedidos.carrossel(p, Dados.tema(p.temaId), ped); IA.esquece('c-' + id); mete('car-' + id, r); }, 'Carrossel escrito. Confira e salve.'); }
 };
+Object.assign(A, AE);
 // Barra de comando: o que a tela aberta sabe fazer
 const PEDE = {
   0: ['Peça temas: o que vamos criar hoje?', t => A['ia-temas'](null, t)], A2: ['Peça: três versões da etapa atual', t => { const e = proxEtapa(); location.hash = 'A3-' + e.id; return A['ia-etapa'](e.id, t); }],
   A3: ['Peça: três versões mais diretas', t => A['ia-etapa'](UI.foco.id, t)], A5: ['Peça: uma mudança neste documento', t => A['ia-doc'](UI.foco.id, t)],
   B1: ['Peça: uma linha para provar confiança', t => A['ia-linhas'](null, t)], B2: ['Peça: três temas novos para quinta', t => A['ia-temas'](null, t)], B3: ['Peça: temas para as datas vazias', t => A['ia-temas'](null, t)],
-  B4: ['Peça: um começo mais rápido', t => UI.foco ? A['ia-rot'](UI.foco.id, t) : fala('Escolha uma peça com tema primeiro.', 'bad')], B5: ['Peça: stories sobre a dúvida do dia', t => A['ia-stories'](UI.dia || iso(new Date()), t)]
+  B4: ['Peça: um começo mais rápido', t => UI.foco ? A['ia-rot'](UI.foco.id, t) : fala('Escolha uma peça com tema primeiro.', 'bad')], B5: ['Peça: stories sobre a dúvida do dia', t => A['ia-stories'](UI.dia || iso(new Date()), t)],
+  D1: ['Peça: uma legenda mais curta', t => UI.foco ? A['ia-leg'](UI.foco.id, t) : fala('Escolha uma peça com roteiro primeiro.', 'bad')]
 };
 
 async function fotoParaBlob(f) { const u = URL.createObjectURL(f); try { const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = u; }); const k = Math.min(1, 1400 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(r, 'image/jpeg', .86)); } finally { URL.revokeObjectURL(u); } }
@@ -118,11 +121,14 @@ async function sobe(f) { fala('Enviando a foto…'); let as = null; try { as = a
 
 document.addEventListener('pointerdown', () => { apertado = true; }, true);
 ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, () => setTimeout(() => { apertado = false; solta(); }, 60), true));
+['pause', 'ended'].forEach(k => document.addEventListener(k, () => setTimeout(solta, 150), true));
 document.addEventListener('focusout', () => setTimeout(solta, 120));
-document.addEventListener('click', async e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; e.preventDefault(); const f = A[b.dataset.a]; if (!f || b.dataset.vai) return; b.dataset.vai = 1; try { await f(b.dataset.id); } catch (x) { console.error(x); fala('Algo deu errado aqui. Seu texto continua guardado.', 'bad'); } finally { delete b.dataset.vai; } });
+document.addEventListener('click', async e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; e.preventDefault(); const f = A[b.dataset.a]; if (!f || b.dataset.vai) return; b.dataset.vai = 1; try { await (f === A['mini-toca'] ? f(0, b) : f(b.dataset.id)); } catch (x) { console.error(x); fala('Algo deu errado aqui. Seu texto continua guardado.', 'bad'); } finally { delete b.dataset.vai; } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.r; if (!k) return; Rasc.poe(k, e.target.value); document.querySelectorAll('[data-ns]').forEach(n => { if (k.startsWith(n.dataset.ns)) n.hidden = false; }); });
 document.addEventListener('change', async e => {
   if (e.target.id === 'dia-stories' && e.target.value) { UI.dia = e.target.value; return pinta(true); }
+  if (e.target.dataset && e.target.dataset.parte && e.target.files.length) { const [id, k] = e.target.dataset.parte.split(':'), fs = [...e.target.files]; e.target.value = ''; return enviaPartes(id, k, fs); }
+  if (e.target.dataset && e.target.dataset.liga) { const [ac, id] = e.target.dataset.liga.split('|'); return A[ac](id, e.target.checked); }
   const f = e.target.files && e.target.files[0], et = e.target.dataset.img, cl = e.target.dataset.foto; if (!f || !(et || cl)) return; const cid = Dados.cid, id = await sobe(f); if (!id) return;
   if (cl) { await salva('', 'clientes', cl, Object.assign({}, Dados.clientes[cl], { foto: id }), 'Foto trocada.'); return; }
   const s = Dados.cid === cid ? Dados.etapa(et) : null; if (s) { await salva('', 'marca', et, Object.assign({ valores: {}, situacao: '' }, s, { imagens: (s.imagens || []).concat({ id, nome: f.name.replace(/\.\w+$/, '').slice(0, 40) }) }), 'Foto guardada.'); pinta(true); }

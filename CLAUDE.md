@@ -27,8 +27,22 @@ Português do Brasil, palavras simples, sem jargão.
 - O sistema não publica, não envia e não paga nada sozinho. A I.A. só escreve no clique, e a pessoa aprova.
 - Fato sem fonte vira "falta confirmar".
 
+### Créditos
+- Não gaste créditos do Higgsfield. O clone está em espera. Só volte a ele se o Henry pedir, com o preço antes e um sim para cada gasto.
+
+### Editar um vídeo
+Quando chegar um pedido copiado da tela Gravar ou Editar:
+1. Leia o registro `clientes/{cliente}/producoes/{peça}` e confira os arquivos do pedido. Ignore `extra0` a `extra2` no vídeo principal: cada um é um começo novo, para uma versão à parte.
+2. Baixe cada arquivo com `read_asset` em partes de 4194304 bytes (`byte_offset`), junte com `cat` e confira o sha256. Guarde na pasta temporária, com nomes em ordem: `01-gancho.mp4`, `02-conflito.mov`.
+3. Crie um ambiente Python com `faster-whisper` e baixe o modelo `Systran/faster-whisper-small` com `curl` em `huggingface.co/.../resolve/main/` (config.json, tokenizer.json, vocabulary.txt, model.bin).
+4. Rode `editar.py` com o roteiro aprovado em `--roteiro`. Para mudança pedida em um ponto, use `--cortes`, com os segundos do vídeo gravado, não do editado.
+5. Confira antes de devolver: quadros do vídeo, legenda igual ao que foi dito, boca e olhos livres, lista `trocas`. Corte que tira sentido volta.
+6. Envie com `upload_asset` e grave a versão nova no começo da lista `versoes`, com `ifVersion`: `{id, em, dur, bruto, cortes, legendas, nota}`. `em` é a hora em ISO com milissegundos e Z. Deixe `escolhida` vazia, para a versão nova valer. Não mexa em `aprovado`, `conf` nem `publicado`: o sim é só da pessoa.
+7. Avise que o vídeo está na tela Conferir.
+
 ## Onde está cada coisa
-- `sistema/`: o Sistema HZL de verdade (entrega 1, da marca ao roteiro), no visual Cinema. Página privada: https://claude.ai/artifact/68UDm6ZiUUhHVz5rG5rzgJ. `modelo.js` é o conteúdo igual para todos os clientes; `dados.js` salva; `ia.js` pede textos; `telas.js` e `app.js` montam as telas. Estúdio, aprovação e aquisição são as entregas 2 e 3. Ao atualizar a página, não envie `testes/`.
+- `sistema/`: o Sistema HZL de verdade (entregas 1 e 2, da marca ao vídeo aprovado), no visual Cinema. Página privada: https://claude.ai/artifact/68UDm6ZiUUhHVz5rG5rzgJ. `modelo.js` é o conteúdo igual para todos os clientes; `dados.js` salva; `ia.js` pede textos; `telas.js` e `app.js` montam as telas; `estudio.js` tem Estúdio e Aprovar (telas C e D). Aquisição é a entrega 3. Ao atualizar a página, não envie `testes/` nem `edicao/`.
+- `sistema/edicao/editar.py`: corta erros e pausas, põe legenda e ajusta o som. Nenhum vídeo entra no repositório.
 - `sistema/testes/testar.js`: teste com banco e I.A. simulados; rode com `node sistema/testes/testar.js` antes de atualizar a página.
 - `prototipo/esbocos.html`, `prototipo/img/` e `prototipo/gerar_fluxo.py`: esboços em cinza das telas e o script que monta a página "Protótipo" do quadro.
 - `prototipo/visual.html`, `novas.js`, `ideias.js` e `temas.css`: as 24 telas com visual, clicáveis, em 3 versões (Claro, Cinema, Neon). `fotografar.js` e `testar.js` conferem cada versão: `node fotografar.js cinema`.

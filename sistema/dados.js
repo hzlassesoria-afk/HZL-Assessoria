@@ -1,6 +1,13 @@
 // Banco da página. Um registro por item, sempre dentro do cliente: clientes/{id}/marca/{etapa}...
 // Rascunho: tudo o que é digitado fica guardado até o salvar dar certo.
-const LISTAS = ['marca', 'documentos', 'linhas', 'temas', 'pecas', 'roteiros', 'stories'];
+const LISTAS = ['marca', 'documentos', 'linhas', 'temas', 'pecas', 'roteiros', 'stories', 'producoes', 'clone'];
+// Passo em que a peça está: texto, cor, tela onde se resolve, nome do botão, coluna da fila.
+const PASSOS = {
+  leitura: ['leitura', ''], tema: ['vaga, falta tema', 'vz', 'B2', 'Achar tema'],
+  roteiro: ['falta roteiro', 'wt', 'B4', 'Escrever', 0], rever: ['roteiro para aprovar', 'sk', 'B4', 'Ler e aprovar', 0], gravar: ['para gravar', 'wt', 'C3', 'Gravar', 0],
+  editar: ['esperando edição', 'sk', 'C4', 'Pedir edição', 1], mudar: ['mudança pedida', 'wt', 'C4', 'Ver pedido', 2], conferir: ['para conferir', 'sk', 'D1', 'Conferir', 2],
+  publicar: ['aprovado, falta publicar', 'ok', 'D3', 'Publicar', 3], publicado: ['publicado', 'ok', 'D3', 'Ver', 3]
+};
 const Dados = {
   db: null, estado: 'carregando', aviso: '', cid: null, clientes: {}, pronto: {}, d: {}, soltas: [], fila: {}, ouvinte: () => {},
 
@@ -58,11 +65,33 @@ const Dados = {
   peca(id) { const t = id && (this.d.pecas || {})[id]; return t ? Object.assign({ id }, t) : null; },
   roteiro(id) { return (this.d.roteiros || {})[id] || null; },
   faltaNoTema(t) { return CINCO.filter(c => vazio(t[c[0]])).map(c => c[1].toLowerCase()); },
-  situacaoPeca(p) {
-    if (p.formato === 'Leitura') return ['leitura', ''];
-    if (!this.tema(p.temaId)) return ['vaga, falta tema', 'vz'];
-    const r = this.roteiro(p.id); if (!r) return ['falta roteiro', 'wt'];
-    return r.aprovado ? ['roteiro aprovado', 'ok'] : ['roteiro para aprovar', 'sk'];
+  producao(id) { return Object.assign({ partes: [], versoes: [], comentarios: [], conf: {} }, (this.d.producoes || {})[id] || {}); },
+  versao(id) { const x = this.producao(id); return x.versoes.find(v => v.id === x.escolhida) || x.versoes[0] || null; },
+  clone() { return Object.assign({ respostas: [] }, (this.d.clone || {}).atual || {}); },
+  cloneLiberado() { const c = this.clone(); return !!(c.autorizacao && c.video && c.respostas.filter(r => r.sim === true).length >= 2); },
+  // Um pedido de mudança se resolve quando aquilo que ele aponta é refeito depois dele.
+  abertos(id) {
+    const x = this.producao(id), r = this.roteiro(id) || {}, refeito = { roteiro: r.aprovado, edicao: (x.versoes[0] || {}).em, capa: (x.capa || {}).em };
+    return x.comentarios.filter(c => !c.feito && !(refeito[c.alvo] > c.em));
+  },
+  // O sim vale para este vídeo, este roteiro, esta legenda e esta capa. Mudou um deles, precisa de outro sim.
+  marcaDoSim(id) { const x = this.producao(id), r = this.roteiro(id) || {}; return JSON.stringify([(this.versao(id) || {}).id || '', r.em || '', x.legenda || '', (x.capa || {}).em || '', (this.peca(id) || {}).quem || 'voce']); },
+  liberada(id) { const x = this.producao(id), r = this.roteiro(id) || {}, p = this.peca(id) || {}; if (!r.aprovado) return false; return p.formato === 'Carrossel' || !!(x.aprovado && x.aprovado.marca === this.marcaDoSim(id) && !this.abertos(id).length); },
+  passo(p) {
+    if (p.formato === 'Leitura') return 'leitura';
+    const x = this.producao(p.id); if (x.publicado) return 'publicado';
+    if (!this.tema(p.temaId)) return 'tema';
+    const r = this.roteiro(p.id); if (!r) return 'roteiro'; if (!r.aprovado) return 'rever';
+    if (this.liberada(p.id)) return 'publicar';
+    if (!x.versoes.length) return x.partes.length ? 'editar' : 'gravar';
+    return this.abertos(p.id).some(c => c.alvo === 'edicao') ? 'mudar' : 'conferir';
+  },
+  situacaoPeca(p) { return PASSOS[this.passo(p)]; },
+  // Lê o registro na hora, muda e grava. Assim a página e a edição feita na conversa não se atropelam.
+  mexe(lista, id, faz, cid) {
+    cid = cid || this.cid; if (!this.db) return Promise.reject({ code: 'sem' }); if (!this.pronto[lista]) return Promise.reject({ code: 'espera' });
+    const cam = 'clientes/' + cid + '/' + lista + '/' + id;
+    return this.enfileira(cam, async () => { const s = await this.db.doc(cam).get(), v = s.exists ? JSON.parse(JSON.stringify(s.data())) : {}, n = faz(v) || v; return this.db.doc(cam).set(JSON.parse(JSON.stringify(n))); });
   },
   // Frases entre aspas do documento Proibido dizer
   barradas(texto) {

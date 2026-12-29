@@ -212,16 +212,8 @@ const SLIDES = [['capa', 'Capa'], ['historia', 'História'], ['identificacao', '
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
-// Telas das entregas 2 e 3: só o que vão fazer, sem número de exemplo.
+// Telas da entrega 3: só o que vão fazer, sem número de exemplo.
 const DEPOIS = {
-  C1: ['Estúdio', 'Estúdio', 'A fila do roteiro ao aprovado.', ['Peças por etapa: roteiro, gravado, editado, aprovado', 'Envio do vídeo gravado', 'Situação do clone']],
-  C2: ['Estúdio', 'Treino do clone', 'Três envios e um teste de reconhecimento.', ['Vídeo de treino, consentimento e áudio', 'Teste com três pessoas', 'O treino é feito na conversa, só com o seu sim para o gasto']],
-  C3: ['Estúdio', 'Gravar ou usar o clone', 'Quem aparece em cada peça.', ['Você: história, oferta e objeção', 'Clone: educativo e variações', 'Rótulo de I.A. sempre marcado']],
-  C4: ['Estúdio', 'Edição', 'O corte pronto, ao lado do seu melhor vídeo.', ['Versões do vídeo', 'O que foi cortado e por quê', 'A edição é feita na conversa']],
-  C5: ['Estúdio', 'Ganchos e capa', 'O mesmo vídeo com começos diferentes.', ['Três ganchos extras', 'Capas no padrão da marca']],
-  D1: ['Aprovar', 'Aprovar', 'Nada sai sem o seu sim.', ['A peça como vai aparecer', 'Conferência do revisor', 'Aprovar ou pedir mudança']],
-  D2: ['Aprovar', 'Pedir mudança', 'Marque o ponto e diga o que mudar.', ['Comentário no segundo exato', 'Versão nova ao lado da antiga']],
-  D3: ['Aprovar', 'Agendar', 'Data, legenda e palavra-chave.', ['Conferência final', 'Quem publica é você']],
   E1: ['Aquisição', 'Agentes', 'Quem está trabalhando em quê.', ['Atividade real de cada agente', 'O que o revisor devolveu']],
   E2: ['Aquisição', 'Anúncios', 'Quanto saiu e o que voltou.', ['Gasto por anúncio, da sua conta', 'Prévia de cada anúncio']],
   E3: ['Aquisição', 'Funil', 'Em que etapa as pessoas param.', ['Do vídeo ao contrato', 'Um número por etapa']],

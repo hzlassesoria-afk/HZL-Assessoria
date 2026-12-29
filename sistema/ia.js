@@ -78,6 +78,14 @@ const Pedidos = {
     return IA.pede('s-' + data, 'Stories', `Escreva 4 quadros de Stories que aquecem a conversa, na ordem atenção, interesse, desejo e ação. Até 14 palavras cada. O último traz enquete, caixinha ou palavra para responder.\nAssunto do dia: ${JSON.stringify(base)}${extra(pedido)}\nFormato: {"atencao":"","interesse":"","desejo":"","acao":""}`,
       r => pega(r, QUADROS.map(x => x[0])));
   },
+  legenda(p, r, agora, pedido) {
+    return IA.pede('l-' + p.id, 'Legenda', `Escreva a legenda do Instagram para este vídeo, já gravado. A primeira linha segura a leitura sozinha. Até 80 palavras, em linhas curtas, com um pedido só no fim, igual ao do roteiro. Sem hashtag.\nRoteiro aprovado: ${JSON.stringify(r)}\nLegenda atual, para melhorar se houver: ${JSON.stringify(agora)}${extra(pedido)}\nFormato: {"legenda":"texto com quebras de linha","palavra":"a palavra que a pessoa deve comentar, ou vazio"}`,
+      r => { const v = pega(r, ['legenda', 'palavra']); return v && v.legenda ? v : null; });
+  },
+  revisor(p, material) {
+    return IA.pede('v-' + p.id, 'Revisor', `Confira esta peça antes de sair. Aponte só problema real, citando o trecho exato: fala que não soa como o guia de voz, promessa, fato ou número sem fonte nos dados, mais de um pedido, diferença entre o que foi dito e o roteiro. Não elogie. Se não houver problema, devolva a lista vazia.\nPeça: ${JSON.stringify(material)}\nFormato: {"pontos":[{"trecho":"","problema":"uma frase"}]}`,
+      r => r && Array.isArray(r.pontos) ? { pontos: r.pontos.map(x => pega(x, ['trecho', 'problema'])).filter(Boolean).slice(0, 8) } : null);
+  },
   carrossel(p, t, pedido) {
     return IA.pede('c-' + p.id, 'Carrossel', `Escreva um carrossel de 4 telas: capa, história, identificação e pedido. Até 25 palavras por tela.\nTema: ${JSON.stringify({ titulo: t.titulo, publico: t.publico, situacao: t.situacao, evidencia: t.evidencia, gancho: t.gancho, chamada: t.chamada })}${extra(pedido)}\nFormato: {"capa":"","historia":"","identificacao":"","pedido":""}`,
       r => pega(r, SLIDES.map(x => x[0])));

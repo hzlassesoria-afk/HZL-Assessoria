@@ -12,7 +12,9 @@
     : /6 temas novos/.test(p) ? { temas: [{ titulo: 'Tema da I.A.', linha: 'Linha Um', publico: 'dono de clínica', situacao: 'no fim do dia', evidencia: 'falta confirmar: contagem', gancho: 'Você contou?', chamada: 'Comente CONTA' }] }
     : /roteiro de um/.test(p) ? { gancho: 'Gancho novo', tela: 'Caderno', conflito: 'Jeito errado', virada: 'Jeito certo', moral: 'Moral', pedido: 'Comente', extras: ['a?', 'b', 'c'] }
     : /3 ganchos bem/.test(p) ? { extras: ['x1', 'x2', 'x3'] } : /4 quadros/.test(p) ? { atencao: 'A', interesse: 'I', desejo: 'D', acao: 'Responda' } : /3 linhas/.test(p) ? { linhas: [{ nome: 'Linha IA', dia: 'quinta-feira', descricao: 'x', prova: 'confiança' }] }
-    : /carrossel de 4/.test(p) ? { capa: 'C', historia: 'H', identificacao: 'I', pedido: 'P' } : { texto: 'doc novo' };
+    : /legenda do Instagram/.test(p) ? { legenda: 'Só 2 de 52 contam.\nComente COLUNA.', palavra: 'COLUNA' } : /Confira esta peça/.test(p) ? { pontos: [{ trecho: 'x', problema: 'soa <b>genérico</b>' }] } : /carrossel de 4/.test(p) ? { capa: 'C', historia: 'H', identificacao: 'I', pedido: 'P' } : { texto: 'doc novo' };
   const sample = () => {}; sample.json = (p, o) => new Promise((ok, no) => { S.pedidos.push(p); if (o.signal) o.signal.addEventListener('abort', () => no({ code: 'cancelled' })); if (S.ia === 'lenta') return; setTimeout(() => S.ia === 'ok' ? ok(RESP(p)) : S.ia === 'torta' ? ok({ nada: 1 }) : no({ code: S.ia }), 40); });
-  window.claude = { use: async n => S.nulo ? null : n === 'db' ? db : n === 'sample' ? sample : null };
+  const assets = { upload: b => new Promise((ok, no) => { S.envios = (S.envios || []).concat([[b.type, b.size]]); setTimeout(() => S.falhaEnvio ? no({ code: 'internal' }) : ok({ id: 'vid' + S.envios.length, url: '/_blob/vid' + S.envios.length, sizeBytes: b.size }), 40); }), delete: async id => { S.apagados = (S.apagados || []).concat(id); } };
+  const downloads = { save: async o => { S.baixados = (S.baixados || []).concat([[o.filename, o.data.size]]); } };
+  window.claude = { use: async n => S.nulo ? null : n === 'db' ? db : n === 'sample' ? sample : n === 'assets' ? assets : n === 'downloads' ? downloads : null };
 })();
