@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura de receita da oferta</title>
+<meta name="claude:search" content="Arquitetura de receita de uma assessoria para clínicas de transplante capilar. Compara quatro ofertas e simula a oferta completa, com anúncio incluso no contrato de 6 meses, em três cenários: quanto o médico e a assessoria ganham. Tem campos editáveis para preço, percentual, verba e custos. Página em tons de creme e marrom.">
+<style>
+  /* Coluna única de 1080px: ofertas, simulador e riscos. Tokens do guia de marca do repositório. */
+  :root {
+    --bg: #fbf6ea; --surface: #f1e7cf; --surface-2: #e9dcbd; --ink: #3b2414; --ink-soft: #7a6350; --line: #c9b693;
+    --marca: #4a2e1b; --demanda: #c2447a; --receita: #23756e; --on-dark: #fbf6ea;
+    --ok: #2c6e49; --warn: #8f5a0a; --bad: #a8321f; --ok-bg: #d5ead9; --warn-bg: #f6e2b8; --bad-bg: #f5d2c9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+      --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+      --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f130b; --surface: #2e1d12; --surface-2: #3a2617; --ink: #f3e9d2; --ink-soft: #b9a68c; --line: #5b4330;
+    --marca: #b98558; --demanda: #e46fa0; --receita: #3fb0a6; --on-dark: #1f130b;
+    --ok: #7fd09f; --warn: #e6b55c; --bad: #f08c7c; --ok-bg: #1d3a2a; --warn-bg: #43300f; --bad-bg: #4a211a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 6px 0 10px; text-wrap: balance; }
+  h2 { font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--ink-soft); max-width: 68ch; margin: 0; }
+  a { color: var(--receita); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--demanda); outline-offset: 2px; }
+  section { padding: 40px 0 4px; }
+  .sub { color: var(--ink-soft); font-size: 14px; }
+  .note { font-size: 14px; color: var(--ink-soft); margin: 10px 2px 0; max-width: 78ch; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 16px; }
+  .card { background: var(--surface); border-radius: 16px; padding: 18px; min-width: 0; border-top: 5px solid var(--marca); }
+  .card.demanda { border-top-color: var(--demanda); }
+  .card.receita { border-top-color: var(--receita); }
+  .card ul { padding-left: 20px; margin: 6px 0 0; }
+  .card li { margin: 4px 0; }
+  .veredito { margin: 18px 0 0; background: var(--marca); color: var(--on-dark); border-radius: 16px; padding: 20px 22px; font-size: clamp(17px, 2.4vw, 21px); font-weight: 600; line-height: 1.4; }
+  .scroll { overflow-x: auto; margin-top: 14px; border-radius: 14px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sep th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .campos { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 14px; }
+  .campos label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14.5px; }
+  input { font: inherit; font-variant-numeric: tabular-nums; width: 100px; text-align: right; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); flex: none; }
+  input:focus { outline: 2px solid var(--demanda); }
+  #funil input { width: 72px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  button:hover { background: var(--surface-2); }
+  footer { padding: 36px 0 60px; color: var(--ink-soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Vertical de transplante capilar · 29 de dezembro de 2026</div>
+  <h1>Arquitetura de receita da oferta</h1>
+  <p class="lead">Um método, Agenda Própria, em quatro profundidades. Em todas, a chave fica com o médico: conta de anúncio, lista de pacientes e roteiros no nome dele.</p>
+</header>
+
+<section id="ofertas">
+  <h2>As quatro ofertas</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Oferta</th><th>Quem faz</th><th>Anúncio</th><th class="n">Preço de teste, 6 meses</th><th>Para quem</th></tr></thead>
+      <tbody>
+        <tr><th>1 · Completa<br><span class="sub">a principal</span></th><td>Vocês: marca, conteúdo, anúncio, SDR e agendamento</td><td>Incluso no preço</td><td class="n">R$ 150.000 fixo<br><span class="sub">ou R$ 90.000 + 10%</span></td><td>Clínica que já opera e quer só operar</td></tr>
+        <tr><th>2 · Junto</th><td>Vocês e o time dele: atendem o paciente juntos, a inteligência fica na clínica</td><td>Pago pelo médico</td><td class="n">R$ 60.000 fundador<br><span class="sub">R$ 90.000 tabela</span></td><td>Clínica com alguém para contratar</td></tr>
+        <tr><th>3 · Guiada</th><td>Ele faz, com a sua consultoria: marca, cobrança do time, processo</td><td>Pago pelo médico</td><td class="n">R$ 24.000<br><span class="sub">R$ 4.000 por mês</span></td><td>Dono que quer pôr a mão na massa</td></tr>
+        <tr><th>4 · Curso</th><td>Ele faz sozinho</td><td>Pago pelo médico</td><td class="n">R$ 2.000 a 3.000</td><td>Quem ainda não cabe nas outras</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Os preços das ofertas 3 e 4 são sugestão minha, sem teste nem pesquisa. O curso faz mais sentido depois de ter um caso aplicado. A SDR atende no máximo 3 clínicas, então a oferta 1 cresce de três em três.</p>
+</section>
+
+<section id="conta">
+  <h2>Oferta 1: vale a pena?</h2>
+  <p class="lead">Altere qualquer campo. O padrão é o seu exemplo: R$ 150.000 em 6 meses, anúncio mínimo de R$ 5.000 por mês.</p>
+  <div class="botoes">
+    <button type="button" data-preset="25000,0">Só fixo · R$ 150 mil</button>
+    <button type="button" data-preset="15000,10">R$ 90 mil + 10% do faturamento</button>
+    <button type="button" id="reset">Voltar ao padrão</button>
+  </div>
+  <div class="campos" id="campos"></div>
+  <p class="veredito" id="veredito" role="status"></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Em 6 meses</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th></tr></thead>
+      <tbody id="saida"></tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:22px">Funil de cada cenário</h3>
+  <div class="scroll">
+    <table id="funil">
+      <thead><tr><th>Premissa</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th></tr></thead>
+      <tbody id="funil-body"></tbody>
+    </table>
+  </div>
+  <p class="note">Funil e margem são as premissas de clínica estabelecida do estudo de preço, não dados de campanha sua. Entrega por clínica (SDR dividida por três, conteúdo, gestão e ferramentas) e imposto são estimativas minhas.</p>
+</section>
+
+<section id="cuidado">
+  <h2>Antes de vender a oferta 1</h2>
+  <div class="grid">
+    <div class="card demanda">
+      <h3>Ética</h3>
+      <ul>
+        <li>Bancar o anúncio e receber percentual do faturamento é a forma mais exposta ao art. 59 do Código de Ética Médica (remuneração por paciente). Leve a um advogado de direito médico antes.</li>
+        <li>A publicidade é responsabilidade do médico. A conta de anúncio fica no nome dele, mesmo que você pague.</li>
+        <li>Publicidade de transplante só para dermatologista ou cirurgião plástico com RQE.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Caixa</h3>
+      <ul>
+        <li>Você põe o anúncio na frente. Cobre a mensalidade adiantada.</li>
+        <li>No percentual, combine em contrato um relatório mensal de cirurgias fechadas, conferido pela clínica.</li>
+      </ul>
+    </div>
+    <div class="card receita">
+      <h3>O que ainda não se sabe</h3>
+      <ul>
+        <li>Se um médico paga R$ 25.000 por mês sem um caso seu para olhar. As páginas de agências que li citam de R$ 3 a 10 mil.</li>
+        <li>O custo real da entrega. Meça no primeiro cliente e troque o campo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Documento interno. Premissas de funil e fontes no <a href="https://claude.ai/artifact/GvUqTr89apB6zGNRLXiGYy">estudo de preço</a>; a marca e os roteiros no <a href="https://claude.ai/artifact/3HyV3VCixHYQw5VNMtEnRq">brandbook</a>.</footer>
+
+</div>
+<script>
+const MESES = 6;
+const DEF = { fixo: 25000, perc: 0, verba: 5000, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
+  cen: { pes: { cpl: 70, ag: 15, comp: 60, fech: 15 }, med: { cpl: 45, ag: 22, comp: 70, fech: 25 }, oti: { cpl: 30, ag: 28, comp: 75, fech: 30 } } };
+const CENS = ['pes', 'med', 'oti'];
+const CAMPOS = [['fixo', 'Preço fixo por mês (R$)'], ['perc', 'Percentual sobre o faturamento (%)'], ['verba', 'Anúncio por mês, pago por vocês (R$)'], ['custo', 'Entrega por clínica por mês (R$)'],
+  ['imposto', 'Imposto sobre a receita (%)'], ['meta', 'Meta de retorno (vezes)'], ['ticket', 'Ticket da cirurgia (R$)'], ['margem', 'Margem por cirurgia (%)'], ['cap', 'Teto de cirurgias por mês'], ['porsdr', 'Clínicas por SDR']];
+const FUNIL = [['cpl', 'Custo por contato (R$)'], ['ag', 'Contatos que agendam (%)'], ['comp', 'Agendados que comparecem (%)'], ['fech', 'Avaliações que viram cirurgia (%)']];
+const clone = o => JSON.parse(JSON.stringify(o));
+let S = clone(DEF);
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const brl = v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf0.format(Math.abs(Math.round(v)));
+const vezes = v => nf1.format(v) + '×';
+const selo = v => `<span class="pill ${v >= S.meta ? 'ok' : v >= S.meta / 2 ? 'warn' : 'bad'}">${vezes(v)}</span>`;
+const porReal = c => (c.cpl > 0 ? 1 / c.cpl : 0) * c.ag / 100 * c.comp / 100 * c.fech / 100 * S.ticket;
+function calc(c) {
+  const cirMes = Math.min(S.verba * porReal(c) / S.ticket, S.cap);
+  const cir = cirMes * MESES, fat = cir * S.ticket, anuncio = S.verba * MESES;
+  const pago = S.fixo * MESES + fat * S.perc / 100;
+  const custo = anuncio + S.custo * MESES + pago * S.imposto / 100;
+  const margem = fat * S.margem / 100;
+  return { cir, fat, pago, custo, sobra: pago - custo, medico: margem - pago,
+    retFat: pago ? fat / pago : 0, retMargem: pago ? margem / pago : 0, retTotal: custo ? pago / custo : 0, retAd: anuncio ? pago / anuncio : 0 };
+}
+function render() {
+  const R = CENS.map(k => calc(S.cen[k]));
+  const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${R.map(r => `<td class="n">${f(r)}</td>`).join('')}</tr>`;
+  const sep = nome => `<tr class="sep"><th colspan="4">${nome}</th></tr>`;
+  const n = S.porsdr;
+  document.getElementById('saida').innerHTML =
+    sep('O médico') +
+    linha('Cirurgias', r => nf1.format(r.cir)) + linha('Faturamento', r => brl(r.fat)) + linha('Paga a vocês', r => brl(r.pago)) +
+    linha('Sobra (margem menos o que paga)', r => brl(r.medico)) + linha('Retorno no faturamento', r => selo(r.retFat)) + linha('Retorno na margem', r => selo(r.retMargem)) +
+    sep('Vocês') +
+    linha('Anúncio, entrega e imposto', r => brl(r.custo)) + linha('Sobra', r => brl(r.sobra)) + linha('Retorno sobre todo o custo', r => selo(r.retTotal)) + linha('Retorno sobre o anúncio', r => selo(r.retAd)) +
+    sep(`Uma SDR com ${nf0.format(n)} clínicas`) +
+    linha('Receita', r => brl(r.pago * n)) + linha('Sobra', r => brl(r.sobra * n)) + linha('Sobra por mês', r => brl(r.sobra * n / MESES));
+  const med = R[1], precisa = S.meta * S.meta, tem = porReal(S.cen.med);
+  const den = 1 - S.meta * S.imposto / 100;
+  const semImposto = S.meta * (S.verba + S.custo) * MESES;
+  const total = den > 0 ? `Para vocês terem ${nf0.format(S.meta)}× sobre todo o custo, o preço seria ${brl(semImposto / den)} em 6 meses.`
+    : `Com ${nf0.format(S.imposto)}% de imposto, nenhum preço dá a vocês ${nf0.format(S.meta)}× sobre todo o custo.`;
+  const frase = [
+    `No cenário médio, o médico tem ${vezes(med.retFat)} no faturamento e vocês ${vezes(med.retTotal)} sobre todo o custo (${vezes(med.retAd)} sobre o anúncio).`,
+    `Para ele ter ${nf0.format(S.meta)}× e vocês ${nf0.format(S.meta)}× sobre o anúncio, cada R$ 1 anunciado precisa virar ${brl(precisa)} em cirurgia: nas premissas vira ${brl(tem)}.`,
+    total];
+  document.getElementById('veredito').textContent = frase.join(' ');
+}
+function campos() {
+  document.getElementById('campos').innerHTML = CAMPOS.map(([k, l]) => `<label for="c-${k}">${l}<input type="number" id="c-${k}" data-k="${k}" min="0" value="${S[k]}" inputmode="decimal"></label>`).join('');
+  document.getElementById('funil-body').innerHTML = FUNIL.map(([k, l]) => `<tr><th scope="row">${l}</th>` + CENS.map(c => `<td class="n"><input type="number" id="f-${c}-${k}" data-k="${k}" data-c="${c}" min="0" value="${S.cen[c][k]}" aria-label="${l}, ${c === 'pes' ? 'pessimista' : c === 'med' ? 'médio' : 'otimista'}" inputmode="decimal"></td>`).join('') + '</tr>').join('');
+}
+function start(saved) {
+  if (saved && saved.cen) {
+    for (const [k] of CAMPOS) if (Number.isFinite(saved[k])) S[k] = saved[k];
+    for (const c of CENS) for (const [k] of FUNIL) if (saved.cen[c] && Number.isFinite(saved.cen[c][k])) S.cen[c][k] = saved.cen[c][k];
+  }
+  document.addEventListener('input', e => {
+    const { k, c } = e.target.dataset;
+    if (!k) return;
+    const v = parseFloat(e.target.value);
+    (c ? S.cen[c] : S)[k] = Number.isFinite(v) && v >= 0 ? v : 0;
+    render();
+  });
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    [S.fixo, S.perc] = b.dataset.preset.split(',').map(Number); campos(); render();
+  }));
+  document.getElementById('reset').addEventListener('click', () => { S = clone(DEF); campos(); render(); });
+  campos(); render();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>

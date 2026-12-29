@@ -210,6 +210,7 @@
 
 <section id="resposta">
   <h2>Resposta direta</h2>
+  <p class="note"><b>Valem para o modelo em que o médico paga o anúncio.</b> Para a oferta completa, com o anúncio incluso, veja <a href="https://claude.ai/artifact/XgmKNDLxJ35ya2s1cQRLTs">Arquitetura de receita</a>.</p>
   <p class="lead">A recomendação é cobrar um fixo mensal, com o anúncio pago pelo médico direto à Meta e contrato de 6 meses. O fixo não depende de paciente, o que afasta a leitura de pagamento por paciente do Código de Ética Médica, e dispensa provar qual cirurgia veio do anúncio. Os valores abaixo saem da calculadora e mudam junto com ela.</p>
   <div class="grid two">
     <div class="card">
@@ -440,7 +441,7 @@
   <div class="legend"><span><i class="s-midia"></i>Anúncios</span><span><i class="s-fee"></i>Fee da HZL</span><span><i class="s-sobra"></i>Sobra para o médico</span></div>
   <h4>Premissas do perfil</h4>
   <div class="perfil-in" id="perfil-in"></div>
-  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada, com o mesmo valor nos três cenários de cada perfil (R$ 16 mil e R$ 22 mil) para que só o funil mude. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico <span data-b="alvo|int"></span> vezes o que ele gasta com marketing.</p>
+  <p class="note"><b>De onde vêm as premissas.</b> Custo por lead: benchmarks de R$ 20 a 120 para clínicas no Meta. Fechamento: a promessa de um concorrente (20 a 60 avaliações para 4 a 12 cirurgias) implica cerca de 20%. Ticket: faixa de preço publicada, com o mesmo valor nos três cenários de cada perfil (R$ 16 mil e R$ 22 mil) para que só o funil mude. Agendamento, comparecimento, margem por cirurgia e custo de servir são premissas minhas, sem fonte pública. O custo de servir foi estimado quando a HZL fazia a pré-venda; no método atual o comercial é contratado pela clínica, e o salário dele não está descontado do retorno do médico. O teto de fee é o valor em que a margem das cirurgias ainda devolve ao médico <span data-b="alvo|int"></span> vezes o que ele gasta com marketing.</p>
 </section>
 
 <section id="modelos">
@@ -474,13 +475,14 @@
   <h2>Oferta sugerida</h2>
   <div class="grid">
     <div class="card">
-      <h3>O que entra</h3>
+      <h3>O que entra: Método Agenda Própria</h3>
       <ul class="tight">
-        <li>Posicionamento e marca pessoal do médico: promessa, formato de conteúdo e roteiros.</li>
-        <li>Anúncios com destino certo: WhatsApp ou avaliação, não o perfil.</li>
-        <li>Pré-venda: qualificação do lead, agendamento e confirmação da avaliação.</li>
-        <li>Tricologia clínica como produto de entrada quando o médico oferece.</li>
-        <li>Medição até a cirurgia, com relatório semanal por etapa do funil.</li>
+        <li>Marca pessoal do médico: promessa, formato de conteúdo e roteiros.</li>
+        <li>Seleção e treino do comercial, contratado pela clínica.</li>
+        <li>Processos por escrito: atendimento, metas e comissão.</li>
+        <li>Canais: Perfil da Empresa no Google, busca, YouTube, Instagram e anúncio com destino certo.</li>
+        <li>Experiência na clínica e pós-operatório.</li>
+        <li>Medição até a cirurgia e passagem de tudo para a clínica no sexto mês.</li>
       </ul>
     </div>
     <div class="card demanda">
