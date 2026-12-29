@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Esboços do Sistema HZL</title>
+<style>
+/* Esboço em cinza: decide tela e caminho. Sem cor, sem foto, sem acabamento. */
+*{box-sizing:border-box}
+body{margin:0;background:#bbb;font-family:"Helvetica Neue",Arial,sans-serif;color:#222;display:flex;flex-wrap:wrap;gap:10px;padding:10px}
+.s{width:640px;height:400px;background:#fff;border:2px solid #333;border-radius:8px;display:grid;grid-template-columns:104px 1fr;grid-template-rows:34px 1fr;overflow:hidden;position:relative}
+.top{grid-column:1/3;border-bottom:2px solid #333;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:13px;font-weight:700;background:#eee}
+.top .id{background:#333;color:#fff;border-radius:4px;padding:1px 7px;font-size:12px}
+.top .cl{margin-left:auto;font-weight:500;font-size:11px;border:1px solid #888;border-radius:4px;padding:2px 6px;background:#fff}
+.nav{border-right:2px solid #333;padding:8px 6px;display:flex;flex-direction:column;gap:4px;background:#f4f4f4;font-size:11px}
+.nav div{padding:4px 6px;border-radius:4px;color:#555}
+.nav .on{background:#333;color:#fff;font-weight:700}
+.bd{padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.r{display:flex;gap:8px;flex:1;min-height:0}
+.c{flex:1;border:1.5px solid #777;border-radius:6px;padding:7px;display:flex;flex-direction:column;gap:5px;min-width:0;background:#fafafa;position:relative}
+.c > b{font-size:12px}
+.c small{font-size:10.5px;color:#555;line-height:1.25}
+.ln{height:6px;border-radius:3px;background:#ccc}.ln.a{width:70%}.ln.b{width:45%}
+.x{flex:1;min-height:26px;border:1.5px solid #999;border-radius:4px;background:linear-gradient(to top right,transparent calc(50% - 1px),#aaa,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#aaa,transparent calc(50% + 1px)),#e9e9e9;display:grid;place-items:center;font-size:10px;color:#444}
+.x span{background:#e9e9e9;padding:0 4px}
+.ph{width:62px;flex:none;align-self:center;aspect-ratio:9/16;border:2px solid #333;border-radius:8px;background:#ddd;display:grid;place-items:center;font-size:9.5px;text-align:center;color:#333;padding:3px}
+.it{display:flex;align-items:center;gap:6px;font-size:11px;border:1px solid #bbb;border-radius:4px;padding:3px 6px;background:#fff}
+.it i{width:11px;height:11px;border:1.5px solid #555;border-radius:3px;flex:none}
+.it.ok i{background:#555}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chips span{font-size:10px;border:1px solid #888;border-radius:99px;padding:1px 7px;background:#fff}
+.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border:2px solid #222;border-radius:5px;padding:3px 8px;background:#222;color:#fff;white-space:nowrap}
+.btn u{text-decoration:none;background:#fff;color:#222;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;font-size:10px}
+.btn.g{background:#fff;color:#222}.btn.g u{background:#222;color:#fff}
+.bts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}.bts .btn{margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex:1}.cal i{border:1px solid #bbb;border-radius:2px;background:#fff;min-height:14px}.cal i.p{background:#777}.cal i.q{background:#bbb}
+.bar{display:grid;grid-template-columns:96px 1fr 26px;gap:5px;align-items:center;font-size:10px}.bar div{height:10px;background:#777;border-radius:2px}
+.tl{display:grid;grid-template-columns:52px 1fr;gap:5px;align-items:center;font-size:10px}.tl div{height:13px;border:1px solid #999;border-radius:3px;background:repeating-linear-gradient(90deg,#999 0 22%,#fff 22% 26%)}
+.kan{display:flex;gap:5px;flex:1}.kan div{flex:1;border:1px dashed #888;border-radius:4px;padding:4px;font-size:10px;display:flex;flex-direction:column;gap:3px}.kan div i{height:16px;border:1px solid #999;border-radius:3px;background:#fff}
+svg{flex:1;min-height:0;width:100%}
+.fld{border:1.5px solid #888;border-radius:4px;background:#fff;font-size:10.5px;color:#777;padding:4px 6px;min-height:22px}
+</style></head><body><script>
+var NAV=['Hoje','Marca','Mês','Estúdio','Aprovar','Aquisição'];
+var L=function(n){var s='';for(var i=0;i<n;i++)s+='<div class="ln '+['','a','b'][i%3]+'"></div>';return s;};
+var X=function(t){return '<div class="x"><span>'+t+'</span></div>';};
+var IT=function(a,ok){return a.map(function(t){return '<div class="it'+(ok?' ok':'')+'"><i></i>'+t+'</div>';}).join('');};
+var CH=function(a){return '<div class="chips">'+a.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>';};
+var PH=function(t){return '<div class="ph">'+t+'</div>';};
+var B=function(n,l,to,g){return '<span class="btn'+(g?' g':'')+'" data-n="'+n+'" data-to="'+to+'" data-l="'+l+'"><u>'+n+'</u>'+l+'</span>';};
+var C=function(t,inner,sm){return '<div class="c"'+(sm?' style="flex:'+sm+'"':'')+'><b>'+t+'</b>'+inner+'</div>';};
+var R=function(){return '<div class="r">'+[].slice.call(arguments).join('')+'</div>';};
+var CAL=function(){var s='<div class="cal">';for(var i=0;i<35;i++)s+='<i class="'+([8,10,15,17,22,24,29,31].indexOf(i)>=0?'p':[11,18,25,32].indexOf(i)>=0?'q':'')+'"></i>';return s+'</div>';};
+var BAR=function(a){return a.map(function(x){return '<div class="bar"><span>'+x[0]+'</span><div style="width:'+x[1]+'%"></div><b>'+x[2]+'</b></div>';}).join('');};
+var NODES='<svg viewBox="0 0 300 130"><g fill="none" stroke="#888"><path d="M60 25H120M60 65H120M60 105H120M180 25L225 65M180 65H225M180 105L225 65M265 65H290"/></g><g fill="#fff" stroke="#333" stroke-width="1.5"><rect x="5" y="14" width="55" height="22" rx="4"/><rect x="5" y="54" width="55" height="22" rx="4"/><rect x="5" y="94" width="55" height="22" rx="4"/><rect x="120" y="14" width="60" height="22" rx="4"/><rect x="120" y="54" width="60" height="22" rx="4"/><rect x="120" y="94" width="60" height="22" rx="4"/><rect x="225" y="52" width="42" height="26" rx="4" fill="#ddd"/></g><g font-size="8" text-anchor="middle" fill="#222"><text x="32" y="28">Cérebro</text><text x="32" y="68">Marca</text><text x="32" y="108">Números</text><text x="150" y="28">Reels</text><text x="150" y="68">Anúncios</text><text x="150" y="108">Carrossel</text><text x="246" y="68">Revisor</text></g></svg>';
+var CHART='<svg viewBox="0 0 200 80"><g fill="#bbb"><rect x="10" y="55" width="20" height="20"/><rect x="40" y="48" width="20" height="27"/><rect x="100" y="52" width="20" height="23"/><rect x="130" y="58" width="20" height="17"/><rect x="160" y="45" width="20" height="30"/></g><rect x="70" y="8" width="20" height="67" fill="#444"/><path d="M5 75H195" stroke="#333"/><text x="80" y="6" font-size="7" text-anchor="middle">fora da curva</text></svg>';
+var S=[
+['0','Hoje',0,'Hoje: o que precisa de você',
+ R(C('Precisa de você hoje',IT(['2 peças para aprovar','Gravar 2 Reels (bloco de terça)','3 conversas esperando no direct'])+'<div class="bts">'+B(1,'Aprovar','D1')+B(2,'Abrir estúdio','C1',1)+B(3,'Ver leads','E4',1)+'</div>',1.6),
+   C('Esta semana',CAL()+B(4,'Ver calendário','B3',1)))+
+ R(C('Meta','<small>0 de 2 contratos</small>'+L(1)),C('Clientes','<small>trocar de conta ou começar um novo</small>'+B(5,'Clientes','A1',1)),C('Agentes','<small>todos funcionando</small>'+B(6,'Ver agentes','E1',1)))],
+['A1','Marca',1,'Clientes',
+ R(C('Henry Zago','<small>marca pronta · janeiro planejado</small>'+L(2)),C('Cliente 2','<small>setup em andamento</small>'+L(2)),C('+ Novo cliente',X('nome, nicho, perfil')+B(1,'Começar setup','A2')))+
+ R(C('O que muda de um cliente para outro','<small>só a marca (jornada A) e a lista do que é proibido dizer no nicho</small>'+L(2)))],
+['A2','Marca',1,'Setup da marca: 5 fases',
+ R(C('Fases do método',BAR([['1 Diagnóstico',100,'✓'],['2 Estratégia',70,''],['3 Identidade',40,''],['4 Distribuição',10,''],['5 Governança',0,'']])+'<div class="bts">'+B(1,'Continuar etapa','A3')+B(2,'Ver parede da marca','A4',1)+'</div>',1.7),
+   C('Etapa atual','<small>2.3 Prometa</small>'+L(3)+'<small>cada etapa tem pergunta, exemplo e prévia</small>'))],
+['A3','Marca',1,'Etapa aberta: 2.3 Prometa',
+ R(C('Pergunta','<small>O que você constrói, e para quem?</small><div class="fld">eu construo (resultado) para (público)</div>'+L(2)+B(1,'Salvar e avançar','A4')),
+   C('Exemplo prático','<small>da Tay, do curso e do cliente</small>'+L(4)),
+   C('Prévia',X('como fica na bio e no post')))],
+['A4','Marca',1,'Parede da marca',
+ R(C('Promessa',L(2),1.4),C('Duas palavras',L(1)),C('Inimigo',L(2)))+
+ R(C('Paleta',X('cores')),C('Uniforme',X('looks')),C('Cenário',X('mesa, luz')),C('Voz','<small>tom e bordão</small>'+L(1)+B(1,'Enviar ao cérebro','A5'),1.5))],
+['A5','Marca',1,'Cérebro: documentos',
+ R(C('Documentos em roda',NODES,1.5),C('Documento aberto','<small>Termo de clone de I.A.</small>'+L(4)+CH(['precisa de advogado'])+B(1,'Planejar o mês','B1')))],
+['B1','Mês',2,'Linha editorial',
+ R(C('Linha 1','<small>nome · dia fixo · atributo que prova</small>'+L(2)),C('Linha 2','<small>nome · dia fixo · atributo que prova</small>'+L(2)),C('Stories','<small>todo dia, 10 a 15 min</small>'+L(2)))+
+ R(C('Regra','<small>até 3 linhas; cada uma prova um atributo da marca</small>'+B(1,'Buscar temas','B2')))],
+['B2','Mês',2,'Temas: posts fora da curva',
+ R(C('5 contas para estudar',IT(['do seu tamanho','do seu tamanho','um pouco maior','um pouco maior','outro nicho'])),
+   C('O que passou da média',CHART,1.3),
+   C('Temas escolhidos',IT(['tema + motivo','tema + motivo','dúvida do direct'],1)+B(1,'Levar ao calendário','B3')))],
+['B3','Mês',2,'Calendário do mês',
+ R(C('Janeiro de 2027',CAL()+CH(['Reel','Carrossel','Leitura']),1.7),
+   C('Peça do dia','<small>terça, 05/01 · Reel</small>'+L(3)+'<div class="bts">'+B(1,'Abrir roteiro','B4')+B(2,'Stories e carrossel','B5',1)+'</div>'))],
+['B4','Mês',2,'Roteiro aberto',
+ R(C('Roteiro',IT(['Gancho: visual, falado, escrito','Conflito: o jeito errado','Virada: o jeito certo','Moral','Um pedido só'])+CH(['gancho 2','gancho 3','gancho 4']),1.7),
+   C('Prévia',PH('gancho na tela')+CH(['você grava','clone: variações'])+B(1,'Enviar para produção','C1')))],
+['B5','Mês',2,'Stories e carrossel',
+ R(C('Stories do dia',R(X('atenção'),X('interesse'),X('desejo'),X('ação'))),C('Carrossel',R(X('capa'),X('história'),X('pedido'))))+
+ R(C('Regra','<small>o melhor Reel do mês vira carrossel no mês seguinte</small>'+B(1,'Voltar ao calendário','B3',1)))],
+['C1','Estúdio',3,'Estúdio: fila de peças',
+ R(C('Fila','<div class="kan"><div>Roteiro<i></i><i></i></div><div>Gravado<i></i></div><div>Editado<i></i><i></i></div><div>Aprovado<i></i></div></div>',2),
+   C('Clone','<small>kit de preparação: 3 envios</small>'+L(2)+'<div class="bts">'+B(1,'Treinar clone','C2')+B(2,'Enviar gravação','C3',1)+'</div>'))],
+['C2','Estúdio',3,'Treino do clone',
+ R(C('1 Vídeo de treino',X('2 a 5 min')),C('2 Consentimento',X('vídeo')),C('3 Áudio da voz',X('30 min ou mais')))+
+ R(C('Teste de reconhecimento',IT(['Pessoa 1','Pessoa 2','Pessoa 3'])+'<small>2 de 3 reconhecem: aprovado</small>',1.6),C('Resultado',PH('frase de teste')+B(1,'Clone pronto','C3')))],
+['C3','Estúdio',3,'Enviar gravação',
+ R(C('Quem grava esta peça?',IT(['Você: história, objeção, oferta'],1)+IT(['Clone: educativo e variações'])+'<small>clone sempre com o rótulo de I.A.</small>'),
+   C('Solte o vídeo aqui',X('arquivo bruto')+B(1,'Editar com I.A.','C4'),1.2))],
+['C4','Estúdio',3,'Edição automática',
+ R(C('Vídeo',PH('prévia')),C('Linha do tempo','<div class="tl"><span>Cortes</span><div></div></div><div class="tl"><span>Legendas</span><div></div></div><div class="tl"><span>Imagens</span><div></div></div><div class="tl"><span>Trilha</span><div></div></div>'+CH(['estilo salvo 1','estilo 2','estilo 3'])+'<small>comparada com o seu melhor vídeo</small>'+B(1,'Gerar ganchos e capa','C5'),2.4))],
+['C5','Estúdio',3,'Ganchos extras e capa',
+ R(C('4 versões do mesmo vídeo',R(PH('original'),PH('gancho 2'),PH('gancho 3'),PH('gancho 4')),1.5),
+   C('Capa',R(X('opção 1'),X('opção 2'),X('opção 3'))+B(1,'Enviar para aprovação','D1')))],
+['D1','Aprovar',4,'Peça em aprovação',
+ R(C('O revisor conferiu',IT(['Soa como você','Sem alegação proibida','Fatos e números reais','Rótulo de I.A., se usou clone'],1)+'<div class="bts">'+B(1,'Aprovar e agendar','D3')+B(2,'Pedir mudança','D2',1)+'</div>',1.7),
+   C('Peça',PH('vídeo final')+CH(['principal','gancho 2','gancho 3'])))],
+['D2','Aprovar',4,'Pedir mudança',
+ R(C('O que mudar?','<div class="fld">escreva em uma frase</div>'+IT(['no roteiro','na edição','na capa'])+'<div class="bts">'+B(1,'Devolver ao roteiro','B4',1)+B(2,'Devolver à edição','C4',1)+'</div>',1.5),
+   C('Peça',PH('vídeo')))],
+['D3','Aprovar',4,'Agendado',
+ R(C('Aprovado e agendado','<small>terça, 05/01 · com data e quem aprovou</small>'+IT(['Reel de terça','Reel de quinta','Carrossel de sexta'],1),1.5),
+   C('Depois de publicar','<small>ganchos extras saem 3 dias depois, para quem não segue</small>'+L(2)+B(1,'Ver anúncios','E2')))],
+['E1','Aquisição',5,'Agentes trabalhando',
+ R(C('De onde vem · quem trabalha · quem libera',NODES,1.8),C('Ao vivo',IT(['Reels: roteiro 3 pronto','Revisor: 1 devolvida','Anúncios: 3 rodando'])+B(1,'Ver anúncios','E2')))],
+['E2','Aquisição',5,'Anúncios com prévia',
+ R(C('Saindo hoje','<b style="font-size:20px">R$ 00,00</b><small>por anúncio · atualiza a cada 15 min</small>'+L(2)),
+   C('Rodando agora',R(PH('anúncio 1'),PH('anúncio 2'),PH('anúncio 3'))+'<small>cada um mostra para onde leva</small>'+B(1,'Ver funil','E3'),1.8))],
+['E3','Aquisição',5,'Funil por etapa',
+ R(C('Do anúncio ao contrato',BAR([['Abriram o perfil',100,''],['Comentaram',60,''],['Conversa no direct',44,''],['Conversa de 15 min',30,''],['Diagnóstico',16,''],['Contrato',9,'']]),1.6),
+   C('Por anúncio',IT(['anúncio 1','anúncio 2','anúncio 3'])+'<small>onde cada um perde gente</small>'+B(1,'Ver um lead','E4')))],
+['E4','Aquisição',5,'Ficha do lead',
+ R(C('Origem','<small>qual anúncio, qual campanha</small>'+L(1)),C('Etapa atual',L(1)+CH(['agendada'])),C('Próximo passo',L(2)))+
+ R(C('Caminho',BAR([['viu',20,''],['perfil',40,''],['comentou',60,''],['direct',80,'']]),1.3),C('Conversa','<div class="fld">mensagens</div><div class="fld">mensagens</div>'+B(1,'Leitura de sexta','E5')))],
+['E5','Aquisição',5,'Leitura de sexta',
+ R(C('Melhor post','<small>por quê?</small>'+L(2)),C('Pior post','<small>por quê?</small>'+L(2)),C('Uma mudança','<small>só uma por semana</small>'+L(1)))+
+ R(C('Repetições de cada formato',IT(['formato 1 · 1 de 4','formato 2 · 1 de 4'])+'<small>decisão só depois de 4</small>'+B(1,'Levar ao calendário','B3',1)))]
+];
+S.forEach(function(s){var d=document.createElement('div');d.className='s';d.id='s'+s[0];d.dataset.t=s[3];
+ d.innerHTML='<div class="top"><span class="id">'+s[0]+'</span>'+s[3]+'<span class="cl">Cliente ▾</span></div><div class="nav">'+NAV.map(function(n,i){return '<div class="'+(i===s[2]?'on':'')+'">'+n+'</div>';}).join('')+'</div><div class="bd">'+s[4]+'</div>';
+ document.body.appendChild(d);});
+</script></body></html>
