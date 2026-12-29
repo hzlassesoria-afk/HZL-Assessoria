@@ -1,0 +1,1 @@
+{ "name": "hzl-instagram", "private": true, "type": "module", "engines": { "node": "24.x" }, "scripts": { "test": "node testar.js" }, "dependencies": { "@vercel/blob": "^2.0.0" } }
