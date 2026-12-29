@@ -1,0 +1,6 @@
+// Clica em todos os botões e no menu da versão clicável e confere a tela aberta.
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1366,height:768}});const u='file://'+__dirname+'/visual.html';await p.goto(u);let ok=0,mal=[];
+const ids=await p.$$eval('.s',e=>e.map(x=>x.id.slice(1)));
+for(const i of ids){const n=await p.locator('#s'+i+' [data-to]').count();for(let k=0;k<n;k++){await p.evaluate(h=>location.hash='t'+h,i);await p.waitForSelector('#s'+i+'.on');const l=p.locator('#s'+i+' [data-to]').nth(k),to=await l.getAttribute('data-to');await l.click();await p.waitForTimeout(30);const on=await p.$$eval('.s.on',e=>e.map(x=>x.id));on.length===1&&on[0]==='s'+to?ok++:mal.push(i+'>'+to+' abriu '+on);}}
+for(const h of ['t0','tA1','tB3','tC1','tD1','tE1']){await p.evaluate(()=>location.hash='tE4');await p.waitForSelector('#sE4.on');await p.locator('.s.on .nav a[href="#'+h+'"]').click();await p.waitForTimeout(30);const on=await p.$eval('.s.on',e=>e.id);on==='s'+h.slice(1)?ok++:mal.push(h);}
+console.log('certos',ok,'errados',mal);await p.setViewportSize({width:390,height:780});await p.waitForTimeout(100);console.log('celular',await p.$eval('.s.on',e=>Math.round(e.getBoundingClientRect().width)));await b.close();})();
