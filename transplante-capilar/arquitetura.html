@@ -87,7 +87,7 @@
     <table>
       <thead><tr><th>Oferta</th><th>Quem faz</th><th>Anúncio</th><th class="n">Preço de teste, 6 meses</th><th>Para quem</th></tr></thead>
       <tbody>
-        <tr><th>1 · Completa<br><span class="sub">a principal</span></th><td>Vocês: marca, conteúdo, anúncio, SDR e agendamento</td><td>Incluso no preço</td><td class="n">R$ 150.000 fixo<br><span class="sub">ou R$ 90.000 + 10%</span></td><td>Clínica que já opera e quer só operar</td></tr>
+        <tr><th>1 · Completa<br><span class="sub">a principal</span></th><td>Vocês: marca, conteúdo, anúncio, SDR e agendamento</td><td>Incluso no preço</td><td class="n">R$ 150.000 fixo<br><span class="sub">ou R$ 90.000 + 7%</span></td><td>Clínica que já opera e quer só operar</td></tr>
         <tr><th>2 · Junto</th><td>Vocês e o time dele: atendem o paciente juntos, a inteligência fica na clínica</td><td>Pago pelo médico</td><td class="n">R$ 60.000 fundador<br><span class="sub">R$ 90.000 tabela</span></td><td>Clínica com alguém para contratar</td></tr>
         <tr><th>3 · Guiada</th><td>Ele faz, com a sua consultoria: marca, cobrança do time, processo</td><td>Pago pelo médico</td><td class="n">R$ 24.000<br><span class="sub">R$ 4.000 por mês</span></td><td>Dono que quer pôr a mão na massa</td></tr>
         <tr><th>4 · Curso</th><td>Ele faz sozinho</td><td>Pago pelo médico</td><td class="n">R$ 2.000 a 3.000</td><td>Quem ainda não cabe nas outras</td></tr>
@@ -97,12 +97,24 @@
   <p class="note">Os preços das ofertas 3 e 4 são sugestão minha, sem teste nem pesquisa. O curso faz mais sentido depois de ter um caso aplicado. A SDR atende no máximo 3 clínicas, então a oferta 1 cresce de três em três.</p>
 </section>
 
+<section id="preco">
+  <h2>Oferta 1: quanto cobrar e quanto ele precisa vender</h2>
+  <p class="lead">Contrato de 6 meses, anúncio incluso. Os três preços, a verba e o ticket podem ser trocados nos campos mais abaixo.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th class="n">Ancoragem</th><th class="n">Preço falado</th><th class="n">Até onde chegar</th></tr></thead>
+      <tbody id="preco-body"></tbody>
+    </table>
+  </div>
+  <p class="note" id="preco-nota"></p>
+</section>
+
 <section id="conta">
   <h2>Oferta 1: vale a pena?</h2>
-  <p class="lead">Altere qualquer campo. O padrão é o seu exemplo: R$ 150.000 em 6 meses, anúncio mínimo de R$ 5.000 por mês.</p>
+  <p class="lead">Altere qualquer campo. O padrão é R$ 150.000 em 6 meses com R$ 8.000 de anúncio por mês, acima do mínimo de R$ 5.000.</p>
   <div class="botoes">
-    <button type="button" data-preset="25000,0,5000,0">Só fixo · R$ 150 mil</button>
-    <button type="button" data-preset="15000,10,8000,0">R$ 90 mil + 10% do faturamento</button>
+    <button type="button" data-preset="25000,0,8000,0">Só fixo · R$ 150 mil</button>
+    <button type="button" data-preset="15000,7,8000,0">R$ 90 mil + 7% do faturamento</button>
     <button type="button" data-preset="33000,0,12000,1">Médico paga o anúncio · R$ 198 mil</button>
     <button type="button" id="reset">Voltar ao padrão</button>
   </div>
@@ -157,10 +169,11 @@
 </div>
 <script>
 const MESES = 6;
-const DEF = { fixo: 25000, perc: 0, verba: 5000, medico: 0, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
+const DEF = { fixo: 25000, perc: 0, verba: 8000, medico: 0, ancora: 180000, falado: 150000, piso: 120000, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
   cen: { pes: { cpl: 70, ag: 15, comp: 60, fech: 15 }, med: { cpl: 45, ag: 22, comp: 70, fech: 25 }, oti: { cpl: 30, ag: 28, comp: 75, fech: 30 } } };
 const CENS = ['pes', 'med', 'oti'];
-const CAMPOS = [['fixo', 'Preço fixo por mês (R$)'], ['perc', 'Percentual sobre o faturamento (%)'], ['verba', 'Anúncio por mês (R$)'], ['custo', 'Entrega por clínica por mês (R$)'],
+const PRECOS = [['ancora', 'Ancoragem (R$, 6 meses)'], ['falado', 'Preço falado (R$, 6 meses)'], ['piso', 'Até onde chegar (R$, 6 meses)']];
+const CAMPOS = [...PRECOS, ['fixo', 'Preço fixo por mês (R$)'], ['perc', 'Percentual sobre o faturamento (%)'], ['verba', 'Anúncio por mês (R$)'], ['custo', 'Entrega por clínica por mês (R$)'],
   ['imposto', 'Imposto sobre a receita (%)'], ['meta', 'Meta de retorno (vezes)'], ['ticket', 'Ticket da cirurgia (R$)'], ['margem', 'Margem por cirurgia (%)'], ['cap', 'Teto de cirurgias por mês'], ['porsdr', 'Clínicas por SDR']];
 const FUNIL = [['cpl', 'Custo por contato (R$)'], ['ag', 'Contatos que agendam (%)'], ['comp', 'Agendados que comparecem (%)'], ['fech', 'Avaliações que viram cirurgia (%)']];
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -188,7 +201,26 @@ function maximo(r) {
   const custo = (S.medico ? 0 : S.verba * MESES) + S.custo * MESES + preco * S.imposto / 100;
   return preco > 0 && custo > 0 ? { preco, ret: preco / custo } : null;
 }
+// Para cada preço: quanto o médico precisa vender e o que sobra para vocês. Vale para o anúncio incluso no preço.
+function renderPreco() {
+  const cir = v => S.ticket ? Math.ceil(v / S.ticket - 1e-9) : 0;
+  const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${PRECOS.map(([k]) => `<td class="n">${f(S[k])}</td>`).join('')}</tr>`;
+  const custo = p => (S.verba + S.custo) * MESES + p * S.imposto / 100;
+  const venda = p => `${brl(p)}<br><span class="sub">${nf0.format(cir(p))} cirurgias</span>`;
+  document.getElementById('preco-body').innerHTML =
+    linha('Contrato de 6 meses', brl) + linha('Por mês', p => brl(p / MESES)) +
+    linha(`Ele precisa vender para ter ${nf0.format(S.meta)}×`, p => venda(S.meta * p)) +
+    linha('Ele precisa vender para empatar', p => venda(S.margem ? p / (S.margem / 100) : 0)) +
+    linha('Sobra para vocês', p => brl(p - custo(p))) +
+    linha('Seu retorno sobre todo o custo', p => vezes(custo(p) ? p / custo(p) : 0));
+  const sem = Object.assign({}, S, { medico: 0 });
+  const r = CENS.map(k => { const c = Math.min(S.verba * porReal(S.cen[k]) / S.ticket, S.cap) * MESES; return `${nf0.format(c)} (${brl(c * S.ticket)})`; });
+  document.getElementById('preco-nota').textContent =
+    `Com ${brl(sem.verba)} de anúncio por mês, o funil entrega em 6 meses: ${r[0]} cirurgias no pessimista, ${r[1]} no médio e ${r[2]} no otimista. ` +
+    `Para empatar, conta a margem de ${nf0.format(S.margem)}% por cirurgia; para os ${nf0.format(S.meta)}×, o faturamento.`;
+}
 function render() {
+  renderPreco();
   const R = CENS.map(k => calc(S.cen[k]));
   const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${R.map(r => `<td class="n">${f(r)}</td>`).join('')}</tr>`;
   const sep = nome => `<tr class="sep"><th colspan="4">${nome}</th></tr>`;
