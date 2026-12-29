@@ -65,6 +65,7 @@
   input { font: inherit; font-variant-numeric: tabular-nums; width: 100px; text-align: right; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); flex: none; }
   input:focus { outline: 2px solid var(--demanda); }
   #funil input { width: 72px; }
+  .campos input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--demanda); }
   .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
   button:hover { background: var(--surface-2); }
@@ -100,8 +101,9 @@
   <h2>Oferta 1: vale a pena?</h2>
   <p class="lead">Altere qualquer campo. O padrão é o seu exemplo: R$ 150.000 em 6 meses, anúncio mínimo de R$ 5.000 por mês.</p>
   <div class="botoes">
-    <button type="button" data-preset="25000,0">Só fixo · R$ 150 mil</button>
-    <button type="button" data-preset="15000,10">R$ 90 mil + 10% do faturamento</button>
+    <button type="button" data-preset="25000,0,5000,0">Só fixo · R$ 150 mil</button>
+    <button type="button" data-preset="15000,10,8000,0">R$ 90 mil + 10% do faturamento</button>
+    <button type="button" data-preset="33000,0,12000,1">Médico paga o anúncio · R$ 198 mil</button>
     <button type="button" id="reset">Voltar ao padrão</button>
   </div>
   <div class="campos" id="campos"></div>
@@ -155,10 +157,10 @@
 </div>
 <script>
 const MESES = 6;
-const DEF = { fixo: 25000, perc: 0, verba: 5000, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
+const DEF = { fixo: 25000, perc: 0, verba: 5000, medico: 0, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
   cen: { pes: { cpl: 70, ag: 15, comp: 60, fech: 15 }, med: { cpl: 45, ag: 22, comp: 70, fech: 25 }, oti: { cpl: 30, ag: 28, comp: 75, fech: 30 } } };
 const CENS = ['pes', 'med', 'oti'];
-const CAMPOS = [['fixo', 'Preço fixo por mês (R$)'], ['perc', 'Percentual sobre o faturamento (%)'], ['verba', 'Anúncio por mês, pago por vocês (R$)'], ['custo', 'Entrega por clínica por mês (R$)'],
+const CAMPOS = [['fixo', 'Preço fixo por mês (R$)'], ['perc', 'Percentual sobre o faturamento (%)'], ['verba', 'Anúncio por mês (R$)'], ['custo', 'Entrega por clínica por mês (R$)'],
   ['imposto', 'Imposto sobre a receita (%)'], ['meta', 'Meta de retorno (vezes)'], ['ticket', 'Ticket da cirurgia (R$)'], ['margem', 'Margem por cirurgia (%)'], ['cap', 'Teto de cirurgias por mês'], ['porsdr', 'Clínicas por SDR']];
 const FUNIL = [['cpl', 'Custo por contato (R$)'], ['ag', 'Contatos que agendam (%)'], ['comp', 'Agendados que comparecem (%)'], ['fech', 'Avaliações que viram cirurgia (%)']];
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -173,10 +175,18 @@ function calc(c) {
   const cirMes = Math.min(S.verba * porReal(c) / S.ticket, S.cap);
   const cir = cirMes * MESES, fat = cir * S.ticket, anuncio = S.verba * MESES;
   const pago = S.fixo * MESES + fat * S.perc / 100;
-  const custo = anuncio + S.custo * MESES + pago * S.imposto / 100;
-  const margem = fat * S.margem / 100;
-  return { cir, fat, pago, custo, sobra: pago - custo, medico: margem - pago,
-    retFat: pago ? fat / pago : 0, retMargem: pago ? margem / pago : 0, retTotal: custo ? pago / custo : 0, retAd: anuncio ? pago / anuncio : 0 };
+  const dele = S.medico ? anuncio : 0, seu = S.medico ? 0 : anuncio; // quem paga o anúncio
+  const custo = seu + S.custo * MESES + pago * S.imposto / 100;
+  const margem = fat * S.margem / 100, invest = pago + dele;
+  return { cir, fat, pago, dele, invest, custo, sobra: pago - custo, medico: margem - invest,
+    retFat: invest ? fat / invest : 0, retMargem: invest ? margem / invest : 0, retTotal: custo ? pago / custo : 0, margemTotal: margem };
+}
+// Maior retorno de vocês que ainda deixa o médico com 3× na margem, com a verba atual.
+const MIN_MEDICO = 3;
+function maximo(r) {
+  const preco = r.margemTotal / MIN_MEDICO - r.dele;
+  const custo = (S.medico ? 0 : S.verba * MESES) + S.custo * MESES + preco * S.imposto / 100;
+  return preco > 0 && custo > 0 ? { preco, ret: preco / custo } : null;
 }
 function render() {
   const R = CENS.map(k => calc(S.cen[k]));
@@ -186,40 +196,44 @@ function render() {
   document.getElementById('saida').innerHTML =
     sep('O médico') +
     linha('Cirurgias', r => nf1.format(r.cir)) + linha('Faturamento', r => brl(r.fat)) + linha('Paga a vocês', r => brl(r.pago)) +
-    linha('Sobra (margem menos o que paga)', r => brl(r.medico)) + linha('Retorno no faturamento', r => selo(r.retFat)) + linha('Retorno na margem', r => selo(r.retMargem)) +
+    (S.medico ? linha('Paga de anúncio à Meta', r => brl(r.dele)) : '') +
+    linha('Sobra (margem menos o que investe)', r => brl(r.medico)) + linha('Faturamento ÷ o que investe', r => selo(r.retFat)) + linha('Margem ÷ o que investe', r => selo(r.retMargem)) +
     sep('Vocês') +
-    linha('Anúncio, entrega e imposto', r => brl(r.custo)) + linha('Sobra', r => brl(r.sobra)) + linha('Retorno sobre todo o custo', r => selo(r.retTotal)) + linha('Retorno sobre o anúncio', r => selo(r.retAd)) +
+    linha(S.medico ? 'Entrega e imposto' : 'Anúncio, entrega e imposto', r => brl(r.custo)) + linha('Sobra', r => brl(r.sobra)) + linha('Retorno sobre todo o custo', r => selo(r.retTotal)) +
     sep(`Uma SDR com ${nf0.format(n)} clínicas`) +
     linha('Receita', r => brl(r.pago * n)) + linha('Sobra', r => brl(r.sobra * n)) + linha('Sobra por mês', r => brl(r.sobra * n / MESES));
-  const med = R[1], precisa = S.meta * S.meta, tem = porReal(S.cen.med);
-  const den = 1 - S.meta * S.imposto / 100;
-  const semImposto = S.meta * (S.verba + S.custo) * MESES;
-  const total = den > 0 ? `Para vocês terem ${nf0.format(S.meta)}× sobre todo o custo, o preço seria ${brl(semImposto / den)} em 6 meses.`
-    : `Com ${nf0.format(S.imposto)}% de imposto, nenhum preço dá a vocês ${nf0.format(S.meta)}× sobre todo o custo.`;
-  const frase = [
-    `No cenário médio, o médico tem ${vezes(med.retFat)} no faturamento e vocês ${vezes(med.retTotal)} sobre todo o custo (${vezes(med.retAd)} sobre o anúncio).`,
-    `Para ele ter ${nf0.format(S.meta)}× e vocês ${nf0.format(S.meta)}× sobre o anúncio, cada R$ 1 anunciado precisa virar ${brl(precisa)} em cirurgia: nas premissas vira ${brl(tem)}.`,
-    total];
-  document.getElementById('veredito').textContent = frase.join(' ');
+  const med = R[1], den = 1 - S.meta * S.imposto / 100;
+  const precoMeta = den > 0 ? S.meta * ((S.medico ? 0 : S.verba) + S.custo) * MESES / den : null;
+  const meta = `${nf0.format(S.meta)}×`, teto = maximo(med);
+  let frase = `No cenário médio, o médico tem ${vezes(med.retFat)} no faturamento e vocês ${vezes(med.retTotal)} sobre todo o custo. `;
+  if (precoMeta === null) frase += `Com ${nf0.format(S.imposto)}% de imposto, nenhum preço dá a vocês ${meta} sobre todo o custo. `;
+  else {
+    const dele = precoMeta + med.dele;
+    frase += `Para vocês terem ${meta}, o preço seria ${brl(precoMeta)} em 6 meses, e o médico teria ${vezes(dele ? med.fat / dele : 0)} no faturamento. `;
+  }
+  frase += teto ? `Com o médico em ${MIN_MEDICO}× na margem, o máximo para vocês com esta verba é ${vezes(teto.ret)}, cobrando ${brl(teto.preco)}.`
+    : `Com esta verba não sobra preço que deixe o médico em ${MIN_MEDICO}× na margem.`;
+  document.getElementById('veredito').textContent = frase;
 }
 function campos() {
-  document.getElementById('campos').innerHTML = CAMPOS.map(([k, l]) => `<label for="c-${k}">${l}<input type="number" id="c-${k}" data-k="${k}" min="0" value="${S[k]}" inputmode="decimal"></label>`).join('');
+  document.getElementById('campos').innerHTML = CAMPOS.map(([k, l]) => `<label for="c-${k}">${l}<input type="number" id="c-${k}" data-k="${k}" min="0" value="${S[k]}" inputmode="decimal"></label>`).join('') +
+    `<label for="c-medico">O médico paga o anúncio direto à Meta<input type="checkbox" id="c-medico" data-k="medico"${S.medico ? ' checked' : ''}></label>`;
   document.getElementById('funil-body').innerHTML = FUNIL.map(([k, l]) => `<tr><th scope="row">${l}</th>` + CENS.map(c => `<td class="n"><input type="number" id="f-${c}-${k}" data-k="${k}" data-c="${c}" min="0" value="${S.cen[c][k]}" aria-label="${l}, ${c === 'pes' ? 'pessimista' : c === 'med' ? 'médio' : 'otimista'}" inputmode="decimal"></td>`).join('') + '</tr>').join('');
 }
 function start(saved) {
   if (saved && saved.cen) {
-    for (const [k] of CAMPOS) if (Number.isFinite(saved[k])) S[k] = saved[k];
+    for (const [k] of [...CAMPOS, ['medico']]) if (Number.isFinite(saved[k])) S[k] = saved[k];
     for (const c of CENS) for (const [k] of FUNIL) if (saved.cen[c] && Number.isFinite(saved.cen[c][k])) S.cen[c][k] = saved.cen[c][k];
   }
   document.addEventListener('input', e => {
     const { k, c } = e.target.dataset;
     if (!k) return;
-    const v = parseFloat(e.target.value);
+    const v = e.target.type === 'checkbox' ? Number(e.target.checked) : parseFloat(e.target.value);
     (c ? S.cen[c] : S)[k] = Number.isFinite(v) && v >= 0 ? v : 0;
     render();
   });
   document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
-    [S.fixo, S.perc] = b.dataset.preset.split(',').map(Number); campos(); render();
+    [S.fixo, S.perc, S.verba, S.medico] = b.dataset.preset.split(',').map(Number); campos(); render();
   }));
   document.getElementById('reset').addEventListener('click', () => { S = clone(DEF); campos(); render(); });
   campos(); render();
