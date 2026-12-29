@@ -1,6 +1,6 @@
 // Banco da página. Um registro por item, sempre dentro do cliente: clientes/{id}/marca/{etapa}...
 // Rascunho: tudo o que é digitado fica guardado até o salvar dar certo.
-const LISTAS = ['marca', 'documentos', 'linhas', 'temas', 'pecas', 'roteiros', 'stories', 'producoes', 'clone'];
+const LISTAS = ['marca', 'documentos', 'linhas', 'temas', 'pecas', 'roteiros', 'stories', 'producoes', 'clone', 'leituras', 'pessoas', 'anuncios', 'atividade', 'ligacoes'];
 // Passo em que a peça está: texto, cor, tela onde se resolve, nome do botão, coluna da fila.
 const PASSOS = {
   leitura: ['leitura', ''], tema: ['vaga, falta tema', 'vz', 'B2', 'Achar tema'],

@@ -212,12 +212,4 @@ const SLIDES = [['capa', 'Capa'], ['historia', 'História'], ['identificacao', '
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
-// Telas da entrega 3: só o que vão fazer, sem número de exemplo.
-const DEPOIS = {
-  E1: ['Aquisição', 'Agentes', 'Quem está trabalhando em quê.', ['Atividade real de cada agente', 'O que o revisor devolveu']],
-  E2: ['Aquisição', 'Anúncios', 'Quanto saiu e o que voltou.', ['Gasto por anúncio, da sua conta', 'Prévia de cada anúncio']],
-  E3: ['Aquisição', 'Funil', 'Em que etapa as pessoas param.', ['Do vídeo ao contrato', 'Um número por etapa']],
-  E4: ['Aquisição', 'Conversas', 'Quem comentou e o próximo passo.', ['Origem de cada contato', 'Próximo passo de cada um']],
-  E5: ['Aquisição', 'Leitura de sexta', 'Melhor, pior e uma mudança.', ['Números do seu Instagram', 'A decisão da semana fica registrada']]
-};
 const TRILHA = { A: ['Clientes', 'Fases', 'Etapa', 'Parede', 'Cérebro'], B: ['Linhas', 'Temas', 'Calendário', 'Roteiro', 'Stories'], C: ['Fila', 'Clone', 'Gravar', 'Editar', 'Ganchos'], D: ['Conferir', 'Mudar', 'Agendar'], E: ['Agentes', 'Anúncios', 'Funil', 'Conversas', 'Leitura'] };

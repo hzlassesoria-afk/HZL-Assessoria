@@ -106,14 +106,17 @@ const A = {
   'ia-stories': (d, ped) => { const p = Dados.pecas().find(x => x.data >= d && Dados.tema(x.temaId)), t = p && Dados.tema(p.temaId); return escreve(async () => { const r = await Pedidos.stories(d, t ? { titulo: t.titulo, evidencia: t.evidencia, chamada: t.chamada } : 'livre, dentro da marca', ped); IA.esquece('s-' + d); mete('st-' + d, r); }, 'Stories escritos. Confira e salve.'); },
   'ia-car': (id, ped) => { const p = Dados.peca(id); return escreve(async () => { const r = await Pedidos.carrossel(p, Dados.tema(p.temaId), ped); IA.esquece('c-' + id); mete('car-' + id, r); }, 'Carrossel escrito. Confira e salve.'); }
 };
-Object.assign(A, AE);
+Object.assign(A, AE, AQ);
 // Barra de comando: o que a tela aberta sabe fazer
 const PEDE = {
   0: ['Peça temas: o que vamos criar hoje?', t => A['ia-temas'](null, t)], A2: ['Peça: três versões da etapa atual', t => { const e = proxEtapa(); location.hash = 'A3-' + e.id; return A['ia-etapa'](e.id, t); }],
   A3: ['Peça: três versões mais diretas', t => A['ia-etapa'](UI.foco.id, t)], A5: ['Peça: uma mudança neste documento', t => A['ia-doc'](UI.foco.id, t)],
   B1: ['Peça: uma linha para provar confiança', t => A['ia-linhas'](null, t)], B2: ['Peça: três temas novos para quinta', t => A['ia-temas'](null, t)], B3: ['Peça: temas para as datas vazias', t => A['ia-temas'](null, t)],
   B4: ['Peça: um começo mais rápido', t => UI.foco ? A['ia-rot'](UI.foco.id, t) : fala('Escolha uma peça com tema primeiro.', 'bad')], B5: ['Peça: stories sobre a dúvida do dia', t => A['ia-stories'](UI.dia || iso(new Date()), t)],
-  D1: ['Peça: uma legenda mais curta', t => UI.foco ? A['ia-leg'](UI.foco.id, t) : fala('Escolha uma peça com roteiro primeiro.', 'bad')]
+  D1: ['Peça: uma legenda mais curta', t => UI.foco ? A['ia-leg'](UI.foco.id, t) : fala('Escolha uma peça com roteiro primeiro.', 'bad')],
+  E2: ['Peça: um texto de anúncio mais curto', t => UI.foco ? A['ia-ad'](UI.foco.id, t) : (fala('Publique um vídeo primeiro.', 'bad'), false)],
+  E4: ['Abra uma pessoa e peça: uma resposta mais leve', t => UI.foco ? A['ia-resp'](UI.foco.id, t) : (fala('Abra uma pessoa primeiro.', 'bad'), false)],
+  E5: ['Peça: o que mudar no próximo vídeo', t => A['ia-lei'](UI.foco.s, t)]
 };
 
 async function fotoParaBlob(f) { const u = URL.createObjectURL(f); try { const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = u; }); const k = Math.min(1, 1400 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(r, 'image/jpeg', .86)); } finally { URL.revokeObjectURL(u); } }
