@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sistema HZL, visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Claro e organizado (B) com ilhas escuras onde os agentes trabalham (C).
+   Marinho: menu e títulos. Âmbar: só o botão principal. Verde, amarelo e vermelho: só situação. */
+:root{color-scheme:light;--bg:#f3f0e8;--card:#fff;--ink:#16233a;--mut:#68728a;--line:#e6e1d5;--navy:#1c3557;--night:#0e1a2e;--amber:#f0a63a;
+--ok:#1f7a4d;--okb:#e0f3e8;--wt:#8a5f00;--wtb:#fdf0cf;--bad:#b3402e;--badb:#fbe5e0;--sky:#e6eef9;--skyt:#2b5590}
+*{box-sizing:border-box}body{margin:0;background:#d9d5ca;font-family:Figtree,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.4}
+.s{width:1280px;height:800px;background:var(--bg);display:grid;grid-template-columns:196px 1fr;overflow:hidden;margin:0 auto 24px}
+.nav{background:var(--navy);color:#dbe5f3;padding:24px 14px;display:flex;flex-direction:column;gap:4px}
+.nav h1{font-size:22px;margin:0 10px 22px;color:#fff;font-weight:800;letter-spacing:-.01em}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-weight:600;color:#b9c8de}
+.nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on{background:#fff;color:var(--navy)}
+.nav a em{margin-left:auto;font-style:normal;font-size:13px;background:var(--amber);color:#2a1a00;border-radius:99px;padding:0 8px;font-weight:700}
+.who{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;background:rgba(255,255,255,.08);border-radius:12px;font-size:14px;color:#fff;font-weight:600}
+.who small{display:block;color:#b9c8de;font-weight:500}
+.av{width:38px;height:38px;border-radius:50%;border:1.5px dashed #b9c8de;display:grid;place-items:center;font-size:10px;line-height:1;text-align:center;color:#dbe5f3;flex:none}
+.bd{padding:26px 30px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+.hd{display:flex;align-items:flex-end;gap:14px}.hd h2{font-size:32px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}.hd p{margin:4px 0 0;color:var(--mut)}
+.hd .sp{margin-left:auto;display:flex;gap:10px}
+.row{display:grid;gap:18px;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.card h3{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}.card h3 .chip{margin-left:auto}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.chip{font-size:13px;font-weight:600;border-radius:99px;padding:3px 11px;white-space:nowrap;background:#eeebe2;color:#525c70}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.wt{background:var(--wtb);color:var(--wt)}.chip.bad{background:var(--badb);color:var(--bad)}.chip.sk{background:var(--sky);color:var(--skyt)}
+.btn{font:inherit;font-size:15px;font-weight:700;border-radius:11px;padding:9px 16px;border:1.5px solid #cfc9ba;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--amber);border-color:var(--amber);color:#2a1a00}.btn:focus-visible{outline:3px solid #6f9ad6;outline-offset:2px}
+.li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}
+.li b{display:block;font-weight:700}.li .btn{margin-left:auto}
+.th{width:72px;height:56px;border-radius:10px;flex:none;background:var(--sky) center/cover;position:relative;overflow:hidden}
+.night{background:var(--night);border-color:var(--night);color:#e8eef8}.night .mut{color:#93a5c2}.night svg{display:block;width:100%;flex:1;min-height:0}
+.night .btn{background:transparent;border-color:#3b5277;color:#e8eef8}.night .btn.p{background:var(--amber);border-color:var(--amber);color:#2a1a00}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dow{font-size:13px;font-weight:600;color:var(--mut)}
+.cal{flex:1;grid-auto-rows:1fr;min-height:0}
+.d{border-radius:12px;background:#faf8f3;padding:7px 9px;font-size:14px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;justify-content:space-between;min-width:0;border:1.5px solid transparent}
+.d.x{background:none}.d span{font-size:12.5px;line-height:1.15;font-weight:700;border-radius:7px;padding:4px 5px;color:var(--ink)}
+.d .a{background:#dfe9f7}.d .n{background:#fbe6c3}.d .c{background:#d9efe2}.d .l{background:#ebe8df;color:#525c70}.d.on{border-color:var(--navy);background:#fff}
+.lg{display:flex;gap:18px;font-size:14px;color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.big{font-size:38px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+</style></head><body><script>
+var IC={Hoje:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',Marca:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>','Mês':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','Estúdio':'<rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 11l7-4v10l-7-4z"/>',Aprovar:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>','Aquisição':'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>'};
+var P='fotos/';
+function th(f){return '<div class="th" style="background-image:url('+P+f+'.jpg)"></div>';}
+function b(l,to,p){return '<button class="btn'+(p?' p':'')+'" data-to="'+to+'">'+l+'</button>';}
+function shell(id,on,h,sub,side,body){return '<section class="s" id="s'+id+'"><div class="nav"><h1>HZL</h1>'+Object.keys(IC).map(function(k){return '<a class="'+(k===on?'on':'')+'"><svg viewBox="0 0 24 24">'+IC[k]+'</svg>'+k+(k==='Aprovar'?'<em>2</em>':'')+'</a>';}).join('')+'<div class="who"><div class="av">sua foto</div><div>Henry Zago<small>trocar cliente</small></div></div></div><div class="bd"><div class="hd"><div><h2>'+h+'</h2><p>'+sub+'</p></div><div class="sp">'+(side||'')+'</div></div>'+body+'</div></section>';}
+// Mapa dos agentes: full = tela inteira; senão, versão pequena.
+function agents(full){
+ var W=full?720:560,H=full?520:190,o='',col=full?[['Cérebro','12 documentos','ok'],['Marca','guia de voz','ok'],['Números','leitura de sexta','ok']]:[['Cérebro','','ok'],['Marca','','ok']];
+ var ag=full?[['Reels','roteiro 3 pronto','ok'],['Carrossel','montando capa','run'],['Stories','em dia','ok'],['Anúncios','3 variações','run'],['Blog','a confirmar','off'],['Google Meu Negócio','a confirmar','off']]:[['Reels','','run'],['Carrossel','','ok'],['Anúncios','','run']];
+ var bh=full?52:36,w1=full?150:120,w2=full?190:130,w3=full?150:118,x1=8,x2=full?232:206,x3=full?W-w3-8:W-w3-8;
+ function ys(n){var a=[];for(var i=0;i<n;i++)a.push(H*(i+.5)/n);return a;}
+ var C={ok:'#58c990',run:'#f0a63a',off:'#5c6d8a'},y1=ys(col.length),y2=ys(ag.length),yr=full?H*.36:H/2,yy=H*.68;
+ function ln(ax,ay,bx,by,c,k){var m=(ax+bx)/2,d='M'+ax+' '+ay+'C'+m+' '+ay+' '+m+' '+by+' '+bx+' '+by;o+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-opacity=".5" stroke-width="1.6"/>';if(k!=null){o+='<circle r="3.4" fill="#f0a63a" cx="'+(ax+(bx-ax)*k)+'" cy="'+(ay+(by-ay)*(k*k*(3-2*k)))+'"/>';}}
+ y1.forEach(function(a,i){y2.forEach(function(c,j){ln(x1+w1,a,x2,c,'#6f9ad6',(i+j)%3===0&&ag[j][2]==='run'?.5:null);});});
+ y2.forEach(function(a,j){ln(x2+w2,a,x3,yr,C[ag[j][2]],ag[j][2]==='run'?.5:null);});
+ function box(x,y,w,t,sub,st,hot){o+='<rect x="'+x+'" y="'+(y-bh/2)+'" width="'+w+'" height="'+bh+'" rx="11" fill="'+(hot?'#3a2a0c':'#1a2b47')+'" stroke="'+(hot?'#f0a63a':st==='off'?'#34486a':'#3b5a8a')+'" '+(st==='off'?'stroke-dasharray="5 4"':'')+'/><circle cx="'+(x+17)+'" cy="'+(sub?y-8:y)+'" r="4.5" fill="'+C[st]+'"/><text x="'+(x+30)+'" y="'+(sub?y-3:y+5)+'" font-size="15" font-weight="700" fill="#f2f6fc">'+t+'</text>'+(sub?'<text x="'+(x+30)+'" y="'+(y+16)+'" font-size="13" fill="#a9bad4">'+sub+'</text>':'');}
+ col.forEach(function(c,i){box(x1,y1[i],w1,c[0],c[1],c[2]);});ag.forEach(function(c,i){box(x2,y2[i],w2,c[0],c[1],c[2]);});
+ box(x3,yr,w3,'Revisor',full?'1 devolvida':'','ok');
+ if(full){o+='<path d="M'+(x3+w3/2)+' '+(yr+bh/2)+'V'+(yy-bh/2)+'" stroke="#f0a63a" stroke-width="2"/>';box(x3,yy,w3,'Você','2 para aprovar','run',1);}
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Agentes ligados por linhas">'+o+'</svg>';}
+var EX='<span class="chip">exemplo</span>';
+var S='';
+S+=shell('0','Hoje','Hoje, terça, 5 de janeiro','Três coisas precisam de você. O resto está andando.',EX,
+ '<div class="row" style="grid-template-columns:1.55fr 1fr;flex:1.1"><div class="card"><h3>Precisa de você</h3><div>'+
+ '<div class="li">'+th('caderno')+'<div><b>2 peças para aprovar</b><span class="mut sm">A segunda coluna nº 1 e o carrossel de sexta</span></div>'+b('Aprovar','D1',1)+'</div>'+
+ '<div class="li">'+th('camera')+'<div><b>Gravar 2 Reels no mesmo bloco</b><span class="mut sm">Sobrecamisa marinho, mesa de madeira</span></div>'+b('Abrir estúdio','C1')+'</div>'+
+ '<div class="li">'+th('mesa')+'<div><b>3 conversas esperando no direct</b><span class="mut sm">Comentaram LEITURA ontem</span></div>'+b('Ver leads','E4')+'</div></div></div>'+
+ '<div class="card"><h3>Esta semana</h3><div>'+[['Ter 5','A segunda coluna nº 1','Reel','wt','aprovar'],['Qui 7','Voltei ao número nº 1','Reel','sk','gravar'],['Sex 8','Carrossel','','wt','aprovar'],['Sex 8','Leitura da semana','','','30 min']].map(function(x){return '<div class="li"><span class="mut sm" style="width:42px;font-weight:600">'+x[0]+'</span><b style="font-size:15px">'+x[1]+'</b><span class="chip '+x[3]+'" style="margin-left:auto">'+x[4]+'</span></div>';}).join('')+'</div><div style="margin-top:auto">'+b('Ver calendário','B3')+'</div></div></div>'+
+ '<div class="row" style="grid-template-columns:1fr 1fr 2.1fr;flex:1"><div class="card"><h3>Meta</h3><div class="big">0 <span class="mut" style="font-size:20px;font-weight:600">de 2 contratos</span></div><div style="display:flex;gap:8px"><i style="flex:1;height:10px;border-radius:5px;background:#ebe7dc"></i><i style="flex:1;height:10px;border-radius:5px;background:#ebe7dc"></i></div><span class="mut sm">R$ 40 mil cada, em 6 meses</span></div>'+
+ '<div class="card"><h3>Clientes</h3><div style="display:flex;gap:10px;align-items:center"><div class="av" style="color:var(--mut)">sua foto</div><div><b>Henry Zago</b><br><span class="mut sm">marca pronta</span></div></div><div style="margin-top:auto">'+b('Clientes','A1')+'</div></div>'+
+ '<div class="card night"><h3>Agentes '+b('Ver agentes','E1').replace('class="btn"','class="btn" style="margin-left:auto"')+'</h3>'+agents(0)+'</div></div>');
+(function(){var ev={5:['a','A segunda coluna 1'],7:['n','Voltei ao número 1'],8:['c','Carrossel'],12:['a','A segunda coluna 2'],14:['n','Voltei ao número 2'],15:['l','Leitura'],19:['a','A segunda coluna 3'],21:['n','Voltei ao número 3'],22:['l','Leitura'],26:['a','A segunda coluna 4'],28:['n','Voltei ao número 4'],29:['l','Leitura do mês']};
+ var c='';for(var i=0;i<4;i++)c+='<div class="d x"></div>';for(var d=1;d<=31;d++)c+='<div class="d'+(d===5?' on':'')+'">'+d+(ev[d]?'<span class="'+ev[d][0]+'">'+ev[d][1]+'</span>':'')+(d===8?'<span class="l">Leitura</span>':'')+'</div>';
+ S+=shell('B3','Mês','Janeiro de 2027','8 Reels, 1 carrossel e a leitura de sexta',EX,
+ '<div class="row" style="grid-template-columns:1fr 300px;flex:1"><div class="card"><div class="dow"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div><div class="cal">'+c+'</div><div class="lg"><span><i style="background:#dfe9f7"></i>A segunda coluna</span><span><i style="background:#fbe6c3"></i>Voltei ao número</span><span><i style="background:#d9efe2"></i>Carrossel</span><span><i style="background:#ebe8df"></i>Leitura</span></div></div>'+
+ '<div class="card"><span class="mut sm">Terça, 5 de janeiro</span><h3 style="font-size:22px">A segunda coluna nº 1</h3><div style="flex:1;min-height:0;border-radius:14px;background:linear-gradient(180deg,rgba(14,26,46,.62),rgba(14,26,46,.12) 55%,rgba(14,26,46,.55)),url('+P+'caderno.jpg) center/cover;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between"><b style="font-size:24px;line-height:1.12;font-weight:800">52 anunciantes. Só 2 contam isso.</b><span class="sm">Reel · linha que prova autoridade</span></div><div style="display:flex;gap:8px"><span class="chip wt">para aprovar</span><span class="chip">você grava</span></div>'+b('Abrir roteiro','B4',1)+b('Stories e carrossel','B5')+'</div></div>');})();
+S+=shell('E1','Aquisição','Agentes trabalhando','Tudo passa pelo revisor e só sai com o seu sim',EX,
+ '<div class="row" style="grid-template-columns:1fr 290px;flex:1"><div class="card night"><div style="display:flex;justify-content:space-between;font-size:14px" class="mut"><span>De onde vem</span><span style="margin-left:-20px">Quem trabalha</span><span>Quem libera</span></div>'+agents(1)+'<div class="lg" style="color:#a9bad4"><span><i style="background:#58c990;border-radius:50%"></i>em dia</span><span><i style="background:#f0a63a;border-radius:50%"></i>trabalhando agora</span><span><i style="background:#5c6d8a;border-radius:50%"></i>ainda não ligado</span></div></div>'+
+ '<div class="card"><h3>Agora há pouco</h3><div>'+[['ok','Reels','Roteiro 3 pronto','há 4 min'],['bad','Revisor','Devolveu 1 peça: número sem fonte','há 12 min'],['sk','Anúncios','Gerou 3 variações de gancho','há 25 min'],['ok','Carrossel','Capa no padrão da marca','há 40 min']].map(function(x){return '<div class="li" style="align-items:flex-start"><div><span class="chip '+x[0]+'">'+x[1]+'</span><div style="margin-top:6px;font-weight:600">'+x[2]+'</div><span class="mut sm">'+x[3]+'</span></div></div>';}).join('')+'</div><div style="margin-top:auto;display:grid">'+b('Ver anúncios','E2',1)+'</div></div></div>');
+document.body.insertAdjacentHTML('beforeend',S);
+</script></body></html>
