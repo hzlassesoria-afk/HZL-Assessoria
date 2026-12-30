@@ -55,7 +55,7 @@
   .sim tr.sep th { background: var(--surface-2); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; }
   .sim tr.forte td, .sim tr.forte th { font-weight: 800; }
   .nota { font-size: 10.5px; color: var(--ink-soft); margin: 8px 0 0; }
-  .premissas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .premissas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .premissas div { background: var(--surface); border-radius: 10px; padding: 9px 12px; }
   .premissas b { display: block; font-size: 18px; }
   .premissas span { font-size: 10.5px; color: var(--ink-soft); }
@@ -89,7 +89,7 @@
       </div>
       <div class="caixa">
         <h2>O que esperar</h2>
-        <ul><li>Primeiros contatos logo que o anúncio entra no ar.</li><li>Nossa estimativa: primeiras cirurgias a partir do mês 2 e ritmo cheio perto do mês 4.</li><li>No mês 3, revisamos juntos o que funcionou e o que não funcionou.</li><li>Não prometemos número de cirurgias.</li></ul>
+        <ul><li>Primeiros contatos logo que o anúncio entra no ar.</li><li>Nossa estimativa: a cirurgia vem uns 60 dias depois do primeiro contato, então as primeiras acontecem a partir do mês 3.</li><li>No mês 3, revisamos juntos o que funcionou e o que não funcionou.</li><li>Não prometemos número de cirurgias.</li></ul>
       </div>
       <div class="caixa">
         <h2>Para quem é</h2>
@@ -102,7 +102,7 @@
     </div>
     <div class="passo">
       <h2>Próximo passo: a conta da sua agenda</h2>
-      <p>Em 20 minutos, a gente faz a conta com os seus números e mostra três cenários, inclusive o ruim. É só responder esta mensagem.</p>
+      <p>Em 20 minutos, a gente refaz esta conta com os seus números, inclusive se poucos fecharem. É só responder esta mensagem.</p>
     </div>
   </main>
   <footer><span>HZL Assessoria · Henry Zago</span><span>As estimativas de prazo não são garantia de resultado.</span></footer>
@@ -144,7 +144,7 @@
         <ul><li>Pago por você, direto à plataforma.</li><li>A partir de R$ 5.000 por mês.</li><li>A conta fica no seu nome.</li></ul>
       </div>
     </div>
-    <p class="nota">No Começo, conte com a montagem e os primeiros números do seu funil. As primeiras cirurgias podem aparecer no mês 2, mas o retorno do investimento não vem nesse período.</p>
+    <p class="nota">No Começo, conte com a montagem e os primeiros números do seu funil. Dois meses são pouco para julgar o resultado.</p>
   </main>
   <footer><span>HZL Assessoria · Henry Zago</span><span>Valores para os três primeiros contratos.</span></footer>
 </section>
@@ -153,76 +153,53 @@
   <header>
     <div class="eyebrow">HZL Assessoria · Método Agenda Própria</div>
     <h1>Simulação de seis meses</h1>
-    <p>Três cenários, inclusive o ruim. São contas de referência, para trocar pelos seus números na nossa conversa.</p>
+    <p>A mesma conta em dois cenários, que mudam só em quantas pessoas fecham o transplante. São números de referência, para trocar pelos seus.</p>
   </header>
   <main>
     <div class="premissas">
       <div><b data-v="ticket"></b><span>ticket médio do transplante</span></div>
+      <div><b data-v="margem"></b><span>de margem em cada transplante</span></div>
+      <div><b data-v="consulta"></b><span>a consulta, abatida da cirurgia</span></div>
       <div><b data-v="verba"></b><span>de anúncio por mês, pago por você</span></div>
-      <div><b data-v="margem"></b><span>sobra de cada cirurgia depois do custo dela (estimativa)</span></div>
     </div>
-    <h3>O caminho do anúncio até o transplante</h3>
+    <h3>Do anúncio ao transplante, em 6 meses</h3>
     <table class="sim">
-      <thead><tr><th></th><th>Ruim</th><th>Provável</th><th>Bom</th></tr></thead>
+      <thead><tr><th></th><th>Se 25 de cada 100 fecharem</th><th>Se 80 de cada 100 fecharem</th></tr></thead>
       <tbody id="funil"></tbody>
     </table>
-    <h3>O dinheiro, no método completo de 6 meses</h3>
+    <h3>Quanto fica para você</h3>
     <table class="sim">
-      <thead><tr><th></th><th>Ruim</th><th>Provável</th><th>Bom</th></tr></thead>
+      <thead><tr><th></th><th>Se 25 de cada 100 fecharem</th><th>Se 80 de cada 100 fecharem</th></tr></thead>
       <tbody id="dinheiro"></tbody>
     </table>
-    <p class="nota">Arranque considerado: o mês 1 é de montagem, o mês 2 rende 30% do ritmo cheio e o mês 3, 60%. Supõe o paciente pagando no mês da cirurgia. Não inclui o salário de quem atende, impostos nem o custo fixo da clínica. No cenário bom, confira se a sua agenda comporta o volume.</p>
+    <p class="nota">Supõe o anúncio no ar desde o primeiro mês e o paciente fechando e pagando no dia da consulta. Parte das cirurgias acontece depois dos 6 meses: o dinheiro entra antes, o custo vem depois, e a margem já desconta esse custo. Não inclui o salário de quem atende. Confira se a sua agenda comporta o volume.</p>
   </main>
   <footer><span>HZL Assessoria · Henry Zago</span><span>Simulação, não garantia de resultado.</span></footer>
 </section>
 
 <script>
 // Premissas em um lugar só: troque aqui e gere o PDF de novo.
-const TICKET = 13000, VERBA = 5000, MARGEM = .60, MESES = 6;
-const ARRANQUE = [0, .3, .6, 1, 1, 1];
-const PRECO = 40000; // à vista, no primeiro mês
-const CENARIOS = [ { cpl: 70, ag: .15, comp: .60, fech: .15 }, { cpl: 45, ag: .22, comp: .70, fech: .25 }, { cpl: 30, ag: .28, comp: .75, fech: .30 } ];
-const nf = d => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: d });
-const brl = v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf(0).format(Math.abs(Math.round(v)));
-const cheios = ARRANQUE.reduce((a, b) => a + b, 0); // meses cheios equivalentes no primeiro contrato
-
-document.querySelectorAll('[data-v]').forEach(e => { e.textContent = { ticket: brl(TICKET), verba: brl(VERBA), margem: nf(0).format(MARGEM * 100) + '%' }[e.dataset.v]; });
-
-const R = CENARIOS.map(c => {
-  const contatos = VERBA / c.cpl, agend = contatos * c.ag, comp = agend * c.comp, cir = comp * c.fech;
-  return { c, mes: { contatos, agend, comp, cir } };
+const TICKET = 13000, MARGEM = .35, CONSULTA = 300, VERBA = 5000, CPL = 40, MARCAM = .15, COMPARECEM = .90, FECHAM = [.25, .80], MESES = 6, PRECO = 40000;
+const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const brl = v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf.format(Math.abs(Math.round(v)));
+const contatos = VERBA * MESES / CPL, marcadas = Math.floor(contatos * MARCAM), feitas = Math.round(marcadas * COMPARECEM);
+const C = FECHAM.map(taxa => {
+  const vendidos = Math.round(feitas * taxa), margem = vendidos * TICKET * MARGEM, consultas = (feitas - vendidos) * CONSULTA;
+  return { vendidos, margem, consultas, total: margem + consultas, sobra: margem + consultas - PRECO - VERBA * MESES };
 });
-const linha = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${R.map(r => `<td>${f(r)}</td>`).join('')}</tr>`;
-const sep = nome => `<tr class="sep"><th colspan="4">${nome}</th></tr>`;
-const bloco = m => linha('Contatos (leads)', r => nf(0).format(r.mes.contatos * m)) + linha('Consultas agendadas', r => nf(0).format(r.mes.agend * m))
-  + linha('Consultas comparecidas', r => nf(0).format(r.mes.comp * m)) + linha('Transplantes fechados', r => nf(m === 1 ? 1 : 0).format(r.mes.cir * m), 'forte')
-  + linha('Faturamento', r => brl(r.mes.cir * m * TICKET));
+document.querySelectorAll('[data-v]').forEach(e => { e.textContent = { ticket: brl(TICKET), verba: brl(VERBA), margem: nf.format(MARGEM * 100) + '%', consulta: brl(CONSULTA) }[e.dataset.v]; });
+const linha = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${C.map(c => `<td>${f(c)}</td>`).join('')}</tr>`;
 document.getElementById('funil').innerHTML =
-  linha('Custo por contato', r => brl(r.c.cpl)) + linha('Agendam · comparecem · fecham', r => [r.c.ag, r.c.comp, r.c.fech].map(x => nf(0).format(x * 100) + '%').join(' · '))
-  + sep('Por mês, no ritmo cheio (do mês 4 em diante)') + bloco(1)
-  + sep('Nos 6 meses, contando o arranque') + bloco(cheios);
-
-// Caixa do médico: entra a margem das cirurgias, saem a mensalidade e o anúncio.
-const O = R.map(r => {
-  const investe = PRECO + VERBA * MESES;
-  let acum = 0, paga = null;
-  ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - (i === 0 ? PRECO : 0) - VERBA; if (paga === null && acum >= 0) paga = i + 1; });
-  return { investe, margem: r.mes.cir * cheios * TICKET * MARGEM, paga };
-});
-// Maior valor que o médico precisa ter em caixa, conforme a ordem dos pagamentos à HZL (mês a mês).
-const caixa = (r, pagamentos) => {
-  let acum = 0, maior = 0;
-  ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - (pagamentos[i] || 0) - VERBA; maior = Math.max(maior, -acum); });
-  return maior;
-};
-const linhaCaixa = (nome, pagamentos) => `<tr><th>${nome}</th>${R.map(r => `<td>${brl(caixa(r, pagamentos))}</td>`).join('')}</tr>`;
-const l = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${O.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
+  linha('Anúncio investido', () => brl(VERBA * MESES)) + linha(`Contatos, a ${brl(CPL)} cada`, () => nf.format(contatos))
+  + linha(`Consultas marcadas (${nf.format(MARCAM * 100)} de cada 100)`, () => nf.format(marcadas))
+  + linha(`Consultas feitas (${nf.format(COMPARECEM * 100)} de cada 100)`, () => nf.format(feitas))
+  + linha('Transplantes vendidos', c => nf.format(c.vendidos), 'forte') + linha('Faturamento em transplantes', c => brl(c.vendidos * TICKET));
 document.getElementById('dinheiro').innerHTML =
-  l('Método completo, à vista', () => brl(PRECO)) + l('Anúncio', () => brl(VERBA * MESES)) + l('Seu investimento total', o => brl(o.investe))
-  + l('O que as cirurgias deixam', o => brl(o.margem)) + l('Sobra depois do investimento', o => brl(o.margem - o.investe), 'forte')
-  + l('Quando se paga', o => o.paga === null ? 'não em 6 meses' : `mês ${o.paga}`)
-  + linhaCaixa('Caixa necessário, pagando os R$ 40.000 de uma vez', [40000])
-  + linhaCaixa('Caixa necessário, começando pelos R$ 15.000', [15000, 0, 25000]);
+  linha(`Margem dos transplantes (${brl(TICKET * MARGEM)} cada)`, c => brl(c.margem))
+  + linha(`Consultas de quem não fechou (${brl(CONSULTA)} cada)`, c => brl(c.consultas))
+  + linha('Total que fica', c => brl(c.total), 'forte')
+  + linha('Menos o método completo', () => brl(-PRECO)) + linha('Menos o anúncio', () => brl(-VERBA * MESES))
+  + linha('Sobra em 6 meses', c => brl(c.sobra), 'forte');
 </script>
 </body>
 </html>

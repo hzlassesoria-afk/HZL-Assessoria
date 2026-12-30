@@ -97,7 +97,7 @@
       <tbody id="foco-body"></tbody>
     </table>
   </div>
-  <p class="note">A entrega de R$ 2.500 por mês é a minha estimativa para uma versão enxuta, sem SDR sua. A linha do médico usa o cenário provável e o arranque abaixo. Se ele continuar, decidindo até o fim do mês 2, os R$ 15 mil são abatidos dos R$ 40 mil.</p>
+  <p class="note">O seu custo de entrega ainda não foi medido. As linhas do médico usam o que acordamos: contato a R$ 40, 15 de cada 100 marcam, 90 comparecem, consulta de R$ 300 abatida, margem de 35% e pagamento no dia da consulta. Se ele continuar, decidindo até o fim do mês 2, os R$ 15 mil são abatidos dos R$ 40 mil.</p>
 </section>
 
 <section id="ofertas">
@@ -320,20 +320,21 @@ function renderPreco() {
     `Para empatar, conta a margem de ${nf0.format(S.margem)}% por cirurgia; para os ${nf0.format(S.meta)}×, o faturamento.`;
 }
 // Foco atual: preço à vista no primeiro mês, médico paga o anúncio, clínica atende.
-const FOCO = { verba: 5000, precos: [[15000, 2], [40000, 6]], entregas: [2500, 5500] };
+const FOCO = { verba: 5000, precos: [[15000, 2], [40000, 6]], entregas: [2500, 5500],
+  // números acordados no questionário
+  cpl: 40, marcam: .15, comparecem: .90, consulta: 300, ticket: 13000, margem: .35, fecham: [.25, .80] };
 function renderFoco() {
   const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${FOCO.precos.map(([p, m]) => `<td class="n">${f(p, m)}</td>`).join('')}</tr>`;
   const sobra = (p, m, e) => p * (1 - S.imposto / 100) - e * m;
-  const medico = (p, m) => {
-    const cheio = Math.min(FOCO.verba * porReal(S.cen.med) / S.ticket, S.cap);
-    const cir = S.ramp.slice(0, m).reduce((t, x) => t + cheio * x / 100, 0);
-    return cir * S.ticket * S.margem / 100 - p - FOCO.verba * m;
+  const medico = (p, m, taxa) => {
+    const feitas = Math.round(Math.floor(FOCO.verba * m / FOCO.cpl * FOCO.marcam) * FOCO.comparecem), vendidos = Math.round(feitas * taxa);
+    return vendidos * FOCO.ticket * FOCO.margem + (feitas - vendidos) * FOCO.consulta - p - FOCO.verba * m;
   };
   document.getElementById('foco-body').innerHTML =
     linha('Preço à vista', p => brl(p)) + linha('Equivale por mês', (p, m) => brl(p / m)) +
     FOCO.entregas.map(e => linha(`Sua sobra se a entrega custar ${brl(e)} por mês`, (p, m) => brl(sobra(p, m, e)))).join('') +
     linha('O máximo que a entrega pode custar por mês', (p, m) => brl(p * (1 - S.imposto / 100) / m)) +
-    linha('Sobra do médico no período, cenário provável', (p, m) => brl(medico(p, m)));
+    FOCO.fecham.map(t => linha(`Sobra do médico no período, se ${nf0.format(t * 100)} de cada 100 fecharem`, (p, m) => brl(medico(p, m, t)))).join('');
 }
 function render() {
   renderFoco();
