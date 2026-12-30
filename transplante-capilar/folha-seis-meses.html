@@ -33,13 +33,21 @@
   .passo { margin-top: 14px; border: 2px solid var(--receita); border-radius: 12px; padding: 12px 16px; }
   .passo h2 { color: var(--receita); }
   .passo p { margin: 0; }
-  .comp th, .comp td { padding: 8px 8px; font-size: 11.5px; }
-  .comp thead th { font-size: 11px; color: var(--ink); vertical-align: bottom; }
-  .comp thead th small { display: block; font-size: 9.5px; letter-spacing: .02em; text-transform: none; color: var(--ink-soft); font-weight: 400; }
-  .comp tbody th { font-weight: 700; width: 148px; padding-left: 10px; }
-  .comp td:nth-child(2), .comp thead th:nth-child(2) { background: var(--surface); }
-  .comp tr.preco td { font-size: 17px; font-weight: 700; }
-  .comp tr.preco small { display: block; font-size: 10.5px; font-weight: 400; color: var(--ink-soft); }
+  .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .opcoes > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .opcoes > div.forte { background: var(--surface); border: 2px solid var(--marca); }
+  .opcoes span { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--demanda); font-weight: 700; }
+  .opcoes b { display: block; font-size: 28px; line-height: 1.25; }
+  .opcoes small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .comp th, .comp td { padding: 8px 10px; font-size: 12px; }
+  .comp thead th { font-size: 10px; }
+  .comp tbody th { width: 430px; font-weight: 600; }
+  .comp tbody th span { display: inline-block; width: 46px; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--demanda); font-weight: 700; }
+  .comp td { text-align: center; }
+  .comp thead th + th { text-align: center; }
+  .comp td:nth-child(3), .comp thead th:nth-child(3) { background: var(--surface); }
+  td.sim-ok { font-weight: 700; color: var(--receita); }
+  td.nao { color: var(--ink-soft); }
   .sim th, .sim td { padding: 4.5px 10px; font-size: 12px; }
   .sim th { font-weight: 600; }
   .sim td, .sim thead th + th { text-align: right; font-variant-numeric: tabular-nums; }
@@ -59,16 +67,16 @@
   <header>
     <div class="eyebrow">HZL Assessoria · Método Agenda Própria</div>
     <h1>Seis meses para a sua agenda de transplante capilar ser sua</h1>
-    <p>A gente constrói o seu nome, anuncia, responde quem chega e marca a avaliação. A avaliação e a cirurgia são suas. E a conta de anúncio, a lista de pacientes e os roteiros ficam no seu nome.</p>
+    <p>A gente constrói o seu nome, cuida do anúncio e treina quem responde os seus pacientes. A inteligência fica na sua clínica: a conta de anúncio, a lista de pacientes e os roteiros são seus.</p>
   </header>
   <main>
     <table class="meses">
       <thead><tr><th>Quando</th><th>O que a gente faz</th><th>O que pedimos de você</th></tr></thead>
       <tbody>
         <tr><th><span>Mês 1</span><b>Nome</b></th><td class="fazemos">Ouve como você opera e transforma isso em marca, roteiros e anúncio. Cria as contas no seu nome e coloca o anúncio no ar.</td><td>Uma conversa longa sobre o que só você faz e um dia de gravação.</td></tr>
-        <tr><th><span>Mês 2</span><b>Time</b></th><td class="fazemos">Treina quem vai responder os seus pacientes, com o seu jeito e as suas regras. Prefere que seja alguém da sua equipe? A gente treina quem você contratar.</td><td>Dizer quem você opera e quem você recusa.</td></tr>
+        <tr><th><span>Mês 2</span><b>Time</b></th><td class="fazemos">Treina a pessoa da sua equipe que vai responder os pacientes e marcar a avaliação, com o seu jeito e as suas regras.</td><td>Ter essa pessoa na clínica e dizer quem você opera e quem você recusa.</td></tr>
         <tr><th><span>Mês 3</span><b>Processo</b></th><td class="fazemos">Põe no papel o tempo de resposta, o que dizer quando o preço assusta, como marcar e confirmar a avaliação, e as metas.</td><td>Horários de avaliação reservados na agenda.</td></tr>
-        <tr><th><span>Mês 4</span><b>Canais</b></th><td class="fazemos">Põe o Google (ficha e busca), o YouTube e o Instagram para trabalhar junto com o anúncio.</td><td>Acesso à ficha da clínica no Google e novas gravações.</td></tr>
+        <tr><th><span>Mês 4</span><b>Canais</b></th><td class="fazemos">Põe a ficha do Google, o Instagram e os vídeos no YouTube para trabalhar junto com o anúncio.</td><td>Acesso à ficha da clínica no Google e novas gravações.</td></tr>
         <tr><th><span>Mês 5</span><b>Experiência</b></th><td class="fazemos">Organiza a recepção, o dia da cirurgia, o acompanhamento nos meses até o resultado aparecer e a indicação.</td><td>A equipe da clínica junto.</td></tr>
         <tr><th><span>Mês 6</span><b>Chave</b></th><td class="fazemos">Confere com você tudo o que fica e revisa os números dos seis meses.</td><td>Decidir como seguir.</td></tr>
       </tbody>
@@ -84,7 +92,7 @@
       </div>
       <div class="caixa">
         <h2>Para quem é</h2>
-        <ul><li>Dermatologista ou cirurgião plástico com RQE.</li><li>Quem já opera e tem sala e equipe.</li><li>Quem tem espaço na agenda para novas cirurgias.</li><li>Contrato de 6 meses.</li></ul>
+        <ul><li>Dermatologista ou cirurgião plástico com RQE.</li><li>Quem já opera e tem sala e equipe.</li><li>Quem tem alguém para atender os contatos.</li><li>Quem pode investir a partir de R$ 5.000 por mês em anúncio.</li></ul>
       </div>
       <div class="caixa">
         <h2>Publicidade médica</h2>
@@ -102,29 +110,41 @@
 <section class="pagina">
   <header>
     <div class="eyebrow">HZL Assessoria · Método Agenda Própria</div>
-    <h1>Quatro formas de trabalhar</h1>
-    <p>O método é o mesmo. O que muda é quanto a gente faz por você e quanto você faz com a gente. Em todas, o que é construído fica no seu nome.</p>
+    <h1>Duas formas de começar</h1>
+    <p>Transplante capilar é uma área nova para nós. Por isso os três primeiros médicos entram com valor de fundador.</p>
   </header>
   <main>
+    <div class="opcoes">
+      <div><span>Começo · 2 meses</span><b>R$ 15.000</b><small>à vista. Monta a base e mede os primeiros números da sua clínica.</small></div>
+      <div class="forte"><span>Método completo · 6 meses</span><b>R$ 40.000</b><small>à vista. Em troca do valor de fundador, publicamos o caso, com a sua autorização.</small></div>
+    </div>
     <table class="comp">
-      <thead><tr><th></th><th>Completa<small>A gente faz por você</small></th><th>Junto<small>Fazemos com o seu time</small></th><th>Guiada<small>Você faz, com consultoria</small></th><th>Curso<small>Você aprende sozinho · em breve</small></th></tr></thead>
+      <thead><tr><th>O que entra</th><th>Começo</th><th>Completo</th></tr></thead>
       <tbody>
-        <tr class="preco"><th>Investimento em 6 meses</th><td id="p-completa"></td><td id="p-junto"></td><td id="p-guiada"></td><td id="p-curso"></td></tr>
-        <tr><th>Anúncio</th><td><b>Incluso</b></td><td>Pago por você, à parte</td><td>Pago por você, à parte</td><td>Pago por você, à parte</td></tr>
-        <tr><th>Marca pessoal e roteiros</th><td>A gente faz</td><td>A gente faz com você</td><td>Você faz, com orientação</td><td>Aulas</td></tr>
-        <tr><th>Conteúdo</th><td>A gente cria</td><td>Criamos juntos</td><td>Você cria, com orientação</td><td>Aulas</td></tr>
-        <tr><th>Gestão dos anúncios</th><td>A gente faz</td><td>Fazemos juntos</td><td>Você faz, com orientação</td><td>Aulas</td></tr>
-        <tr><th>Quem responde e marca a avaliação</th><td>A nossa pré-venda</td><td>O seu time, com a gente ao lado</td><td>O seu time</td><td>O seu time</td></tr>
-        <tr><th>Treino do time, processos e metas</th><td>Incluso</td><td>Incluso, na sua equipe</td><td>Orientação</td><td>Aulas</td></tr>
-        <tr><th>Google, YouTube e Instagram</th><td>A gente faz</td><td>Fazemos juntos</td><td>Orientação</td><td>Aulas</td></tr>
-        <tr><th>Experiência e pós-operatório</th><td>A gente organiza</td><td>Organizamos juntos</td><td>Orientação</td><td>Aulas</td></tr>
-        <tr><th>Conta, lista e roteiros no seu nome</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-        <tr><th>Indicada para</th><td>Quem quer se dedicar a operar</td><td>Quem quer o próprio time aprendendo</td><td>Quem quer pôr a mão na massa</td><td>Quem quer aprender primeiro</td></tr>
+        <tr><th><span>Mês 1</span>Nome: marca, roteiros, contas e anúncio no ar</th><td class="sim-ok">incluso</td><td class="sim-ok">incluso</td></tr>
+        <tr><th><span>Mês 2</span>Time: treino de quem responde e roteiro de atendimento</th><td class="sim-ok">incluso</td><td class="sim-ok">incluso</td></tr>
+        <tr><th><span>Mês 3</span>Processo: tempo de resposta, confirmação e metas</th><td class="nao">não entra</td><td class="sim-ok">incluso</td></tr>
+        <tr><th><span>Mês 4</span>Canais: ficha do Google, Instagram e YouTube</th><td class="nao">não entra</td><td class="sim-ok">incluso</td></tr>
+        <tr><th><span>Mês 5</span>Experiência: da recepção ao pós-operatório e à indicação</th><td class="nao">não entra</td><td class="sim-ok">incluso</td></tr>
+        <tr><th><span>Mês 6</span>Chave: a clínica passa a fazer sem a gente</th><td class="nao">não entra</td><td class="sim-ok">incluso</td></tr>
+        <tr><th>Criar, acompanhar e ajustar o anúncio</th><td class="sim-ok">incluso</td><td class="sim-ok">incluso</td></tr>
+        <tr><th>Relatório semanal, até a cirurgia</th><td class="sim-ok">incluso</td><td class="sim-ok">incluso</td></tr>
+        <tr><th>Conta, lista e roteiros no seu nome</th><td class="sim-ok">incluso</td><td class="sim-ok">incluso</td></tr>
       </tbody>
     </table>
-    <p class="nota">Na Junto, o salário de quem você contratar para atender é seu e não está no preço. Na Completa, o anúncio incluso é de <span data-v="verba"></span> por mês.</p>
+    <div class="caixas">
+      <div class="caixa">
+        <h2>Com você, nas duas opções</h2>
+        <ul><li>Gravar um dia por mês.</li><li>Ter na equipe quem responde e marca.</li><li>Avaliar, fechar e operar.</li></ul>
+      </div>
+      <div class="caixa">
+        <h2>Anúncio, à parte</h2>
+        <ul><li>Pago por você, direto à plataforma.</li><li>A partir de R$ 5.000 por mês.</li><li>A conta fica no seu nome.</li></ul>
+      </div>
+    </div>
+    <p class="nota">No Começo, conte com a montagem e os primeiros números do seu funil. As primeiras cirurgias podem aparecer no mês 2, mas o retorno do investimento não vem nesse período.</p>
   </main>
-  <footer><span>HZL Assessoria · Henry Zago</span><span>Valores para contrato de 6 meses.</span></footer>
+  <footer><span>HZL Assessoria · Henry Zago</span><span>Valores para os três primeiros contratos.</span></footer>
 </section>
 
 <section class="pagina">
@@ -136,7 +156,7 @@
   <main>
     <div class="premissas">
       <div><b data-v="ticket"></b><span>ticket médio do transplante</span></div>
-      <div><b data-v="verba"></b><span>de anúncio por mês</span></div>
+      <div><b data-v="verba"></b><span>de anúncio por mês, pago por você</span></div>
       <div><b data-v="margem"></b><span>sobra de cada cirurgia depois do custo dela (estimativa)</span></div>
     </div>
     <h3>O caminho do anúncio até o transplante</h3>
@@ -144,30 +164,26 @@
       <thead><tr><th></th><th>Ruim</th><th>Provável</th><th>Bom</th></tr></thead>
       <tbody id="funil"></tbody>
     </table>
-    <h3>O dinheiro, em 6 meses</h3>
+    <h3>O dinheiro, no método completo de 6 meses</h3>
     <table class="sim">
       <thead><tr><th></th><th>Ruim</th><th>Provável</th><th>Bom</th></tr></thead>
       <tbody id="dinheiro"></tbody>
     </table>
-    <p class="nota">Arranque considerado: o mês 1 é de montagem, o mês 2 rende 30% do ritmo cheio e o mês 3, 60%. Supõe o paciente pagando no mês da cirurgia. Não inclui impostos nem o custo fixo da clínica. No cenário bom, confira se a sua agenda comporta o volume.</p>
+    <p class="nota">Arranque considerado: o mês 1 é de montagem, o mês 2 rende 30% do ritmo cheio e o mês 3, 60%. Supõe o paciente pagando no mês da cirurgia. Não inclui o salário de quem atende, impostos nem o custo fixo da clínica. No cenário bom, confira se a sua agenda comporta o volume.</p>
   </main>
   <footer><span>HZL Assessoria · Henry Zago</span><span>Simulação, não garantia de resultado.</span></footer>
 </section>
 
 <script>
 // Premissas em um lugar só: troque aqui e gere o PDF de novo.
-const TICKET = 13000, VERBA = 8000, MARGEM = .60, MESES = 6;
+const TICKET = 13000, VERBA = 5000, MARGEM = .60, MESES = 6;
 const ARRANQUE = [0, .3, .6, 1, 1, 1];
-const PRECO = { completa: 150000, junto: 60000, guiada: 24000, curso: 3000 };
+const PRECO = 40000; // à vista, no primeiro mês
 const CENARIOS = [ { cpl: 70, ag: .15, comp: .60, fech: .15 }, { cpl: 45, ag: .22, comp: .70, fech: .25 }, { cpl: 30, ag: .28, comp: .75, fech: .30 } ];
 const nf = d => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: d });
 const brl = v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf(0).format(Math.abs(Math.round(v)));
 const cheios = ARRANQUE.reduce((a, b) => a + b, 0); // meses cheios equivalentes no primeiro contrato
 
-for (const k of ['completa', 'junto', 'guiada', 'curso']) {
-  const porMes = k === 'curso' ? 'pagamento único' : `${brl(PRECO[k] / MESES)} por mês`;
-  document.getElementById('p-' + k).innerHTML = `${brl(PRECO[k])}<small>${porMes}</small>`;
-}
 document.querySelectorAll('[data-v]').forEach(e => { e.textContent = { ticket: brl(TICKET), verba: brl(VERBA), margem: nf(0).format(MARGEM * 100) + '%' }[e.dataset.v]; });
 
 const R = CENARIOS.map(c => {
@@ -184,21 +200,18 @@ document.getElementById('funil').innerHTML =
   + sep('Por mês, no ritmo cheio (do mês 4 em diante)') + bloco(1)
   + sep('Nos 6 meses, contando o arranque') + bloco(cheios);
 
-// Caixa do médico: entra a margem das cirurgias, sai a mensalidade (e o anúncio, quando é ele quem paga).
-function oferta(r, preco, pagaAnuncio) {
-  const investe = preco + (pagaAnuncio ? VERBA * MESES : 0);
+// Caixa do médico: entra a margem das cirurgias, saem a mensalidade e o anúncio.
+const O = R.map(r => {
+  const investe = PRECO + VERBA * MESES;
   let acum = 0, paga = null;
-  ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - preco / MESES - (pagaAnuncio ? VERBA : 0); if (paga === null && acum >= 0) paga = i + 1; });
-  return { investe, sobra: r.mes.cir * cheios * TICKET * MARGEM - investe, paga };
-}
-const porOferta = (titulo, preco, pagaAnuncio) => {
-  const O = R.map(r => oferta(r, preco, pagaAnuncio));
-  const l = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${O.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
-  return sep(titulo) + l('Seu investimento', o => brl(o.investe)) + l('Sobra depois das cirurgias e do investimento', o => brl(o.sobra), 'forte')
-    + l('Quando se paga', o => o.paga === null ? 'não em 6 meses' : `mês ${o.paga}`);
-};
+  ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - (i === 0 ? PRECO : 0) - VERBA; if (paga === null && acum >= 0) paga = i + 1; });
+  return { investe, margem: r.mes.cir * cheios * TICKET * MARGEM, paga };
+});
+const l = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${O.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
 document.getElementById('dinheiro').innerHTML =
-  porOferta('Completa · anúncio incluso', PRECO.completa, false) + porOferta(`Junto · ${brl(PRECO.junto)} mais o anúncio`, PRECO.junto, true);
+  l('Método completo, à vista', () => brl(PRECO)) + l('Anúncio', () => brl(VERBA * MESES)) + l('Seu investimento total', o => brl(o.investe))
+  + l('O que as cirurgias deixam', o => brl(o.margem)) + l('Sobra depois do investimento', o => brl(o.margem - o.investe), 'forte')
+  + l('Quando se paga', o => o.paga === null ? 'não em 6 meses' : `mês ${o.paga}`);
 </script>
 </body>
 </html>

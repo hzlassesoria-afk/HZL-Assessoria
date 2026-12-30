@@ -88,6 +88,18 @@
   <p class="lead">Um método, Agenda Própria, em quatro profundidades. Em todas, a chave fica com o médico: conta de anúncio, lista de pacientes e roteiros no nome dele.</p>
 </header>
 
+<section id="foco">
+  <h2>Foco atual: duas ofertas à vista</h2>
+  <p class="lead">O médico paga o anúncio (R$ 5.000 por mês) e quem atende é da clínica. As seções abaixo continuam sendo da oferta completa, com anúncio incluso, que não é o foco agora.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th class="n">Começo · 2 meses</th><th class="n">Completo · 6 meses</th></tr></thead>
+      <tbody id="foco-body"></tbody>
+    </table>
+  </div>
+  <p class="note">A entrega de R$ 2.500 por mês é a minha estimativa para uma versão enxuta, sem SDR sua. A linha do médico usa o cenário provável e o arranque abaixo.</p>
+</section>
+
 <section id="ofertas">
   <h2>As quatro ofertas</h2>
   <div class="scroll">
@@ -307,7 +319,24 @@ function renderPreco() {
     `Com ${brl(S.verba)} de anúncio por mês e o arranque abaixo, o funil entrega em 6 meses: ${r[0]} cirurgias no pessimista, ${r[1]} no médio e ${r[2]} no otimista. ` +
     `Para empatar, conta a margem de ${nf0.format(S.margem)}% por cirurgia; para os ${nf0.format(S.meta)}×, o faturamento.`;
 }
+// Foco atual: preço à vista no primeiro mês, médico paga o anúncio, clínica atende.
+const FOCO = { verba: 5000, precos: [[15000, 2], [40000, 6]], entregas: [2500, 5500] };
+function renderFoco() {
+  const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${FOCO.precos.map(([p, m]) => `<td class="n">${f(p, m)}</td>`).join('')}</tr>`;
+  const sobra = (p, m, e) => p * (1 - S.imposto / 100) - e * m;
+  const medico = (p, m) => {
+    const cheio = Math.min(FOCO.verba * porReal(S.cen.med) / S.ticket, S.cap);
+    const cir = S.ramp.slice(0, m).reduce((t, x) => t + cheio * x / 100, 0);
+    return cir * S.ticket * S.margem / 100 - p - FOCO.verba * m;
+  };
+  document.getElementById('foco-body').innerHTML =
+    linha('Preço à vista', p => brl(p)) + linha('Equivale por mês', (p, m) => brl(p / m)) +
+    FOCO.entregas.map(e => linha(`Sua sobra se a entrega custar ${brl(e)} por mês`, (p, m) => brl(sobra(p, m, e)))).join('') +
+    linha('O máximo que a entrega pode custar por mês', (p, m) => brl(p * (1 - S.imposto / 100) / m)) +
+    linha('Sobra do médico no período, cenário provável', (p, m) => brl(medico(p, m)));
+}
 function render() {
+  renderFoco();
   renderPreco();
   const R = CENS.map(k => calc(S.cen[k]));
   renderPrazo(R);
