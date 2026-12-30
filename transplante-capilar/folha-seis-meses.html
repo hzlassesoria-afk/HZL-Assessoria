@@ -39,6 +39,7 @@
   .opcoes span { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--demanda); font-weight: 700; }
   .opcoes b { display: block; font-size: 28px; line-height: 1.25; }
   .opcoes small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .abate { margin: -4px 0 14px; border: 2px solid var(--receita); border-radius: 10px; padding: 8px 14px; font-size: 12.5px; }
   .comp th, .comp td { padding: 8px 10px; font-size: 12px; }
   .comp thead th { font-size: 10px; }
   .comp tbody th { width: 430px; font-weight: 600; }
@@ -115,9 +116,10 @@
   </header>
   <main>
     <div class="opcoes">
-      <div><span>Começo · 2 meses</span><b>R$ 15.000</b><small>à vista. Monta a base e mede os primeiros números da sua clínica.</small></div>
+      <div><span>Começo · 2 meses</span><b>R$ 15.000</b><small>à vista. Monta a base e mede os primeiros números da sua clínica. Se continuar, este valor é abatido.</small></div>
       <div class="forte"><span>Método completo · 6 meses</span><b>R$ 40.000</b><small>à vista. Em troca do valor de fundador, publicamos o caso, com a sua autorização.</small></div>
     </div>
+    <p class="abate">Começou e quer seguir? Decidindo até o fim do mês 2, você paga mais <b>R$ 25.000</b> pelos meses 3 a 6. O total continua R$ 40.000.</p>
     <table class="comp">
       <thead><tr><th>O que entra</th><th>Começo</th><th>Completo</th></tr></thead>
       <tbody>
@@ -207,11 +209,20 @@ const O = R.map(r => {
   ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - (i === 0 ? PRECO : 0) - VERBA; if (paga === null && acum >= 0) paga = i + 1; });
   return { investe, margem: r.mes.cir * cheios * TICKET * MARGEM, paga };
 });
+// Maior valor que o médico precisa ter em caixa, conforme a ordem dos pagamentos à HZL (mês a mês).
+const caixa = (r, pagamentos) => {
+  let acum = 0, maior = 0;
+  ARRANQUE.forEach((f, i) => { acum += r.mes.cir * f * TICKET * MARGEM - (pagamentos[i] || 0) - VERBA; maior = Math.max(maior, -acum); });
+  return maior;
+};
+const linhaCaixa = (nome, pagamentos) => `<tr><th>${nome}</th>${R.map(r => `<td>${brl(caixa(r, pagamentos))}</td>`).join('')}</tr>`;
 const l = (nome, f, cls = '') => `<tr class="${cls}"><th>${nome}</th>${O.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
 document.getElementById('dinheiro').innerHTML =
   l('Método completo, à vista', () => brl(PRECO)) + l('Anúncio', () => brl(VERBA * MESES)) + l('Seu investimento total', o => brl(o.investe))
   + l('O que as cirurgias deixam', o => brl(o.margem)) + l('Sobra depois do investimento', o => brl(o.margem - o.investe), 'forte')
-  + l('Quando se paga', o => o.paga === null ? 'não em 6 meses' : `mês ${o.paga}`);
+  + l('Quando se paga', o => o.paga === null ? 'não em 6 meses' : `mês ${o.paga}`)
+  + linhaCaixa('Caixa necessário, pagando os R$ 40.000 de uma vez', [40000])
+  + linhaCaixa('Caixa necessário, começando pelos R$ 15.000', [15000, 0, 25000]);
 </script>
 </body>
 </html>
