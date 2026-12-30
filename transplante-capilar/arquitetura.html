@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitetura de receita da oferta</title>
-<meta name="claude:search" content="Arquitetura de receita de uma assessoria para clínicas de transplante capilar. Compara quatro ofertas e simula a oferta completa, com anúncio incluso no contrato de 6 meses, em três cenários: quanto o médico e a assessoria ganham. Tem campos editáveis para preço, percentual, verba e custos. Página em tons de creme e marrom.">
+<meta name="claude:search" content="Arquitetura de receita de uma assessoria para clínicas de transplante capilar. Compara quatro ofertas e simula a oferta completa, com anúncio incluso no contrato de 6 meses, em três cenários: quanto o médico e a assessoria ganham, em que mês se paga e como responder objeções. Tem campos editáveis para preço, percentual, verba e custos. Página em tons de creme e marrom.">
 <style>
   /* Coluna única de 1080px: ofertas, simulador e riscos. Tokens do guia de marca do repositório. */
   :root {
@@ -66,6 +66,13 @@
   input:focus { outline: 2px solid var(--demanda); }
   #funil input { width: 72px; }
   .campos input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--demanda); }
+  .card.plain { border-top: 0; }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 6px 0 2px; }
+  .rampa { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin-top: 12px; }
+  .rampa label { font-size: 13px; color: var(--ink-soft); }
+  .rampa input { display: block; width: 100%; margin-top: 2px; }
   .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
   button:hover { background: var(--surface-2); }
@@ -107,6 +114,61 @@
     </table>
   </div>
   <p class="note" id="preco-nota"></p>
+</section>
+
+<section id="prazo">
+  <h2>Em quanto tempo se paga</h2>
+  <p class="lead">Caixa do médico, mês a mês: margem das cirurgias menos o que ele paga. Acumulado desde o primeiro dia do contrato.</p>
+  <div class="botoes">
+    <button type="button" data-rampa="0,30,60,100,100,100">Arranque esperado</button>
+    <button type="button" data-rampa="0,0,30,60,100,100">Arranque lento</button>
+    <button type="button" data-rampa="100,100,100,100,100,100">Sem arranque (renovação)</button>
+  </div>
+  <p class="sub" style="margin-bottom:0">Quanto do volume cheio sai em cada mês (%)</p>
+  <div class="rampa" id="rampa"></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Acumulado</th><th class="n">Pessimista</th><th class="n">Médio</th><th class="n">Otimista</th></tr></thead>
+      <tbody id="prazo-body"></tbody>
+    </table>
+  </div>
+  <p class="note">O arranque é estimativa minha, sem campanha de transplante rodada. Supõe que o paciente paga no mês da cirurgia; parcelado, o caixa demora mais. Não inclui imposto nem custo fixo da clínica.</p>
+</section>
+
+<section id="objecoes">
+  <h2>Objeções e respostas</h2>
+  <p class="lead">Para a conversa de venda da oferta completa. Os números saem da calculadora desta página.</p>
+  <div class="grid">
+    <div class="card plain">
+      <h3>Prazo e dinheiro</h3>
+      <details><summary>Em quanto tempo vejo resultado?</summary><p>Os primeiros contatos chegam nos primeiros dias de anúncio. Cirurgia marcada, a partir do segundo mês. Ritmo cheio, do quarto. É estimativa: ainda não rodamos uma campanha de transplante.</p></details>
+      <details><summary>Quanto preciso investir?</summary><p><span data-n="mensal"></span> por mês durante 6 meses, <span data-n="total"></span> no total, com o anúncio incluso. Antes de o retorno começar, tenha <span data-n="caixa"></span> em caixa. Se a agenda demorar a encher, <span data-n="caixaLento"></span>.</p></details>
+      <details><summary>Em quanto tempo se paga?</summary><p>No cenário médio, <span data-n="paga"></span>. Se a agenda demorar, <span data-n="pagaLento"></span>. No cenário ruim, <span data-n="pagaPess"></span>.</p></details>
+      <details><summary>Quando começo a ter lucro?</summary><p>No cenário médio, o primeiro mês no azul é o <span data-n="azul"></span>. Ao fim dos 6 meses sobram <span data-n="saldo"></span>, depois do custo das cirurgias e do nosso preço, antes de imposto e do custo fixo da clínica.</p></details>
+      <details><summary>E se for o cenário ruim?</summary><p>Em 6 meses seriam cerca de <span data-n="cirPess"></span> cirurgias, e faltariam <span data-n="faltaPess"></span> para recuperar o que pagou. Por isso há uma revisão no terceiro mês, etapa por etapa.</p></details>
+    </div>
+    <div class="card plain">
+      <h3>Preço e confiança</h3>
+      <details><summary>Está caro.</summary><p>O preço já tem o anúncio dentro. Cada cirurgia deixa perto de <span data-n="margemCir"></span>: com <span data-n="cirEmpate"></span> por mês, o mês se paga.</p></details>
+      <details><summary>Conheço quem faz por R$ 3 a 10 mil.</summary><p>Pergunte se o anúncio está incluso e quem responde o paciente. Aqui entram a marca, <span data-n="verba"></span> de anúncio por mês e uma pessoa para responder e marcar.</p></details>
+      <details><summary>Vocês têm caso de transplante?</summary><p>Ainda não. Por isso os três primeiros têm o preço falado e trabalham direto comigo. Em troca, publicamos o caso com os números.</p></details>
+      <details><summary>Vocês garantem quantas cirurgias?</summary><p>Não. Parte depende da sua avaliação e do paciente. O que eu faço é mostrar os três cenários, inclusive o ruim, e abrir o número toda semana.</p></details>
+      <details><summary>Quero pagar só por cirurgia.</summary><p>Pagar por paciente pode ferir o art. 59 do Código de Ética, e quem responde é você. Dá para estudar um fixo menor mais percentual, com parecer do seu advogado.</p></details>
+      <details><summary>Já tive agência e não funcionou.</summary><p>Quem respondia os contatos? A conta de anúncio estava no nome de quem? Aqui a conta, a lista e os roteiros ficam no seu nome, e você vê cada conversa.</p></details>
+      <details><summary>Tráfego não funciona para transplante.</summary><p>Anúncio sozinho traz contato. A cirurgia depende de resposta, avaliação marcada e acompanhamento. Olhamos as quatro etapas, e não só o contato.</p></details>
+      <details><summary>O paciente do anúncio é curioso.</summary><p>Parte é. A pessoa que atende pergunta antes de marcar, e o médico olha as fotos. O número que importa é quantos viraram cirurgia.</p></details>
+    </div>
+    <div class="card plain">
+      <h3>Rotina, contrato e regra</h3>
+      <details><summary>Não quero virar blogueiro.</summary><p>Gravamos em bloco, num dia combinado, e o resto é com o time. Mas o seu nome precisa aparecer: é ele que tira você da disputa por preço.</p></details>
+      <details><summary>Já tenho secretária.</summary><p>Ótimo. A nossa SDR cuida dos contatos do anúncio e entrega a avaliação marcada para ela. Se preferir que ela mesma atenda, treinamos, na oferta Junto.</p></details>
+      <details><summary>Minha agenda comporta?</summary><p>No ritmo cheio do cenário médio são cerca de <span data-n="cirCheio"></span> cirurgias por mês. Se não couber, ajustamos a verba antes de começar.</p></details>
+      <details><summary>Por que 6 meses? Posso testar um?</summary><p>Um mês testa a montagem, e não o resultado: na nossa estimativa a primeira cirurgia sai no segundo. O contrato é de 6 meses.</p></details>
+      <details><summary>Isso é permitido pelo CFM?</summary><p>Publicidade de transplante é para dermatologista ou cirurgião plástico com RQE, e a responsabilidade é do médico. Por isso a conta fica no seu nome e você aprova o que vai ao ar.</p></details>
+      <details><summary>Vou ficar dependente de vocês?</summary><p>A conta de anúncio, a lista de pacientes, os roteiros e o processo são seus. Se sair, leva tudo.</p></details>
+      <details><summary>Vou pensar. Preciso falar com meu sócio.</summary><p>Claro. Leve a folha com os três cenários. Marcamos com ele na quinta?</p></details>
+    </div>
+  </div>
 </section>
 
 <section id="conta">
@@ -169,7 +231,7 @@
 </div>
 <script>
 const MESES = 6;
-const DEF = { fixo: 25000, perc: 0, verba: 8000, medico: 0, ancora: 180000, falado: 150000, piso: 120000, custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
+const DEF = { fixo: 25000, perc: 0, verba: 8000, medico: 0, ancora: 180000, falado: 150000, piso: 120000, ramp: [0, 30, 60, 100, 100, 100], custo: 5500, imposto: 10, meta: 6, ticket: 22000, margem: 60, cap: 20, porsdr: 3,
   cen: { pes: { cpl: 70, ag: 15, comp: 60, fech: 15 }, med: { cpl: 45, ag: 22, comp: 70, fech: 25 }, oti: { cpl: 30, ag: 28, comp: 75, fech: 30 } } };
 const CENS = ['pes', 'med', 'oti'];
 const PRECOS = [['ancora', 'Ancoragem (R$, 6 meses)'], ['falado', 'Preço falado (R$, 6 meses)'], ['piso', 'Até onde chegar (R$, 6 meses)']];
@@ -184,15 +246,42 @@ const brl = v => (v < 0 ? '−R$\u00a0' : 'R$\u00a0') + nf0.format(Math.abs(Math
 const vezes = v => nf1.format(v) + '×';
 const selo = v => `<span class="pill ${v >= S.meta ? 'ok' : v >= S.meta / 2 ? 'warn' : 'bad'}">${vezes(v)}</span>`;
 const porReal = c => (c.cpl > 0 ? 1 / c.cpl : 0) * c.ag / 100 * c.comp / 100 * c.fech / 100 * S.ticket;
-function calc(c) {
-  const cirMes = Math.min(S.verba * porReal(c) / S.ticket, S.cap);
-  const cir = cirMes * MESES, fat = cir * S.ticket, anuncio = S.verba * MESES;
-  const pago = S.fixo * MESES + fat * S.perc / 100;
-  const dele = S.medico ? anuncio : 0, seu = S.medico ? 0 : anuncio; // quem paga o anúncio
+function calc(c, ramp = S.ramp) {
+  const cheio = Math.min(S.verba * porReal(c) / S.ticket, S.cap);
+  const anuncio = S.verba * MESES, dele = S.medico ? anuncio : 0, seu = S.medico ? 0 : anuncio; // quem paga o anúncio
+  // mês a mês: cirurgias do arranque, o que o médico paga e o que sobra para ele
+  let acum = 0, cir = 0, azul = null, paga = null, caixa = 0;
+  const serie = ramp.map((pct, i) => {
+    const c_ = cheio * pct / 100, rec = c_ * S.ticket;
+    const liquido = rec * S.margem / 100 - S.fixo - rec * S.perc / 100 - (S.medico ? S.verba : 0);
+    cir += c_; acum += liquido; caixa = Math.max(caixa, -acum);
+    if (azul === null && liquido >= 0) azul = i + 1;
+    if (paga === null && acum >= 0) paga = i + 1;
+    return acum;
+  });
+  const fat = cir * S.ticket, pago = S.fixo * MESES + fat * S.perc / 100;
   const custo = seu + S.custo * MESES + pago * S.imposto / 100;
   const margem = fat * S.margem / 100, invest = pago + dele;
-  return { cir, fat, pago, dele, invest, custo, sobra: pago - custo, medico: margem - invest,
+  return { cheio, cir, fat, pago, dele, invest, custo, sobra: pago - custo, medico: margem - invest, serie, azul, paga, caixa,
     retFat: invest ? fat / invest : 0, retMargem: invest ? margem / invest : 0, retTotal: custo ? pago / custo : 0, margemTotal: margem };
+}
+const LENTA = [0, 0, 30, 60, 100, 100];
+const noMes = m => m === null ? 'não se paga nos 6 meses' : `no mês ${m}`;
+function renderPrazo(R) {
+  const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${R.map(r => `<td class="n">${f(r)}</td>`).join('')}</tr>`;
+  document.getElementById('prazo-body').innerHTML =
+    S.ramp.map((_, i) => linha(`Mês ${i + 1}`, r => brl(r.serie[i]))).join('') +
+    linha('Primeiro mês no azul', r => r.azul === null ? 'nenhum' : `mês ${r.azul}`) +
+    linha('Se paga', r => r.paga === null ? 'não em 6 meses' : `mês ${r.paga}`) +
+    linha('Caixa que ele precisa ter', r => brl(r.caixa));
+  // números usados nas respostas às objeções
+  const [pes, med] = R, lento = calc(S.cen.med, LENTA), mil = v => brl(Math.round(v / 1000) * 1000);
+  const margemCir = S.ticket * S.margem / 100, mensal = S.fixo + (S.medico ? S.verba : 0);
+  const V = { mensal: brl(S.fixo) + (S.perc ? ` mais ${nf0.format(S.perc)}% do faturamento` : ''), total: brl(med.pago), verba: brl(S.verba),
+    caixa: mil(med.caixa), caixaLento: mil(lento.caixa), paga: noMes(med.paga), pagaLento: noMes(lento.paga), pagaPess: noMes(pes.paga),
+    azul: med.azul === null ? 'nenhum' : `mês ${med.azul}`, saldo: mil(med.serie[MESES - 1]), cirPess: nf0.format(pes.cir), faltaPess: mil(Math.max(0, -pes.serie[MESES - 1])),
+    margemCir: mil(margemCir), cirEmpate: nf0.format(margemCir ? Math.ceil(mensal / margemCir) : 0), cirCheio: nf0.format(med.cheio) };
+  document.querySelectorAll('[data-n]').forEach(e => { e.textContent = V[e.dataset.n]; });
 }
 // Maior retorno de vocês que ainda deixa o médico com 3× na margem, com a verba atual.
 const MIN_MEDICO = 3;
@@ -213,15 +302,15 @@ function renderPreco() {
     linha('Ele precisa vender para empatar', p => venda(S.margem ? p / (S.margem / 100) : 0)) +
     linha('Sobra para vocês', p => brl(p - custo(p))) +
     linha('Seu retorno sobre todo o custo', p => vezes(custo(p) ? p / custo(p) : 0));
-  const sem = Object.assign({}, S, { medico: 0 });
-  const r = CENS.map(k => { const c = Math.min(S.verba * porReal(S.cen[k]) / S.ticket, S.cap) * MESES; return `${nf0.format(c)} (${brl(c * S.ticket)})`; });
+    const r = CENS.map(k => { const x = calc(S.cen[k]); return `${nf0.format(x.cir)} (${brl(x.fat)})`; });
   document.getElementById('preco-nota').textContent =
-    `Com ${brl(sem.verba)} de anúncio por mês, o funil entrega em 6 meses: ${r[0]} cirurgias no pessimista, ${r[1]} no médio e ${r[2]} no otimista. ` +
+    `Com ${brl(S.verba)} de anúncio por mês e o arranque abaixo, o funil entrega em 6 meses: ${r[0]} cirurgias no pessimista, ${r[1]} no médio e ${r[2]} no otimista. ` +
     `Para empatar, conta a margem de ${nf0.format(S.margem)}% por cirurgia; para os ${nf0.format(S.meta)}×, o faturamento.`;
 }
 function render() {
   renderPreco();
   const R = CENS.map(k => calc(S.cen[k]));
+  renderPrazo(R);
   const linha = (nome, f) => `<tr><th scope="row">${nome}</th>${R.map(r => `<td class="n">${f(r)}</td>`).join('')}</tr>`;
   const sep = nome => `<tr class="sep"><th colspan="4">${nome}</th></tr>`;
   const n = S.porsdr;
@@ -250,15 +339,18 @@ function render() {
 function campos() {
   document.getElementById('campos').innerHTML = CAMPOS.map(([k, l]) => `<label for="c-${k}">${l}<input type="number" id="c-${k}" data-k="${k}" min="0" value="${S[k]}" inputmode="decimal"></label>`).join('') +
     `<label for="c-medico">O médico paga o anúncio direto à Meta<input type="checkbox" id="c-medico" data-k="medico"${S.medico ? ' checked' : ''}></label>`;
+  document.getElementById('rampa').innerHTML = S.ramp.map((v, i) => `<label for="r-${i}">Mês ${i + 1}<input type="number" id="r-${i}" data-r="${i}" min="0" max="100" value="${v}" inputmode="decimal"></label>`).join('');
   document.getElementById('funil-body').innerHTML = FUNIL.map(([k, l]) => `<tr><th scope="row">${l}</th>` + CENS.map(c => `<td class="n"><input type="number" id="f-${c}-${k}" data-k="${k}" data-c="${c}" min="0" value="${S.cen[c][k]}" aria-label="${l}, ${c === 'pes' ? 'pessimista' : c === 'med' ? 'médio' : 'otimista'}" inputmode="decimal"></td>`).join('') + '</tr>').join('');
 }
 function start(saved) {
   if (saved && saved.cen) {
     for (const [k] of [...CAMPOS, ['medico']]) if (Number.isFinite(saved[k])) S[k] = saved[k];
+    if (Array.isArray(saved.ramp) && saved.ramp.length === MESES) S.ramp = saved.ramp.map(Number);
     for (const c of CENS) for (const [k] of FUNIL) if (saved.cen[c] && Number.isFinite(saved.cen[c][k])) S.cen[c][k] = saved.cen[c][k];
   }
   document.addEventListener('input', e => {
-    const { k, c } = e.target.dataset;
+    const { k, c, r } = e.target.dataset;
+    if (r !== undefined) { S.ramp[r] = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)); render(); return; }
     if (!k) return;
     const v = e.target.type === 'checkbox' ? Number(e.target.checked) : parseFloat(e.target.value);
     (c ? S.cen[c] : S)[k] = Number.isFinite(v) && v >= 0 ? v : 0;
@@ -267,6 +359,7 @@ function start(saved) {
   document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
     [S.fixo, S.perc, S.verba, S.medico] = b.dataset.preset.split(',').map(Number); campos(); render();
   }));
+  document.querySelectorAll('[data-rampa]').forEach(b => b.addEventListener('click', () => { S.ramp = b.dataset.rampa.split(',').map(Number); campos(); render(); }));
   document.getElementById('reset').addEventListener('click', () => { S = clone(DEF); campos(); render(); });
   campos(); render();
 }
